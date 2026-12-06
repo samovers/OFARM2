@@ -59,6 +59,96 @@ Delivery Protocol merge order, or an unrelated authority or custody boundary.
 If implementation requires one of those changes, work stops before editing it
 and opens a separate prerequisite or follow-up.
 
+### 2.1 Risk classification and primary containment
+
+This is **high-risk Phase A** because it designs a one-use authorization
+decision, changes what the independent publisher may accept, and gives durable
+journal state and receipt custody acceptance consequences.
+
+The protected assets are the trusted publication policy, exact grant, both
+one-use reservations, append-only journal and acknowledged tail, provider
+comment and run identities, ticket and artifact bytes, transition receipt, and
+external acceptance record named above.
+
+The primary risk is circular trust or authority amplification: candidate or
+provider-controlled data could make trusted policy accept a changed dependency
+environment, replay a one-use grant, or treat an ambiguous write as unused.
+
+The containment rule is that only authenticated default-branch policy may
+select transition mode from an exact, out-of-band owner decision and a
+single-writer durable journal. Both source and publisher slots are reserved
+before dispatch. Every public write has a durable prior intent and one exact
+provider reconciliation. Qualification, publication, and external verification
+independently authenticate the same fixed tuple. Unknown writes, missing state,
+drift, replay, revocation, expiry, partial publication, or extra attempts are
+terminal and never authorize retry or partial credit.
+
+### 2.2 Authority and custody map
+
+- The task owner may separately approve the design, implementation, exact
+  grant, and later acceptance. No comment, run, artifact, or receipt creates
+  that authority.
+- Trusted default-branch policy owns transition selection, qualification,
+  publisher enforcement, and receipt construction.
+- The delegated operator may project an approved grant and append journal
+  records. The operator cannot change the approved tuple or mint authority.
+- GitHub owns authenticated comment, run, artifact, and lifecycle records.
+- Candidate PR #461 and its jobs are untrusted producers of provisional
+  evidence.
+- The independent publisher owns artifact download, validation, publication,
+  and transition-receipt custody.
+- The external verifier receives expected policy and grant out of band and
+  alone may append `ACCEPTED` and `RETIRED`.
+- PR #456 and every other pull request are foreign consumers and have no
+  transition authority.
+
+The trusted policy revision, journal tail, one-use reservations, ticket,
+provisional artifacts, five published artifacts, transition receipt, and
+external acceptance record remain with their named custodians. Candidate jobs
+receive no write access to those stores.
+
+### 2.3 Trusted, untrusted, and excluded inputs
+
+Trusted inputs are the retained owner decision record, authenticated
+default-branch policy revision, immutable grant fields, acknowledged journal
+tail, independently reread provider records, pinned canonical OFARM
+commit/tree/path/blob chain, pinned wheel bytes after size and digest
+validation, exact lock bytes, and external-verifier expectations received out
+of band.
+
+Untrusted inputs are candidate files and workflows, issue/review/comment prose
+as machine evidence, provider event payloads before API reconciliation,
+downloaded wheels and artifacts before validation, candidate-declared expected
+values, qualification output before independent comparison, ticket and receipt
+fields before provider/artifact validation, and local evidence from another
+platform.
+
+This design does not claim to contain compromise of GitHub identity or API
+integrity, repository-owner or operator credentials, the configured hosted
+runner image or kernel, the external verifier's custodian, or SHA-256. Network,
+PyPI, public-OFARM, candidate, artifact, cache, redirect, and event-payload
+substitution remain in scope and must refuse through the pinned identity and
+digest chain.
+
+### 2.4 Decision-level invariants and negative cases
+
+The section 14 cases exercise the production resolver, guards, publisher,
+journal adapter, and external verifier. A parallel test-only validator or a
+generic later failure does not satisfy them.
+
+| ID | Falsifiable invariant | Production-reachable negative case | Required result |
+| --- | --- | --- | --- |
+| EP-INV-001 | Only the retained owner decision and trusted resolver can select transition mode. | Candidate data, a standing comment, or a receipt supplies the expected grant or tuple. | `EP-N-001`: production resolution stays ordinary or refuses before reservation. |
+| EP-INV-002 | Canonical manifest, wheel, locks, installed set, and module bytes are one exact tuple. | Any member differs at qualification, publication, or external verification. | `EP-N-002`: the earliest production validator refuses. |
+| EP-INV-003 | Both one-use slots are durably reserved before the admission write can dispatch work. | The exact admission event exists while `SOURCE_AND_PUBLISHER_RESERVED` is absent or not acknowledged. | `EP-N-003`: the production source guard refuses before candidate execution. |
+| EP-INV-004 | Every public write has an exact prior intent and one reconciled provider result; ambiguity never causes a second write. | The admission POST succeeds but its response is lost, then the operator restarts. | `EP-N-004`: reconciliation finds exactly one comment and source run; a second POST or dispatch path refuses. |
+| EP-INV-005 | Candidate execution cannot begin before exact admission and source binding. | The source run has a wrong or unreconciled comment ID, body digest, run identity, or no `SOURCE_BOUND`. | `EP-N-005`: the production guard waits only within its bound, then refuses without executing candidate code. |
+| EP-INV-006 | The publisher cannot download the ticket or provisional artifacts before exact publisher binding. | A publisher run sees a ticket while `PUBLISHER_BOUND` is absent or mismatched. | `EP-N-006`: the production publisher downloads no artifact and refuses. |
+| EP-INV-007 | The grant permits exactly one source run and one publisher run, both attempt 1. | A duplicate event, second run, rerun, attempt 2, or concurrency race appears. | `EP-N-007`: the relevant guard or publisher refuses and the campaign becomes terminal. |
+| EP-INV-008 | Receipt creation and external acceptance cannot self-select policy or precede complete publication. | A receipt supplies its own expected policy/grant, is uploaded early, is missing, or follows a partial artifact set. | `EP-N-008`: external verification refuses and no `ACCEPTED` state is appended. |
+| EP-INV-009 | Lifecycle drift, policy drift, revocation, expiry, sunset, and ambiguous or partial failure are vetoes. | Any one changes after freeze or before acceptance. | `EP-N-009`: the earliest applicable production gate refuses with no retry or partial credit. |
+| EP-INV-010 | The ordinary path remains unchanged and transition authority cannot transfer. | No grant exists, or PR #456 or another pull request presents the transition tuple. | `EP-N-010`: the ordinary fixture stays byte-for-byte ordinary; the foreign transition request refuses. |
+
 ## 3. Current blocker
 
 The admitted executor can test a candidate using the proposed 50-pin baseline
@@ -257,6 +347,8 @@ PREPARED
   -> GRANT_PROJECTION_INTENT
   -> GRANT_PROJECTED
   -> SOURCE_AND_PUBLISHER_RESERVED
+  -> ADMISSION_INTENT
+  -> ADMISSION_RECONCILED
   -> SOURCE_BINDING_INTENT
   -> SOURCE_BOUND
   -> SOURCE_PASSED
@@ -267,9 +359,10 @@ PREPARED
   -> RETIRED
 ```
 
-The immutable genesis fixes the prospective grant ID, campaign, consumer,
-format, policy closure, and journal location before approval. The later human
-approval reference is appended afterward.
+The immutable genesis fixes the prospective grant ID, unique admission marker,
+campaign, consumer, format, policy closure, and journal location before
+approval. The exact grant packet repeats that marker. The later human approval
+reference is appended afterward.
 
 Before every public write, the journal contains an exact intent record and
 body digest. After the write, the operator reconciles the provider response and
@@ -281,12 +374,61 @@ Missing, ambiguous, duplicated, broken, truncated, rolled-back, or lost state
 is terminal. Provider comments mirror evidence; they do not replace the
 journal. There is one operator and no journal reconstruction from GitHub.
 
+`ADMISSION_INTENT` is durably appended and acknowledged before the only
+admission-comment POST. It binds the grant and journal sequence, repository ID
+and name, consumer pull request, exact `H/B/M`, review and policy identities,
+workflow path and SHA, pinned operator account and credential class, target
+endpoint and method, complete UTF-8 admission body, byte length, SHA-256,
+unique grant/admission marker, final admission footer, a complete paginated
+pre-write comment and relevant-run inventory digest, the provider-visible
+source-run correlation rule, and the bounded reconciliation deadline. The
+admission body carries the grant ID and a unique admission marker fixed by the
+immutable journal genesis and exact grant packet before `ADMISSION_INTENT`.
+The intent then hashes the complete body; the body does not contain the intent
+record digest. Once that state exists, no restart path is allowed to POST the
+admission comment again.
+
+`ADMISSION_RECONCILED` is appended only after complete provider scans
+authenticate both sides:
+
+1. exactly one new comment outside the pre-write inventory, with the expected
+   database and node IDs, repository and pull-request route, author account and
+   association, exact body bytes and digest, `created_at == updated_at`, no edit
+   or minimization, and matching REST and GraphQL representations; and
+2. exactly one corresponding attempt-1 source run, with the expected
+   repository, `issue_comment` event, workflow path, ref and SHA, triggering
+   actor, pull request, policy, `H/B/M`, review digest, admission comment ID and
+   body digest, and bounded creation interval.
+
+Run-list timing or a display title alone is not correspondence. The trusted
+gate emits one canonical JSON dispatch record, constructed only from validated
+fields, in its completed authenticated gate-job log. The record binds
+`GITHUB_RUN_ID`, attempt, admission comment ID, admission marker and body
+digest, pull request, grant, `H/B/M`, review and policy digests. The gate passes
+the same fields to the reusable source guard in that workflow run. The operator
+reads the completed log by
+exact run and gate-job IDs and hashes the log bytes before appending
+`ADMISSION_RECONCILED`. That journal record binds the run and job IDs, dispatch
+record and log digests, comment identities and body digest, complete-scan
+digests, and reconciliation time. A provider-visible run name derived from the
+grant and comment ID is only a locator for the complete scan, not authority.
+
+After any response loss or process restart at `ADMISSION_INTENT`, the operator
+enters reconciliation-only mode. It rereads complete comment and workflow-run
+pagination and never issues another POST. One exact comment and one exact run
+advance to `ADMISSION_RECONCILED`; zero until the bounded deadline, more than
+one, or any mismatch is terminal and spends the grant. A comment without its
+run, a run without its exact comment, a missing dispatch record, or an
+incompletely paginated scan is also terminal. Provider success responses are
+still reconciled by the same reads.
+
 ## 10. Dispatch and binding order
 
 The grant packet pins the complete admission text and digest before it is
-posted. The operator first appends `SOURCE_AND_PUBLISHER_RESERVED`. Both
-one-use slots are therefore spent before the source can finish and
-automatically create a publisher run.
+posted. The operator first appends `SOURCE_AND_PUBLISHER_RESERVED`, then the
+exact `ADMISSION_INTENT`, and only then performs the one allowed POST. Both
+one-use slots are therefore spent before the admission event can dispatch the
+source or automatically create a publisher run.
 
 Posting that one exact admission comment is the sole event allowed to dispatch
 candidate execution. It uses a pinned user credential or separately approved
@@ -294,10 +436,21 @@ GitHub App whose event is proven to trigger the gate; `GITHUB_TOKEN` is not
 accepted for this dispatch.
 
 A cheap source guard starts first and waits within a bounded window. The
-operator reconciles the admission comment and source run, appends the exact
-source-binding intent, posts the non-dispatching `SOURCE_BINDING` comment,
-reconciles its provider ID, and reaches `SOURCE_BOUND`. Only then may candidate
-execution begin.
+operator must first reach `ADMISSION_RECONCILED` with the exact admission
+comment and corresponding source run. It then appends the exact source-binding
+intent, whose body binds the grant, admission comment ID and digest, source run
+ID and attempt, dispatch-record digest, and exact `H/B/M`. It posts the
+non-dispatching `SOURCE_BINDING` comment once, reconciles its provider ID and
+exact bytes, and reaches `SOURCE_BOUND`. Only then may candidate execution
+begin.
+
+The live operator may issue the sole POST only as the uninterrupted
+continuation that created and synced `ADMISSION_INTENT`. A process that starts
+with a tail already at or after `ADMISSION_INTENT` has no POST path and invokes
+only reconciliation. This remains true when the earlier response was absent,
+malformed, timed out, or reported failure. A restart before the POST therefore
+finds zero comments, becomes terminal at the bounded deadline, and consumes the
+already-reserved grant rather than attempting repair.
 
 The grant projection and both binding comments contain no admission footer.
 Their expected comment events may create cheap ignored gate/source-inspection
@@ -392,8 +545,50 @@ Implementation must prove all of the following:
 
 ## 14. Required hostile tests
 
-The implementation test matrix must refuse, for the intended reason and before
-authority is created:
+The implementation test matrix drives the actual production resolver, journal
+adapter, guards, publisher, and external verifier with provider-shaped inputs.
+It asserts the earliest intended refusal and absence of downstream effects.
+The invariant-linked production cases are:
+
+- **EP-N-001:** candidate fields, a standing technical comment, and a receipt
+  each attempt to select the grant or expected tuple; trusted resolution stays
+  ordinary or refuses before reservation.
+- **EP-N-002:** independently mutate each canonical, wheel, module, lock, and
+  installed-set member at qualification, publication, and verification; the
+  earliest production validator refuses the changed member.
+- **EP-N-003:** deliver the admission event without an acknowledged
+  `SOURCE_AND_PUBLISHER_RESERVED`; the real source guard executes no candidate
+  code and refuses.
+- **EP-N-004:** persist the exact admission comment but lose the POST response,
+  restart the real operator at `ADMISSION_INTENT`, and expose the corresponding
+  provider-shaped source run and dispatch record. Reconciliation appends one
+  `ADMISSION_RECONCILED`, performs no second POST or dispatch, and rejects zero,
+  duplicate, wrong-marker, wrong-body, wrong-comment, wrong-run,
+  missing-dispatch-record, or incomplete-pagination variants as terminal.
+- **EP-N-005:** start the source run with a missing or mismatched reconciled
+  comment ID, body digest, correlation value, run ID, dispatch record, or
+  `SOURCE_BOUND`. The production guard waits only within its bound and executes
+  no candidate code. Attempting `SOURCE_BINDING_INTENT` before
+  `ADMISSION_RECONCILED` also refuses.
+- **EP-N-006:** expose a ticket to the production publisher before an exact
+  `PUBLISHER_BOUND`; it downloads neither the ticket nor any provisional
+  artifact and refuses.
+- **EP-N-007:** expose a duplicate admission event, second source or publisher
+  run, attempt 2, or concurrency race. The relevant production gate refuses and
+  the campaign becomes terminal; a second admission comment cannot rely on the
+  shared `ofarm-pr-<PR>` concurrency group as a one-use lock.
+- **EP-N-008:** provide a self-selecting, early, missing, duplicate, or
+  partial-publication transition receipt. The external verifier appends no
+  `ACCEPTED` record.
+- **EP-N-009:** introduce policy or lifecycle drift, revocation, expiry,
+  sunset, response ambiguity, or partial failure at every applicable boundary;
+  the earliest production gate refuses with no retry or partial credit.
+- **EP-N-010:** run the unchanged ordinary no-grant fixture byte for byte, then
+  present the transition tuple from PR #456 and another foreign consumer. The
+  ordinary result is unchanged and both foreign transition requests refuse.
+
+Additional coverage must refuse, for the intended reason and before authority
+is created:
 
 - wrong repository, PR, `H/B/M`, review, admission, policy, workflow, lock,
   installed set, canonical manifest, wheel, module bytes, or artifact tuple;
