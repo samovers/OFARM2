@@ -140,10 +140,10 @@ generic later failure does not satisfy them.
 | --- | --- | --- | --- |
 | EP-INV-001 | Only the retained owner decision and trusted resolver can select transition mode. | Candidate data, a standing comment, or a receipt supplies the expected grant or tuple. | `EP-N-001`: production resolution stays ordinary or refuses before reservation. |
 | EP-INV-002 | Canonical manifest, wheel, locks, installed set, and module bytes are one exact tuple. | Any member differs at qualification, publication, or external verification. | `EP-N-002`: the earliest production validator refuses. |
-| EP-INV-003 | Both one-use slots are durably reserved before the admission write can dispatch work. | The exact admission event exists while `SOURCE_AND_PUBLISHER_RESERVED` is absent or not acknowledged. | `EP-N-003`: the production source guard refuses before candidate execution. |
+| EP-INV-003 | Before the sole admission POST, the operator journal adapter requires acknowledged `SOURCE_AND_PUBLISHER_RESERVED`. Before candidate execution, the source guard authenticates the provider-visible source-binding projection of that reservation. External acceptance requires the projection to match the actual journal. | The operator tail lacks the reservation; the provider projection omits or malforms its reservation reference; or well-formed provider records disagree with the journal. | `EP-N-003`: the adapter makes no admission POST, the guard executes no candidate code for a missing or malformed projection, and the verifier appends no `ACCEPTED` record for journal disagreement. |
 | EP-INV-004 | Every public write has an exact prior intent and one reconciled provider result; ambiguity never causes a second write. | The admission POST succeeds but its response is lost, then the operator restarts. | `EP-N-004`: reconciliation finds exactly one comment and source run; a second POST or dispatch path refuses. |
-| EP-INV-005 | Candidate execution cannot begin before exact admission and source binding. | The source run has a wrong or unreconciled comment ID, body digest, run identity, or no `SOURCE_BOUND`. | `EP-N-005`: the production guard waits only within its bound, then refuses without executing candidate code. |
-| EP-INV-006 | The publisher cannot download the ticket or provisional artifacts before exact publisher binding. | A publisher run sees a ticket while `PUBLISHER_BOUND` is absent or mismatched. | `EP-N-006`: the production publisher downloads no artifact and refuses. |
+| EP-INV-005 | The operator may post `SOURCE_BINDING` only after acknowledged `ADMISSION_RECONCILED`. Candidate execution requires exact provider-visible admission and source-binding records. External acceptance requires those records to match `ADMISSION_RECONCILED` and `SOURCE_BOUND` in the journal. | The prior journal state is wrong; a provider field conflicts with independently reread GitHub records; a projected journal reference is missing or malformed; or well-formed provider records disagree with the journal. | `EP-N-005`: the adapter makes no binding POST, the guard executes no candidate code for an observable provider-record defect, and the verifier appends no `ACCEPTED` record for journal disagreement. |
+| EP-INV-006 | The operator may post `PUBLISHER_BINDING` only after acknowledged `SOURCE_PASSED`. Artifact download requires an exact provider-visible publisher-binding record. External acceptance requires that record to match `SOURCE_PASSED` and `PUBLISHER_BOUND` in the journal. | The prior journal state is wrong; a binding field conflicts with independently reread GitHub records; a projected journal reference is missing or malformed; or well-formed provider records disagree with the journal. | `EP-N-006`: the adapter makes no binding POST, the publisher downloads no artifact for an observable provider-record defect, and the verifier appends no `ACCEPTED` record for journal disagreement. |
 | EP-INV-007 | The grant permits exactly one source run and one publisher run, both attempt 1. | A duplicate event, second run, rerun, attempt 2, or concurrency race appears. | `EP-N-007`: the relevant guard or publisher refuses and the campaign becomes terminal. |
 | EP-INV-008 | Receipt creation and external acceptance cannot self-select policy or precede complete publication. | A receipt supplies its own expected policy/grant, is uploaded early, is missing, or follows a partial artifact set. | `EP-N-008`: external verification refuses and no `ACCEPTED` state is appended. |
 | EP-INV-009 | Lifecycle drift, policy drift, revocation, expiry, sunset, and ambiguous or partial failure are vetoes. | Any one changes after freeze or before acceptance. | `EP-N-009`: the earliest applicable production gate refuses with no retry or partial credit. |
@@ -370,6 +370,13 @@ appends its immutable ID and digest. A projected or bound state is not reached
 until both records exist. An unknown response is reconciled by exact identity;
 it is never retried as a fresh write.
 
+Before creating each write intent, the journal adapter checks the acknowledged
+prior state required for that write. A mismatch refuses before the provider
+write. A public body may name only journal records whose sequence numbers and
+digests already exist and are acknowledged when that body is constructed. The
+intent then hashes the complete body; the body never contains the digest of the
+intent that hashes it or of a future reconciliation record.
+
 Missing, ambiguous, duplicated, broken, truncated, rolled-back, or lost state
 is terminal. Provider comments mirror evidence; they do not replace the
 journal. There is one operator and no journal reconstruction from GitHub.
@@ -438,11 +445,15 @@ accepted for this dispatch.
 A cheap source guard starts first and waits within a bounded window. The
 operator must first reach `ADMISSION_RECONCILED` with the exact admission
 comment and corresponding source run. It then appends the exact source-binding
-intent, whose body binds the grant, admission comment ID and digest, source run
-ID and attempt, dispatch-record digest, and exact `H/B/M`. It posts the
-non-dispatching `SOURCE_BINDING` comment once, reconciles its provider ID and
-exact bytes, and reaches `SOURCE_BOUND`. Only then may candidate execution
-begin.
+intent. Its complete body binds the grant; the existing
+`SOURCE_AND_PUBLISHER_RESERVED` and `ADMISSION_RECONCILED` sequence numbers and
+record digests; admission comment ID and digest; source run ID and attempt;
+dispatch-record digest; and exact `H/B/M`. It does not name its own intent or
+the future `SOURCE_BOUND` record. The operator posts the non-dispatching
+`SOURCE_BINDING` comment once, reconciles its provider ID and exact bytes, and
+reaches `SOURCE_BOUND` in the journal. Independently, the source guard begins
+candidate execution only after authenticating the exact provider-visible
+admission and source-binding records and every projected field.
 
 The live operator may issue the sole POST only as the uninterrupted
 continuation that created and synced `ADMISSION_INTENT`. A process that starts
@@ -457,9 +468,19 @@ Their expected comment events may create cheap ignored gate/source-inspection
 runs, but must never dispatch candidate work. Their exact run inventory and
 cost belong in the future grant packet.
 
-The source and publisher guards validate provider records. They do not read or
-write the external journal. External verification later proves byte-for-byte
-agreement between provider state and the journal.
+The operator journal adapter sees the acknowledged journal and checks required
+prior state before each public write; its refusal prevents that write and its
+downstream dispatch or binding. The source and publisher guards see
+authenticated provider records and validate their exact projection fields
+before candidate execution or artifact download. They independently rederive
+provider identity fields from authenticated GitHub comments, runs, jobs, and
+artifact metadata. A projected journal sequence or digest is opaque to those
+guards except for required presence and canonical encoding. They do not read or
+write the external journal, and an authentic provider projection is not proof
+that the journal contains the named record. The external verifier sees both the
+complete acknowledged journal and provider records. Before accepting a receipt,
+it proves byte-for-byte agreement and refuses any mismatch, preventing
+`ACCEPTED`, `RETIRED`, and use of the receipt in a final packet.
 
 ## 11. Ticket, publisher, receipt, and acceptance
 
@@ -471,13 +492,20 @@ provisional inventory. It uploads the transition ticket last.
 The automatic default-branch publisher initially reads only bounded provider
 metadata. The operator verifies source success and ticket-last inventory,
 appends `SOURCE_PASSED`, observes the exact publisher run and ticket identity,
-and appends `PUBLISHER_BINDING_INTENT`. Only then may the operator post the
-non-dispatching `PUBLISHER_BINDING` comment.
+and constructs the complete publisher-binding body. That body binds the grant;
+the existing `SOURCE_BOUND` and `SOURCE_PASSED` sequence numbers and record
+digests; exact source and publisher run identities and attempts; and exact
+ticket ID and provider digest. It does not name its own intent or the future
+`PUBLISHER_BOUND` record. The operator appends `PUBLISHER_BINDING_INTENT`, then
+may post the non-dispatching `PUBLISHER_BINDING` comment once.
 
-After reconciling that comment, the journal reaches `PUBLISHER_BOUND`. Only
-then may the publisher download the ticket by exact ID, verify the provider
-digest, safely extract it, and download the remaining provisional artifacts by
-exact ID.
+After reconciling that comment, the journal reaches `PUBLISHER_BOUND`.
+Independently, the publisher may download nothing until it authenticates the
+exact provider-visible `PUBLISHER_BINDING` record and all projected fields. It
+then downloads the ticket by exact ID, verifies the provider digest, safely
+extracts it, and downloads the remaining provisional artifacts by exact ID.
+The provider record does not prove that the external journal reached
+`PUBLISHER_BOUND`; the external verifier proves that agreement later.
 
 Trusted policy independently derives the candidate tuple and repeats every
 existing substantive, platform, native, source-binding, safe-extraction, and
@@ -486,7 +514,7 @@ inventory check. It uploads the same five established evidence artifacts.
 The transition receipt binds:
 
 - prerequisite policy and exact grant;
-- journal and provider records;
+- provider records and their projected journal references;
 - consumer `H/B/M`, review, and admission;
 - source and publisher runs, both attempt 1;
 - ticket ID and digest;
@@ -556,23 +584,40 @@ The invariant-linked production cases are:
 - **EP-N-002:** independently mutate each canonical, wheel, module, lock, and
   installed-set member at qualification, publication, and verification; the
   earliest production validator refuses the changed member.
-- **EP-N-003:** deliver the admission event without an acknowledged
-  `SOURCE_AND_PUBLISHER_RESERVED`; the real source guard executes no candidate
-  code and refuses.
+- **EP-N-003:** give the production journal adapter a tail without acknowledged
+  `SOURCE_AND_PUBLISHER_RESERVED`; it creates no `ADMISSION_INTENT`, makes no
+  admission POST, and dispatches no source run. Separately give the source guard
+  a source-binding comment whose reservation sequence or digest is absent or
+  not canonically encoded; it executes no candidate code. Finally provide
+  authentic, internally consistent provider records with a well-formed
+  reservation reference that is absent from or different in the journal; the
+  external verifier appends no `ACCEPTED` record.
 - **EP-N-004:** persist the exact admission comment but lose the POST response,
   restart the real operator at `ADMISSION_INTENT`, and expose the corresponding
   provider-shaped source run and dispatch record. Reconciliation appends one
   `ADMISSION_RECONCILED`, performs no second POST or dispatch, and rejects zero,
   duplicate, wrong-marker, wrong-body, wrong-comment, wrong-run,
   missing-dispatch-record, or incomplete-pagination variants as terminal.
-- **EP-N-005:** start the source run with a missing or mismatched reconciled
-  comment ID, body digest, correlation value, run ID, dispatch record, or
-  `SOURCE_BOUND`. The production guard waits only within its bound and executes
-  no candidate code. Attempting `SOURCE_BINDING_INTENT` before
-  `ADMISSION_RECONCILED` also refuses.
-- **EP-N-006:** expose a ticket to the production publisher before an exact
-  `PUBLISHER_BOUND`; it downloads neither the ticket nor any provisional
-  artifact and refuses.
+- **EP-N-005:** give the journal adapter a tail other than acknowledged
+  `ADMISSION_RECONCILED`; it creates no `SOURCE_BINDING_INTENT` and makes no
+  `SOURCE_BINDING` write. Give the source guard a binding whose projected
+  journal sequence or digest is missing or malformed, or whose admission,
+  comment body, marker, run, dispatch, or `H/B/M` field conflicts with the
+  independently reread GitHub comment, run, or gate-job record; it waits only
+  within its bound and executes no candidate code. Then provide authentic,
+  internally consistent provider records with well-formed projections that
+  disagree with `ADMISSION_RECONCILED` or `SOURCE_BOUND` in the journal; the
+  external verifier appends no `ACCEPTED` record.
+- **EP-N-006:** give the journal adapter a tail other than acknowledged
+  `SOURCE_PASSED`; it creates no `PUBLISHER_BINDING_INTENT` and makes no
+  `PUBLISHER_BINDING` write. Give the publisher a binding whose projected
+  journal sequence or digest is missing or malformed, or whose source run,
+  publisher run, attempt, ticket ID, or provider digest conflicts with
+  independently reread GitHub run or artifact metadata; it downloads neither
+  the ticket nor provisional artifacts. Then provide authentic, internally
+  consistent provider records with well-formed projections that disagree with
+  `SOURCE_PASSED` or `PUBLISHER_BOUND` in the journal; the external verifier
+  appends no `ACCEPTED` record.
 - **EP-N-007:** expose a duplicate admission event, second source or publisher
   run, attempt 2, or concurrency race. The relevant production gate refuses and
   the campaign becomes terminal; a second admission comment cannot rely on the
@@ -600,19 +645,24 @@ is created:
 - a credential, raw URL, redirect, mirror, or cache in the public OFARM read;
 - missing public-read request IDs, headers, response digests, or independent
   source/publisher/verifier traversals;
-- missing or broken journal records, tail mismatch, second writer, or
-  reconstruction from comments;
+- missing or broken journal records, tail mismatch, second writer, provider
+  projections that disagree with the journal, or reconstruction from comments;
 - technical comments dispatching candidate work;
-- candidate execution before `SOURCE_BOUND`;
-- ticket or artifact download before `PUBLISHER_BOUND`;
+- candidate execution before exact provider-visible admission and source
+  binding;
+- ticket or artifact download before exact provider-visible publisher binding;
 - second source or publisher run, attempt 2, concurrency race, or replay;
 - policy drift, lifecycle drift, revocation, expiry, or sunset;
 - partial or failed publication presented as accepted;
 - a receipt selecting its own expected policy; and
 - any attempt by PR #456 to use the transition.
 
-Every refusal must occur at the earliest applicable gate. A generic later
-failure is insufficient.
+Every refusal must occur at the earliest gate that can observe the evidence. A
+bad journal predecessor refuses at the operator adapter before the public
+write. A bad provider projection refuses at the source guard or publisher
+before candidate execution or artifact download. An authentic provider record
+whose projection disagrees with the external journal refuses at the external
+verifier before `ACCEPTED`. A generic later failure is insufficient.
 
 ## 15. Delivery sequence under the current protocol
 
