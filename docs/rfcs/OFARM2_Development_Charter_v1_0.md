@@ -1,6 +1,6 @@
 # OFARM2 Development Charter
 
-**Version 1.0 · Proposed for the pre-deployment MVP**
+**Version 1.0 · Pre-deployment MVP**
 
 The owner decides what OFARM2 should achieve, what it may cost and which significant risks are acceptable. Codex owns the engineering and delivery within the authority granted.
 
@@ -51,7 +51,9 @@ First check the governing records, existing answers and available authority. If 
 
 Name the action that failed and the user outcome it prevents. Trace the constraint to its source. Distinguish an owner instruction, a binding rule, a necessary technical protection, a proposed precaution and an engineering preference.
 
-Check simpler alternatives and the original assumptions. Codex may revise its own unadopted precautions inside the approved scope while preserving required protections and existing commitments. If the rule is binding, retain it and propose a separate amendment when justified. If its authority is unclear, keep the stronger existing restriction on that action. Continue independent authorized work.
+Check simpler alternatives and the original assumptions. Codex may revise a precaution it proposed within the approved scope if no owner instruction, governing rule, accepted decision or approved design requires it. Preserve all required protections and existing commitments. Follow the Delivery Protocol when a change requires a new decision.
+
+If a rule is binding, retain it and propose a separate amendment when justified. If its authority is unclear, keep the stronger existing restriction on that action. Continue independent authorized work.
 
 ## 8. Build for the resources available
 
@@ -77,9 +79,11 @@ Use ordinary language first. Explain the problem, why it matters, the recommende
 
 **ORCHESTRATOR** coordinates the existing delivery chats, verifies that handoffs were received and keeps one platform map. It distinguishes local demonstrations, reviewed work, merged changes and production use. It shows what works, what is waiting and what can proceed in parallel.
 
-**DECISIONS** is the single inbox for new owner choices. Check for an existing answer before raising a choice. Keep the original question or complete packet and the owner's later direct reply together as required. Retain historical approvals in their original tasks. A reference, summary or forwarded message cannot grant authority.
+**DECISIONS** is the single inbox for new owner choices. Check for an existing answer first. For a governed decision, present the complete live card or final packet in DECISIONS and wait for the owner's own later, exact reply in that same Codex task. After presenting a final packet, end the turn without merging.
 
-**Delivery chats** own the technical work and its evidence. They coordinate directly through the permitted channels and report results, remaining limits and the next step. The owner should never have to relay instructions between agents.
+Verify both original messages in order, the named pull request, the applicable revision and any later stop before acting. Preserve earlier decisions in their original tasks. A link helps another chat find the record. Reading or forwarding it cannot transfer approval or merge authority to another task. If the task holding the decision cannot perform an action reserved to it, stop that action.
+
+**Delivery chats** own the technical work and its evidence. They coordinate through permitted channels and report results, remaining limits and the next step. Agents handle routine handoffs so the owner only needs to give decisions directly where required.
 
 ## 13. When progress stalls
 
