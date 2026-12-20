@@ -1,0 +1,1067 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ofarm:si-c17-per-use-source-interpretation:v0.1",
+  "title": "SI C17 independently selected per-use source interpretation v0.1",
+  "$comment": "Adopted for generic software construction only. Selected normative source interpretation, not alleged facts, source authentication, legal applicability or production admission. All referenced originals must be independently selected by the existing consumer catalog. No network or new selector API.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "ofarm.siC17PerUseSourceInterpretation.v0.1"
+    },
+    "interpretationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requirementsBinding": {
+      "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+    },
+    "recordBinding": {
+      "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+    },
+    "scope": {
+      "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-domain/proposition/v0.1#/$defs/C17/properties/scope"
+    },
+    "useType": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "classification": {
+          "enum": [
+            "SURFACE_AREA",
+            "CLOSED_SPACE",
+            "SEED_TREATMENT",
+            "UNKNOWN"
+          ]
+        },
+        "basis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "binding",
+              "pointer"
+            ],
+            "properties": {
+              "role": {
+                "const": "USE_CLASSIFICATION"
+              },
+              "binding": {
+                "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+              },
+              "pointer": {
+                "const": ""
+              }
+            }
+          },
+          "minItems": 0
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "classification",
+        "basis",
+        "reason"
+      ]
+    },
+    "fieldSelections": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "productName": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reads": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/read"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "reads"
+          ]
+        },
+        "productAuthorization": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reads": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/read"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "reads"
+          ]
+        },
+        "useDate": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reads": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/read"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "reads"
+          ]
+        },
+        "startHour": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reads": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/read"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "reads"
+          ]
+        },
+        "dose": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reads": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/read"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "reads"
+          ]
+        },
+        "location": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reads": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/read"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "reads"
+          ]
+        },
+        "treatedFraction": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reads": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/read"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "reads"
+          ]
+        },
+        "treatedArea": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reads": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/read"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "reads"
+          ]
+        },
+        "cropSituation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reads": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/read"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "reads"
+          ]
+        },
+        "growthStage": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reads": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/read"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "reads"
+          ]
+        },
+        "professionalUserName": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reads": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/read"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "reads"
+          ]
+        },
+        "professionalUserAddress": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reads": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/read"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "reads"
+          ]
+        },
+        "holdingOrLegalIdentifier": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reads": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/read"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "reads"
+          ]
+        },
+        "trainingCard": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reads": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/read"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "reads"
+          ]
+        },
+        "equipment": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reads": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/read"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "reads"
+          ]
+        }
+      },
+      "required": [
+        "productName",
+        "productAuthorization",
+        "useDate",
+        "startHour",
+        "dose",
+        "location",
+        "treatedFraction",
+        "treatedArea",
+        "cropSituation",
+        "growthStage",
+        "professionalUserName",
+        "professionalUserAddress",
+        "holdingOrLegalIdentifier",
+        "trainingCard",
+        "equipment"
+      ]
+    },
+    "conditionalRequirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "startHour": {
+          "$ref": "#/$defs/condition"
+        },
+        "growthStage": {
+          "$ref": "#/$defs/condition"
+        },
+        "eppoCode": {
+          "$ref": "#/$defs/condition"
+        },
+        "treatedFraction": {
+          "$ref": "#/$defs/condition"
+        },
+        "equipment": {
+          "$ref": "#/$defs/condition"
+        }
+      },
+      "required": [
+        "startHour",
+        "growthStage",
+        "eppoCode",
+        "treatedFraction",
+        "equipment"
+      ]
+    },
+    "iacsAvailability": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "disposition": {
+          "enum": [
+            "AVAILABLE",
+            "UNAVAILABLE",
+            "UNKNOWN",
+            "REVIEW_REQUIRED",
+            "SOURCE_UNAVAILABLE",
+            "CONFLICTED"
+          ]
+        },
+        "basis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "binding",
+              "pointer"
+            ],
+            "properties": {
+              "role": {
+                "const": "IACS_AVAILABILITY"
+              },
+              "binding": {
+                "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+              },
+              "pointer": {
+                "const": ""
+              }
+            }
+          },
+          "minItems": 0
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "disposition",
+        "basis",
+        "reason"
+      ]
+    },
+    "timeMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "enum": [
+            "EXECUTION_START",
+            "EVENT_TIME_AS_EXECUTION_START",
+            "UNKNOWN"
+          ]
+        },
+        "source": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/read"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timeBasis": {
+          "enum": [
+            "EXECUTION_INTERVAL",
+            "OBSERVED_INTERVAL",
+            "UNKNOWN"
+          ]
+        },
+        "calendarRule": {
+          "const": "PRESERVE_ORIGINAL_KNOWN_OFFSET_NO_DEFAULT_CONVERSION"
+        },
+        "linkageBasis": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/read"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "role",
+        "source",
+        "timeBasis",
+        "calendarRule",
+        "linkageBasis"
+      ]
+    },
+    "unitMappings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dose": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "encoding": {
+              "enum": [
+                "COMPOUND_PER_HECTARE",
+                "SPLIT_PER_HECTARE",
+                "UNKNOWN"
+              ]
+            },
+            "definitionSources": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "role",
+                  "binding",
+                  "pointer"
+                ],
+                "properties": {
+                  "role": {
+                    "const": "UNIT_MEANING"
+                  },
+                  "binding": {
+                    "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+                  },
+                  "pointer": {
+                    "const": ""
+                  }
+                }
+              },
+              "minItems": 0
+            },
+            "numeratorMeaning": {
+              "enum": [
+                "KILOGRAM_PRODUCT",
+                "LITRE_PRODUCT",
+                "UNKNOWN"
+              ]
+            },
+            "denominatorMeaning": {
+              "enum": [
+                "ONE_HECTARE",
+                "UNKNOWN"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "encoding",
+            "definitionSources",
+            "numeratorMeaning",
+            "denominatorMeaning",
+            "reason"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "encoding": {
+                    "not": {
+                      "const": "UNKNOWN"
+                    }
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "definitionSources": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "encoding": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "numeratorMeaning": {
+                    "const": "UNKNOWN"
+                  },
+                  "denominatorMeaning": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "encoding": {
+                    "enum": [
+                      "COMPOUND_PER_HECTARE",
+                      "SPLIT_PER_HECTARE"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "numeratorMeaning": {
+                    "enum": [
+                      "KILOGRAM_PRODUCT",
+                      "LITRE_PRODUCT"
+                    ]
+                  },
+                  "denominatorMeaning": {
+                    "const": "ONE_HECTARE"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "encoding": {
+                    "const": "SPLIT_PER_HECTARE"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "definitionSources": {
+                    "minItems": 2
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "treatedArea": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "encoding": {
+              "enum": [
+                "HECTARES",
+                "UNKNOWN"
+              ]
+            },
+            "definitionSources": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "role",
+                  "binding",
+                  "pointer"
+                ],
+                "properties": {
+                  "role": {
+                    "const": "UNIT_MEANING"
+                  },
+                  "binding": {
+                    "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+                  },
+                  "pointer": {
+                    "const": ""
+                  }
+                }
+              },
+              "minItems": 0
+            },
+            "numeratorMeaning": {
+              "enum": [
+                "AREA",
+                "UNKNOWN"
+              ]
+            },
+            "denominatorMeaning": {
+              "enum": [
+                "NONE",
+                "UNKNOWN"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "encoding",
+            "definitionSources",
+            "numeratorMeaning",
+            "denominatorMeaning",
+            "reason"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "encoding": {
+                    "not": {
+                      "const": "UNKNOWN"
+                    }
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "definitionSources": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "encoding": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "numeratorMeaning": {
+                    "const": "UNKNOWN"
+                  },
+                  "denominatorMeaning": {
+                    "const": "UNKNOWN"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "encoding": {
+                    "const": "HECTARES"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "numeratorMeaning": {
+                    "const": "AREA"
+                  },
+                  "denominatorMeaning": {
+                    "const": "NONE"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "dose",
+        "treatedArea"
+      ]
+    },
+    "personJoin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "enum": [
+            "EXACT_IDENTIFIER_SCHEME_VALUE",
+            "UNKNOWN"
+          ]
+        },
+        "professionalUser": {
+          "oneOf": [
+            {
+              "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sourceIdentifier": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/read"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "partyIdentifier": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/read"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "schemeMeaningSources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "binding",
+              "pointer"
+            ],
+            "properties": {
+              "role": {
+                "const": "IDENTIFIER_SCHEME_MEANING"
+              },
+              "binding": {
+                "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+              },
+              "pointer": {
+                "const": ""
+              }
+            }
+          },
+          "minItems": 0
+        },
+        "personSectionBasis": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/read"
+          },
+          "minItems": 0
+        },
+        "useApplicabilityBasis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "binding",
+              "pointer"
+            ],
+            "properties": {
+              "role": {
+                "const": "PERSON_USE_LINK"
+              },
+              "binding": {
+                "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+              },
+              "pointer": {
+                "const": ""
+              }
+            }
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "method",
+        "professionalUser",
+        "sourceIdentifier",
+        "partyIdentifier",
+        "schemeMeaningSources",
+        "personSectionBasis",
+        "useApplicabilityBasis"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "EXACT_IDENTIFIER_SCHEME_VALUE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "professionalUser": {
+                "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+              },
+              "sourceIdentifier": {
+                "$ref": "#/$defs/read"
+              },
+              "partyIdentifier": {
+                "$ref": "#/$defs/read"
+              },
+              "schemeMeaningSources": {
+                "minItems": 1
+              },
+              "personSectionBasis": {
+                "minItems": 1
+              },
+              "useApplicabilityBasis": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "interpretationScope": {
+      "const": "GENERIC_CONSTRUCTION_ONLY"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "interpretationId",
+    "requirementsBinding",
+    "recordBinding",
+    "scope",
+    "useType",
+    "fieldSelections",
+    "conditionalRequirements",
+    "iacsAvailability",
+    "timeMapping",
+    "unitMappings",
+    "personJoin",
+    "interpretationScope"
+  ],
+  "$defs": {
+    "read": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding": {
+          "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+        },
+        "pointer": {
+          "type": "string",
+          "pattern": "^(?:/(?:[^~/]|~0|~1)*)*$"
+        }
+      },
+      "required": [
+        "role",
+        "binding",
+        "pointer"
+      ]
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "disposition": {
+          "enum": [
+            "REQUIRED",
+            "NOT_REQUIRED",
+            "UNKNOWN",
+            "REVIEW_REQUIRED",
+            "SOURCE_UNAVAILABLE",
+            "CONFLICTED"
+          ]
+        },
+        "basis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "binding",
+              "pointer"
+            ],
+            "properties": {
+              "role": {
+                "const": "FIELD_APPLICABILITY"
+              },
+              "binding": {
+                "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+              },
+              "pointer": {
+                "const": ""
+              }
+            }
+          },
+          "minItems": 0
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "disposition",
+        "basis",
+        "reason"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "disposition": {
+                "enum": [
+                  "REQUIRED",
+                  "NOT_REQUIRED"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "basis": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "meaningRead": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "enum": [
+            "USE_CLASSIFICATION",
+            "FIELD_APPLICABILITY",
+            "IACS_AVAILABILITY",
+            "UNIT_MEANING",
+            "IDENTIFIER_SCHEME_MEANING",
+            "PERSON_USE_LINK",
+            "PRODUCT_DECISION_RECORD",
+            "LOCATION_IDENTIFICATION",
+            "HOLDING_LEGAL_PERSON_LINK",
+            "EQUIPMENT_USE_EVIDENCE"
+          ]
+        },
+        "binding": {
+          "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+        },
+        "pointer": {
+          "const": ""
+        }
+      },
+      "required": [
+        "role",
+        "binding",
+        "pointer"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "useType": {
+            "properties": {
+              "classification": {
+                "enum": [
+                  "SURFACE_AREA",
+                  "CLOSED_SPACE",
+                  "SEED_TREATMENT"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "useType": {
+            "properties": {
+              "basis": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "iacsAvailability": {
+            "properties": {
+              "disposition": {
+                "enum": [
+                  "AVAILABLE",
+                  "UNAVAILABLE"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "iacsAvailability": {
+            "properties": {
+              "basis": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "kind": "act",
+  "selection": "Proposed portable file selection for OFARM2 #448",
+  "root": "owners/act",
+  "sourceRepository": "samovers/OFARM",
+  "sourceCommit": "3a51d046ebf823e0faa4252e9c37ccfa182036f3",
+  "fileCount": 26,
+  "files": [
+    {
+      "path": "act_common.py",
+      "rawSha256": "23ec92ae1cdcfa4554be7ded6af254629ea86c3979781c2b22662160e609bd2f",
+      "byteLength": 4481,
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/assertion_act_evidence/act_common.py",
+      "gitBlob": "b988e04a4b0d66b40251360534561f1eb9cefdfc"
+    },
+    {
+      "path": "act_report_contract.py",
+      "rawSha256": "06a027413c0f723f374e60a8b55e8422cdfbfcc10c98b78275d812f4fc7db7c2",
+      "byteLength": 2431,
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/assertion_act_evidence/act_report_contract.py",
+      "gitBlob": "08c2113fc4171d38bf5c3037ef0ae105349f56b9"
+    },
+    {
+      "path": "contract.json",
+      "rawSha256": "d32a1f07a394c9fdc9d8144c047b1b3e1e30c6ff5409dde6f2046159a23bb255",
+      "byteLength": 5905,
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_act_evidence/contract.json",
+      "gitBlob": "d799635680842b5af7682648893837ec295ad93e"
+    },
+    {
+      "path": "dependency-manifest.json",
+      "rawSha256": "6d761fc4edc73e0ca58453e6714b2d7b9a0981029ca4404f25ba768131daff81",
+      "byteLength": 748,
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_act_evidence/dependency-manifest.json",
+      "gitBlob": "8b10f71484935041a40a4c4699e4616f57a936b7"
+    },
+    {
+      "path": "schemas/act.schema.json",
+      "rawSha256": "844ebe7111ade587a4b513024e47cfaad86b89fff4134ef68cc9f0c21bbd94b5",
+      "byteLength": 3226,
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_act_evidence/schemas/act.schema.json",
+      "gitBlob": "3d6cf19139823d7a0ec53a7f9a857b368e584760"
+    },
+    {
+      "path": "schemas/content.schema.json",
+      "rawSha256": "c5bb163fff4378e38e930179a1b3ae272cdc8c9a251b437010b85639eb3e208c",
+      "byteLength": 2217,
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_act_evidence/schemas/content.schema.json",
+      "gitBlob": "5eda5c6903b56761316a73727f2044c1c25539cb"
+    },
+    {
+      "path": "schemas/context.schema.json",
+      "rawSha256": "a3cea25743dc64d46fbc3c45a926d235cb7841d75d6baeed496e682e0376771f",
+      "byteLength": 6036,
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_act_evidence/schemas/context.schema.json",
+      "gitBlob": "d0b2a9e7d20d9fcae139fb2436f62cf3a1d9efac"
+    },
+    {
+      "path": "schemas/contract.schema.json",
+      "rawSha256": "dd891d8b4886ef4812fe520526114354a2971b53fe5ea92f28ea1d8c9a241ce4",
+      "byteLength": 12060,
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_act_evidence/schemas/contract.schema.json",
+      "gitBlob": "94528937542bb1df7325cf8c83ed822a6b5d283e"
+    },
+    {
+      "path": "schemas/intent_profile.schema.json",
+      "rawSha256": "d1b1023410fcf72fd16194dd691f9d747efa923bf7bcaef44e1c5c81ce2a60b4",
+      "byteLength": 2385,
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_act_evidence/schemas/intent_profile.schema.json",
+      "gitBlob": "295398a66f9a39651be72da835cfd97e117e46db"
+    },
+    {
+      "path": "schemas/policy.schema.json",
+      "rawSha256": "488f43828f01dff18b23511967b215fd5bdefeb9f7657ea30a1b96e73c161d40",
+      "byteLength": 1736,
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_act_evidence/schemas/policy.schema.json",
+      "gitBlob": "dd7b06313d1992331a1999dc0b1f3f72141d9434"
+    },
+    {
+      "path": "schemas/report.schema.json",
+      "rawSha256": "182e814a4c6142f8c5260b4cb51ceb51db49004cb54928facafd58b3127883ff",
+      "byteLength": 3485,
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_act_evidence/schemas/report.schema.json",
+      "gitBlob": "e8d540cb4517c5cef48f4af5d68cd7b334502c9b"
+    },
+    {
+      "path": "schemas/wire.schema.json",
+      "rawSha256": "5e3ce7a23a736a9eefa377e80b2fe54f6de45468be186aaf307eb33497a491fb",
+      "byteLength": 1794,
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_act_evidence/schemas/wire.schema.json",
+      "gitBlob": "18ac7d9a083d956149498caa995b02d6792f6ead"
+    },
+    {
+      "path": "source-contracts/AssertionRecord.v0.2.json",
+      "rawSha256": "3a7044086a2b0a226109ac00b361332503d77b07efd602b29402662515b67f1e",
+      "byteLength": 40882,
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_act_evidence/source-contracts/AssertionRecord.v0.2.json",
+      "gitBlob": "4a477edb3a529879018386d5475c2f0310653b6a"
+    },
+    {
+      "path": "source-contracts/AuthorizationDecisionTrace.v0.1.json",
+      "rawSha256": "1cc9886c3a9787a76657753fb682dd29337f2b8485e51557607bb6736de1571d",
+      "byteLength": 3606,
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_act_evidence/source-contracts/AuthorizationDecisionTrace.v0.1.json",
+      "gitBlob": "19f59393dc6b7d60d4894b30079b9f2fae28b1dc"
+    },
+    {
+      "path": "source-contracts/ComplianceAssertionEffectIntent.v0.2.json",
+      "rawSha256": "1dc0d24b909aaabd39ddea2df89bdea1184d5c727ba7cbd488c8489cd26fe722",
+      "byteLength": 8044,
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_act_evidence/source-contracts/ComplianceAssertionEffectIntent.v0.2.json",
+      "gitBlob": "71793313c7d7d0663cc02d343d6852e13d9f31d6"
+    },
+    {
+      "path": "source-contracts/MeasurementEvidence.v0.1.json",
+      "rawSha256": "90c4cf2d1387633172e772c970d0c76889ceec0fca4682a5053914375bdc9280",
+      "byteLength": 13115,
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_act_evidence/source-contracts/MeasurementEvidence.v0.1.json",
+      "gitBlob": "e53439b3bd2dfe761c24763d3dbec17e11fb6786"
+    },
+    {
+      "path": "source-contracts/OperationAssertionEffectIntent.v0.2.json",
+      "rawSha256": "66825f09c714a2f4ad7dea2ee24d7f20bbd3a2c0f3241d5b14a6aff2227cf5f6",
+      "byteLength": 11441,
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_act_evidence/source-contracts/OperationAssertionEffectIntent.v0.2.json",
+      "gitBlob": "68da9259e3340fee12f7163c1234f5f79cd9ad59"
+    },
+    {
+      "path": "source-contracts/SemanticEventEnvelope.v0.1.json",
+      "rawSha256": "75662a6c4952a62b7e8f8e9de99c23c98899c692914a98ba4b752873f48bd1a4",
+      "byteLength": 4238,
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_act_evidence/source-contracts/SemanticEventEnvelope.v0.1.json",
+      "gitBlob": "aecf043acaffe9c21484536bfc662c682b496895"
+    },
+    {
+      "path": "source-contracts/StructureAssertionEffectIntent.v0.2.json",
+      "rawSha256": "56cf55fcb46cc39990b61261d62f307500e2da55dca1dd1ff831fb27997e93ad",
+      "byteLength": 7144,
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_act_evidence/source-contracts/StructureAssertionEffectIntent.v0.2.json",
+      "gitBlob": "4bcaccb4a249a4e8af549658b17e7f51b91ff432"
+    },
+    {
+      "path": "source-pins.json",
+      "rawSha256": "215d4cc524389e89bfd142f1c8fb4e9e24e87ac12a11ba122cc9f2e0494f01e8",
+      "byteLength": 8399,
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_act_evidence/source-pins.json",
+      "gitBlob": "9e853a5164f3f6ff0825b50aa513769d494cd4df"
+    },
+    {
+      "path": "sources/OFARM_AuthorizationEffectIntent_cases_v0_2.json",
+      "rawSha256": "bd4f69396b1510740ea9be1874b51683ca5d4b54ef52070ae41e8a3aa7ff0d05",
+      "byteLength": 736642,
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_act_evidence/sources/OFARM_AuthorizationEffectIntent_cases_v0_2.json",
+      "gitBlob": "984cde38b681e89eacdf1eb206d4fc59fbf70914"
+    },
+    {
+      "path": "sources/OFARM_StructureComplianceEffectIntent_cases_v0_2.json",
+      "rawSha256": "c7dbfaf155cfe63f95f38ab0556698c45a50a4268674dbe1c8366e47bc97d60a",
+      "byteLength": 416638,
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_act_evidence/sources/OFARM_StructureComplianceEffectIntent_cases_v0_2.json",
+      "gitBlob": "d520b4ea3270ce804ff977976699a383972dc59c"
+    },
+    {
+      "path": "sources/pr11-previous.md",
+      "rawSha256": "23feaaeff0ff47678eed8d44e661184e1f7e53db91b6abb42c115be71e7f6632",
+      "byteLength": 241346,
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_act_evidence/sources/pr11-previous.md",
+      "gitBlob": "3d5bfe78fdf3d0b050bdac9d072dba66e39b1431"
+    },
+    {
+      "path": "sources/pr11.md",
+      "rawSha256": "8c218df076fcf06aceb531173a854091e21bda7775ad1fe66dd06a772857691f",
+      "byteLength": 248082,
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_act_evidence/sources/pr11.md",
+      "gitBlob": "7044505c516d11db45b64c982a75debef33a2728"
+    },
+    {
+      "path": "sources/pr23.md",
+      "rawSha256": "b4b4b502666f78b69fc54b55ffaeb3b9c6759acde946bbdfdc782b86819e5809",
+      "byteLength": 90964,
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_act_evidence/sources/pr23.md",
+      "gitBlob": "f9b52ee4fe42c421cdc027b9ad45ef2209853bc3"
+    },
+    {
+      "path": "verify_assertion_act.py",
+      "rawSha256": "f11cb7ac4ccec68e2aaa6b7d96a20c3461deaac12e4586c7c697528da961f2c3",
+      "byteLength": 23893,
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/assertion_act_evidence/verify_assertion_act.py",
+      "gitBlob": "df7328b39c13d3fd4966c41a5ef50c9c56250ba4"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "ofarm.conditionPropertyRevisionRule.v0.1",
+  "ruleId": "rule:ofarm:generic-condition-property:v0.1",
+  "namespace": "ofarm.generic.condition-property.v0.1",
+  "scope": "GENERIC_CONSTRUCTION_ONLY",
+  "parent": {
+    "schemaVersion": "ofarm.assertionDomainMeasurementUseDefinition.v0.1",
+    "identityField": "definitionId",
+    "selectorPointer": "/propertyBinding"
+  },
+  "target": {
+    "schemaVersion": "ofarm.assertionDomainInterpretationTermDefinition.v0.1",
+    "identityField": "definitionId"
+  },
+  "selectorKeys": [
+    "ref",
+    "revisionRef"
+  ],
+  "normalization": "NONE",
+  "mapMeaning": "An independently selected map fixes exact reference/revision to original bytes for this generic property use only.",
+  "mapLimits": {
+    "maxEntries": 64,
+    "oneEntryPerRef": true
+  },
+  "outcomes": {
+    "match": "PASS_CONDITIONAL_SOURCE_RESOLUTION_ONLY",
+    "missing": "NOT_EVALUATED",
+    "contradiction": "FAIL"
+  },
+  "excludedClaims": [
+    "source eligibility",
+    "production revision authority",
+    "live claim admission",
+    "property semantics",
+    "C3 closure",
+    "protected originals",
+    "runtime admission",
+    "publication readiness"
+  ]
+}

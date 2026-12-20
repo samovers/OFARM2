@@ -1,0 +1,19 @@
+{
+  "root": "python/lib",
+  "excludedRoot": "python3.12",
+  "fileCount": 2,
+  "files": [
+    {
+      "path": "libtcl9.0.dylib",
+      "rawSha256": "21ab7e64847e8cdeca8a2c3f634019accd60148ade1e6a9d6e4f90f4972923bf",
+      "byteLength": 2056336
+    },
+    {
+      "path": "libtcl9tk9.0.dylib",
+      "rawSha256": "e1de1c6f15605b132dc1f0550416b1e9d533376c425ee7fdf1f95e647d6e0524",
+      "byteLength": 1856288
+    }
+  ],
+  "sourceArchiveRawSha256": "5d2296bb6713682d9e98a2f7149ac83a33488ecb07823fe6649a34feb46e3105",
+  "scope": "Exact archive siblings selected by the packaged standard-library native load commands."
+}

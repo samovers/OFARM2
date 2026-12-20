@@ -1,0 +1,22 @@
+{
+  "descriptor": {
+    "schemaVersion": "ofarm.localPortableVerifier.v0.1",
+    "status": "LOCAL_CANDIDATE_NOT_DOMAIN_ADMISSION",
+    "platform": "Darwin",
+    "machine": "arm64",
+    "candidateManifestRawSha256": "97d2117dabd293b09860b8eac12d906a96a0fd18f6f3169eb4d13431bdd26e5a",
+    "dependencySelectionRawSha256": "3aa917d7f2098dc9898bee909c7afef62272ee5823ed6d26b1333bb6413f5c66",
+    "ownerTransportRawSha256": "1b7c423896854f809f9955070485a99b882412dcbaffce1d3c42e9014616f60d",
+    "libraryManifestRawSha256": "59574554539f3dc1337eea6d754b404cb4243560c5e65f0ab7c98130e3aeafb5",
+    "pythonRelativePath": "python/bin/python3.12",
+    "verifierRelativePath": "verifier",
+    "liveC4": "NOT_EVALUATED",
+    "realApproval": "BLOCKED",
+    "publication": "BLOCKED"
+  },
+  "bundleManifestRawSha256": "42ce08e09fa7efabea7d2782f7e9bba094cf0c23ae31e917471aa24e20fb118f",
+  "inventoryMembers": 1708,
+  "archiveMembers": 1709,
+  "archiveByteLength": 62156800,
+  "archiveRawSha256": "94612b8afbc6a2cf8eb49d580ac6f7dc7a192e6abbaea94fca8cdcc8f0f712e1"
+}

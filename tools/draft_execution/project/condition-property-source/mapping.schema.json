@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ofarm.dev/schema/drafts/non-default/condition-property-revision-map/v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "namespace",
+    "scope",
+    "ruleRawSha256",
+    "entries"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "ofarm.conditionPropertyRevisionMap.v0.1"
+    },
+    "namespace": {
+      "const": "ofarm.generic.condition-property.v0.1"
+    },
+    "scope": {
+      "const": "GENERIC_CONSTRUCTION_ONLY"
+    },
+    "ruleRawSha256": {
+      "const": "34cdf687821d4a16f3f9c77fdc81379001bae09f6df9b087b8bd8ed7b6bffeda"
+    },
+    "entries": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "binding",
+          "rawSha256",
+          "byteLength",
+          "wholeJcsDigest",
+          "schemaVersion"
+        ],
+        "properties": {
+          "rawSha256": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64,
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "byteLength": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2097152
+          },
+          "wholeJcsDigest": {
+            "type": "string",
+            "minLength": 71,
+            "maxLength": 71,
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "binding": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ref",
+              "revisionRef"
+            ],
+            "properties": {
+              "ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "revisionRef": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "schemaVersion": {
+            "const": "ofarm.assertionDomainInterpretationTermDefinition.v0.1"
+          }
+        }
+      }
+    }
+  }
+}

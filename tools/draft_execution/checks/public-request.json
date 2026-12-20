@@ -1,0 +1,444 @@
+{
+  "intent": {
+    "schemaVersion": "ofarm.operationassertioneffectintent.typed.v0.1",
+    "resources": [
+      {
+        "resourceRole": "TARGET_SCOPE",
+        "resourcePosture": "AUTHORITY_TARGET",
+        "targetType": "SCOPE",
+        "scope": {
+          "scopeType": "FIELD",
+          "scopeRef": "field:demo-orchard"
+        }
+      }
+    ],
+    "effectSubject": {
+      "subjectKind": "OPERATION_ASSERTION",
+      "subjectRef": "draft-assertion:33590b31-0dba-4bbf-9c1c-33c5328a7fff",
+      "existencePosture": "PROSPECTIVE_TARGET_ALLOWED"
+    },
+    "subject": {
+      "subjectPosture": "EXISTING_SUBJECT",
+      "subjectType": "FIELD",
+      "subjectRef": "field:demo-orchard"
+    },
+    "subjectTime": {
+      "profile": "PERFORMED_INTERVAL",
+      "start": "2026-11-11T09:00:00Z",
+      "end": "2026-11-11T09:45:00Z"
+    },
+    "claimPosture": "PERFORMED",
+    "assertionBody": {
+      "assertionPosture": "INITIAL",
+      "claimLanguageRevision": "ofarm.complete-typed-claims.v0.1",
+      "proposition": {
+        "form": "ATOM",
+        "atomId": "draft:spray",
+        "definition": "candidate:assertion-domain-construction:2026-10-21:r2:O01",
+        "scope": {
+          "subject": {
+            "subjectPosture": "EXISTING_SUBJECT",
+            "subjectType": "FIELD",
+            "subjectRef": "field:demo-orchard"
+          },
+          "subjectTime": {
+            "profile": "PERFORMED_INTERVAL",
+            "start": "2026-11-11T09:00:00Z",
+            "end": "2026-11-11T09:45:00Z"
+          },
+          "extent": {
+            "posture": "FULL_TARGET_SCOPE"
+          }
+        },
+        "body": {
+          "activity": "APPLY_INPUT",
+          "interventionKind": "CROP_PROTECTION",
+          "claimPosture": "PERFORMED",
+          "performanceFacet": "OCCURRENCE",
+          "target": {
+            "kind": "FIELD",
+            "binding": {
+              "ref": "field:demo-orchard"
+            }
+          },
+          "extent": {
+            "posture": "FULL_TARGET_SCOPE"
+          },
+          "parameters": {
+            "product": {
+              "ref": "binding:demo-product-a"
+            }
+          },
+          "quantityParameters": [
+            {
+              "parameterId": "draft:entered-dose",
+              "parameterRole": "DOSE",
+              "valuePosture": "ACTUAL",
+              "material": {
+                "presence": "PRESENT",
+                "materialRole": "PRODUCT",
+                "binding": {
+                  "ref": "binding:demo-product-a"
+                }
+              },
+              "value": {
+                "state": "STATED",
+                "quantity": {
+                  "quantityKind": "scheme:qudt:VolumePerArea",
+                  "unit": "scheme:ucum:L/har",
+                  "decimal": "0.30"
+                },
+                "qualifier": "HUMAN_REPORTED",
+                "original": {
+                  "presence": "PRESENT",
+                  "lexicalValue": "0.30",
+                  "unitText": "L/ha",
+                  "sourceBinding": {
+                    "ref": "draft-source:33590b31-0dba-4bbf-9c1c-33c5328a7fff",
+                    "digest": "sha256:3eb6a44aa39555ba1fac17cff6d9bcd3dccc54520dbad5be39f8fd826a191aba"
+                  },
+                  "sourcePointer": "/actualQuantityParameters/0/reportedValue"
+                }
+              },
+              "appliesTo": {
+                "target": {
+                  "kind": "FIELD",
+                  "binding": {
+                    "ref": "field:demo-orchard"
+                  }
+                },
+                "extent": {
+                  "posture": "FULL_TARGET_SCOPE"
+                },
+                "subjectTime": {
+                  "profile": "PERFORMED_INTERVAL",
+                  "start": "2026-11-11T09:00:00Z",
+                  "end": "2026-11-11T09:45:00Z"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "temporalBasis": {
+        "sourceKind": "BODY_TIME",
+        "time": {
+          "profile": "PERFORMED_INTERVAL",
+          "start": "2026-11-11T09:00:00Z",
+          "end": "2026-11-11T09:45:00Z"
+        }
+      },
+      "executionRecordPayloadBindings": [
+        {
+          "ref": "draft-source:33590b31-0dba-4bbf-9c1c-33c5328a7fff",
+          "digest": "sha256:3eb6a44aa39555ba1fac17cff6d9bcd3dccc54520dbad5be39f8fd826a191aba",
+          "schemaRef": "https://ofarm.dev/schema/executionrecordpayload/v0.1",
+          "schemaVersion": "ofarm.executionrecordpayload.v0.1",
+          "schemaDigest": "sha256:ca62f01d056794ee588d55c3f5df652fc039124b76af5631d417714bc7059ff0"
+        }
+      ]
+    },
+    "evidenceBindings": [
+      {
+        "ref": "draft-source:33590b31-0dba-4bbf-9c1c-33c5328a7fff",
+        "digest": "sha256:3eb6a44aa39555ba1fac17cff6d9bcd3dccc54520dbad5be39f8fd826a191aba"
+      },
+      {
+        "ref": "draft-evidence:33590b31-0dba-4bbf-9c1c-33c5328a7fff",
+        "digest": "sha256:573b520d6df741580dc3d51213f3144cc2c4563569153c5a0621ee7d00c3fd24"
+      }
+    ]
+  },
+  "proposedResult": {
+    "schemaVersion": "ofarm.assertionrecord.typed.v0.1",
+    "assertionRecordId": "draft-assertion:33590b31-0dba-4bbf-9c1c-33c5328a7fff",
+    "assertionType": "OPERATION_CLAIM_ASSERTION",
+    "anchorScopes": [
+      {
+        "scopeType": "FIELD",
+        "scopeRef": "field:demo-orchard"
+      }
+    ],
+    "subject": {
+      "subjectPosture": "EXISTING_SUBJECT",
+      "subjectType": "FIELD",
+      "subjectRef": "field:demo-orchard"
+    },
+    "subjectTime": {
+      "profile": "PERFORMED_INTERVAL",
+      "start": "2026-11-11T09:00:00Z",
+      "end": "2026-11-11T09:45:00Z"
+    },
+    "assertionBody": {
+      "assertionPosture": "INITIAL",
+      "claimLanguageRevision": "ofarm.complete-typed-claims.v0.1",
+      "proposition": {
+        "form": "ATOM",
+        "atomId": "draft:spray",
+        "definition": "candidate:assertion-domain-construction:2026-10-21:r2:O01",
+        "scope": {
+          "subject": {
+            "subjectPosture": "EXISTING_SUBJECT",
+            "subjectType": "FIELD",
+            "subjectRef": "field:demo-orchard"
+          },
+          "subjectTime": {
+            "profile": "PERFORMED_INTERVAL",
+            "start": "2026-11-11T09:00:00Z",
+            "end": "2026-11-11T09:45:00Z"
+          },
+          "extent": {
+            "posture": "FULL_TARGET_SCOPE"
+          }
+        },
+        "body": {
+          "activity": "APPLY_INPUT",
+          "interventionKind": "CROP_PROTECTION",
+          "claimPosture": "PERFORMED",
+          "performanceFacet": "OCCURRENCE",
+          "target": {
+            "kind": "FIELD",
+            "binding": {
+              "ref": "field:demo-orchard"
+            }
+          },
+          "extent": {
+            "posture": "FULL_TARGET_SCOPE"
+          },
+          "parameters": {
+            "product": {
+              "ref": "binding:demo-product-a"
+            }
+          },
+          "quantityParameters": [
+            {
+              "parameterId": "draft:entered-dose",
+              "parameterRole": "DOSE",
+              "valuePosture": "ACTUAL",
+              "material": {
+                "presence": "PRESENT",
+                "materialRole": "PRODUCT",
+                "binding": {
+                  "ref": "binding:demo-product-a"
+                }
+              },
+              "value": {
+                "state": "STATED",
+                "quantity": {
+                  "quantityKind": "scheme:qudt:VolumePerArea",
+                  "unit": "scheme:ucum:L/har",
+                  "decimal": "0.30"
+                },
+                "qualifier": "HUMAN_REPORTED",
+                "original": {
+                  "presence": "PRESENT",
+                  "lexicalValue": "0.30",
+                  "unitText": "L/ha",
+                  "sourceBinding": {
+                    "ref": "draft-source:33590b31-0dba-4bbf-9c1c-33c5328a7fff",
+                    "digest": "sha256:3eb6a44aa39555ba1fac17cff6d9bcd3dccc54520dbad5be39f8fd826a191aba"
+                  },
+                  "sourcePointer": "/actualQuantityParameters/0/reportedValue"
+                }
+              },
+              "appliesTo": {
+                "target": {
+                  "kind": "FIELD",
+                  "binding": {
+                    "ref": "field:demo-orchard"
+                  }
+                },
+                "extent": {
+                  "posture": "FULL_TARGET_SCOPE"
+                },
+                "subjectTime": {
+                  "profile": "PERFORMED_INTERVAL",
+                  "start": "2026-11-11T09:00:00Z",
+                  "end": "2026-11-11T09:45:00Z"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "temporalBasis": {
+        "sourceKind": "BODY_TIME",
+        "time": {
+          "profile": "PERFORMED_INTERVAL",
+          "start": "2026-11-11T09:00:00Z",
+          "end": "2026-11-11T09:45:00Z"
+        }
+      },
+      "executionRecordPayloadBindings": [
+        {
+          "ref": "draft-source:33590b31-0dba-4bbf-9c1c-33c5328a7fff",
+          "digest": "sha256:3eb6a44aa39555ba1fac17cff6d9bcd3dccc54520dbad5be39f8fd826a191aba",
+          "schemaRef": "https://ofarm.dev/schema/executionrecordpayload/v0.1",
+          "schemaVersion": "ofarm.executionrecordpayload.v0.1",
+          "schemaDigest": "sha256:ca62f01d056794ee588d55c3f5df652fc039124b76af5631d417714bc7059ff0"
+        }
+      ]
+    },
+    "evidenceBindings": [
+      {
+        "ref": "draft-source:33590b31-0dba-4bbf-9c1c-33c5328a7fff",
+        "digest": "sha256:3eb6a44aa39555ba1fac17cff6d9bcd3dccc54520dbad5be39f8fd826a191aba"
+      },
+      {
+        "ref": "draft-evidence:33590b31-0dba-4bbf-9c1c-33c5328a7fff",
+        "digest": "sha256:573b520d6df741580dc3d51213f3144cc2c4563569153c5a0621ee7d00c3fd24"
+      }
+    ],
+    "operationClaimContext": {
+      "claimPosture": "PERFORMED"
+    },
+    "claimState": "PENDING_REVIEW"
+  },
+  "capture": {
+    "format": "spray-draft.v1",
+    "draftId": "33590b31-0dba-4bbf-9c1c-33c5328a7fff",
+    "capturedAt": "2026-11-12T11:00:00Z",
+    "catalogSha256": "b4640710c30aa2a854682606dcf8cccc151e04795091cdf21f62e115068ee1ad",
+    "productId": "binding:demo-product-a",
+    "parcelId": "field:demo-orchard",
+    "cropId": "binding:demo-apples",
+    "dose": {
+      "value": "0.30",
+      "unitId": "litres-per-hectare"
+    },
+    "event": {
+      "start": "2026-11-11T09:00:00Z",
+      "end": "2026-11-11T09:45:00Z",
+      "startLocal": "2026-11-11T10:00",
+      "endLocal": "2026-11-11T10:45",
+      "timeZone": "Europe/Ljubljana"
+    }
+  },
+  "draftSource": {
+    "schemaVersion": "ofarm.executionrecordpayload.v0.1",
+    "executionRecordPayloadId": "draft-source:33590b31-0dba-4bbf-9c1c-33c5328a7fff",
+    "recordClass": "OPERATION_CLAIM",
+    "recordState": "CLAIMED",
+    "capturedAt": "2026-11-12T11:00:00Z",
+    "subject": {
+      "subjectType": "FIELD",
+      "subjectRef": "field:demo-orchard"
+    },
+    "anchorScopes": [
+      {
+        "scopeType": "FARM",
+        "scopeRef": "farm:demo"
+      },
+      {
+        "scopeType": "CROP_CYCLE",
+        "scopeRef": "cycle:demo-orchard"
+      }
+    ],
+    "effectiveTimeInterval": {
+      "start": "2026-11-11T09:00:00Z",
+      "end": "2026-11-11T09:45:00Z",
+      "timeBasis": "EXECUTION_INTERVAL"
+    },
+    "actor": {
+      "actorPartyRef": "party:demo-farmer",
+      "roleAtCapture": "FARMER"
+    },
+    "executionExtent": {
+      "extentClass": "WHOLE_TARGET_SCOPE",
+      "targetScope": {
+        "scopeType": "FIELD",
+        "scopeRef": "field:demo-orchard"
+      },
+      "extentBasisStatus": "DECLARED_WHOLE_SCOPE"
+    },
+    "actualAction": {
+      "actionType": "APPLY_INPUT",
+      "actionLabel": "Crop-protection application — unverified draft",
+      "interventionKind": "CROP_PROTECTION"
+    },
+    "actualQuantityParameters": [
+      {
+        "parameterRole": "DOSE",
+        "materialRole": "PRODUCT",
+        "materialRef": "binding:demo-product-a",
+        "quantityKindRef": "scheme:qudt:VolumePerArea",
+        "unitRef": "scheme:ucum:L/har",
+        "value": 0.3,
+        "qualifier": "HUMAN_REPORTED",
+        "reportedValue": "0.30",
+        "reportedUnitLabel": "L/ha"
+      }
+    ],
+    "equipment": {
+      "equipmentRef": "equipment:demo-sprayer"
+    },
+    "sourcePayload": {
+      "sourceClass": "HUMAN_LOG",
+      "sourceSystemRef": "app:spray-draft-rehearsal",
+      "originalSemanticsRetained": true,
+      "sourcePayloadRef": "draft-capture:33590b31-0dba-4bbf-9c1c-33c5328a7fff",
+      "sourcePayloadHash": "sha256:90366f32cf3b9da40049f431de0d51b50f66e28ae92a2f53fd67bf17c4f93b10"
+    },
+    "evidenceRefs": [
+      "draft-evidence:33590b31-0dba-4bbf-9c1c-33c5328a7fff"
+    ],
+    "promotionBoundary": {
+      "targetTwin": "COMPLIANCE",
+      "highConsequenceUse": "OPERATION_CLAIM_ONLY",
+      "mustNotPromoteTo": [
+        "CURRENT_STATE_DIRECTLY"
+      ],
+      "stageSeparationStatement": "an operation claim is not an accepted execution (Kernel rule 4)"
+    },
+    "agronomicIdentityBindingRefs": [
+      "binding:demo-product-a",
+      "binding:demo-apples"
+    ],
+    "agronomicCodeBindingProfileRef": "profile:fictional-draft-only"
+  },
+  "draftEvidence": {
+    "schemaVersion": "ofarm.evidencerecord.v0.1",
+    "evidenceRecordId": "draft-evidence:33590b31-0dba-4bbf-9c1c-33c5328a7fff",
+    "evidenceClass": "OTHER",
+    "capturedAt": "2026-11-12T11:00:00Z",
+    "recordedAt": "2026-11-12T12:00:00Z",
+    "capturedByPartyRef": "party:demo-farmer",
+    "rawAssetRef": "draft-capture:33590b31-0dba-4bbf-9c1c-33c5328a7fff",
+    "rawAssetDigest": "sha256:90366f32cf3b9da40049f431de0d51b50f66e28ae92a2f53fd67bf17c4f93b10",
+    "mediaType": "application/json",
+    "evidenceState": "CAPTURED",
+    "interpretation": {
+      "interpretationClass": "NONE"
+    },
+    "notes": "Fictional draft capture only. No independent corroboration or admitted source use."
+  },
+  "captureOriginalSha256": "90366f32cf3b9da40049f431de0d51b50f66e28ae92a2f53fd67bf17c4f93b10",
+  "qualification": "INCOMPLETE_PROPOSAL_FROM_CAPTURED_FACTS_ONLY",
+  "missingInputs": [
+    {
+      "field": "assertionActPosture / assertedAt",
+      "message": "A trusted submission record and its time are missing. The device capture time is not a substitute."
+    },
+    {
+      "field": "resources / subject",
+      "message": "The field, farm and product still need their exact identity records and permission checks."
+    },
+    {
+      "field": "performedByPartyRef / performedByBinding",
+      "message": "Who physically did the spraying is not established by who entered the draft."
+    },
+    {
+      "field": "workSpecification / parameters.method / parameters.targetOrganism",
+      "message": "The chosen work, spraying method and treatment target are missing."
+    },
+    {
+      "field": "parameters.rate / parameters.applicationVolume",
+      "message": "An agreed dose-to-rate meaning and the water or mixture amount are missing. The entered dose is kept unchanged."
+    },
+    {
+      "field": "evaluationSelection / source-use / protected state",
+      "message": "Approved source-use rules and trusted transaction originals have not been supplied."
+    }
+  ],
+  "sourceQualification": "The source descriptors are retained locally. No independent evaluation selection or eligible-use evidence is invented or supplied."
+}
