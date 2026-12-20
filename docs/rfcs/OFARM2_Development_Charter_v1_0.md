@@ -81,9 +81,15 @@ Use ordinary language first. Explain the problem, why it matters, the recommende
 
 **DECISIONS** is the single inbox for new owner choices. Check for an existing answer first. For a governed decision, present the complete live card or final packet in DECISIONS and wait for the owner's own later, exact reply in that same Codex task. After presenting a final packet, end the turn without merging.
 
-Verify both original messages in order, the named pull request, the applicable revision and any later stop before acting. Preserve earlier decisions in their original tasks. A link helps another chat find the record. Reading or forwarding it cannot transfer approval or merge authority to another task. If the task holding the decision cannot perform an action reserved to it, stop that action.
+Verify both original messages in order, the named pull request, the approved scope, the applicable revision and any later stop before acting. Preserve earlier decisions in their original tasks.
 
-**Delivery chats** own the technical work and its evidence. They coordinate through permitted channels and report results, remaining limits and the next step. Agents handle routine handoffs so the owner only needs to give decisions directly where required.
+**Implementation** that relies on design approval must happen in the task that presented the card and received the owner's approval. While that approval remains valid for the same open pull request, make fixes and add tests within scope there without asking the owner to approve the same work again.
+
+**Delivery chats** handle technical work and report results, limits and next steps within their existing permissions. If a step needs approval held in another task, the agents send the proposed change and evidence back to that task through permitted channels. The owner need not relay them. A link helps another chat find the record. Reading or forwarding it cannot transfer approval or merge authority to another task.
+
+**Merge** requires separate authorization. Only the task that presented the final packet may merge. The owner must give the exact authorization for that pull request and full commit SHA in a later reply there. Recheck all required conditions immediately before merging.
+
+If the task holding a decision cannot perform an action reserved to it, stop that action.
 
 ## 13. When progress stalls
 
