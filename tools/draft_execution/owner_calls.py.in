@@ -9,6 +9,7 @@ import hashlib
 import importlib
 import importlib.machinery
 import importlib.metadata
+import importlib.util
 import io
 import json
 import platform
@@ -315,10 +316,58 @@ def install_import_guard(selection, kind, inventories, candidate_inventory=None)
             raise IntegrityError('IMPORTED_FILE_BYTES_MISMATCH: ' + str(path))
         return raw
 
+    # Load the whole selected cache set into this worker's import path.
+    # Do not execute unrelated modules to inflate the measured import count.
+    resident = {}
+    served = set()
+    compiled = set()
+
+    class PinnedCache(importlib.machinery.SourceFileLoader):
+        def get_data(self, path):
+            cache = Path(path)
+            if cache not in standard or cache.suffix != '.pyc':
+                raise IntegrityError('CACHE_FALLBACK_REFUSED')
+            regular(cache)
+            data = cache.read_bytes()
+            if sha(data) != standard[cache]['rawSha256']:
+                raise IntegrityError('CACHE_BYTES_MISMATCH')
+            return data
+
+        def source_to_code(self, *args, **kwargs):
+            raise IntegrityError('CACHE_COMPILATION_REFUSED')
+
+        def set_data(self, *args, **kwargs):
+            raise IntegrityError('CACHE_WRITE_REFUSED')
+
+    for cache in standard:
+        if cache.suffix != '.pyc':
+            continue
+        source = Path(importlib.util.source_from_cache(str(cache)))
+        if source not in standard or source in resident:
+            raise IntegrityError('UNBOUND_CACHE')
+        verify_origin(source)
+        name = source.stem
+        resident[source] = PinnedCache(name, str(source)).get_code(name)
+    if len(resident) != 188:
+        raise IntegrityError('CACHE_SET_MISMATCH')
+
     class VerifiedSourceLoader(importlib.machinery.SourceFileLoader):
         def get_code(self, fullname):
-            # Compile the exact bytes verified here; never read an ambient pyc.
-            return self.source_to_code(verify_origin(self.path), self.path)
+            data = verify_origin(self.path)
+            path = Path(self.path).resolve()
+            if path in resident:
+                served.add(path)
+                return resident[path]
+            compiled.add(path)
+            return self.source_to_code(data, self.path)
+
+        def set_data(self, *args, **kwargs):
+            raise IntegrityError('BYTECODE_WRITE_REFUSED')
+
+    def cache_report():
+        return {'loaded': len(resident), 'usedByGuardedImports': len(served),
+                'compiledWithSelectedCache': len(compiled & resident.keys()),
+                'compiledWithoutSelectedCache': len(compiled - resident.keys())}
 
     class VerifiedExtensionLoader(importlib.machinery.ExtensionFileLoader):
         def create_module(self, spec):
@@ -376,7 +425,7 @@ def install_import_guard(selection, kind, inventories, candidate_inventory=None)
             result.append({'module': name, 'path': str(Path(origin).resolve()), 'rawSha256': sha(raw)})
         return sorted(result, key=lambda p: p['module'])
 
-    return audit
+    return audit, cache_report
 
 
 def _failure(status, kind, error, **details):
@@ -709,7 +758,7 @@ def worker():
         inventories = verify_dependencies(selection)
         candidate_inventory = (candidate_closure(request['package']['manifestRawSha256'])
                                if operation in ('evaluate', 'source_selector') else None)
-        audit = install_import_guard(selection, kind, inventories, candidate_inventory)
+        audit, cache_report = install_import_guard(selection, kind, inventories, candidate_inventory)
         with redirect_stdout(out), redirect_stderr(err):
             for module in LIBRARY_MODULES:
                 importlib.import_module(module)
@@ -737,6 +786,7 @@ def worker():
                                    package=request['package'], owner_inputs=decode(request['ownerInputs']))
                 result = {'schemaVersion': 'fixture.ownerInvocation.v0.1', 'owner': kind,
                           'status': 'DOMAIN_REPORT', 'ownerReport': None, 'domainReport': report,
+                          'workerCaches': cache_report(),
                           'importsBeforeChecker': before, 'importsAfterChecker': audit()}
             else:
                 owner = selection['owners'][kind]

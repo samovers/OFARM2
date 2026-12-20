@@ -18,32 +18,49 @@ import diagnose  # noqa: E402
 import inventory as inv  # noqa: E402
 
 
+def bind_controls(denies):
+    controls = {}
+    roots, files = set(), set()
+    for directory, test in denies:
+        directory = inv.absolute(directory)
+        path = inv.absolute(directory / inv.relative(test))
+        inv.require(directory.is_dir() and path.is_file(), "missing source control")
+        identities = [(s.st_dev, s.st_ino) for s in (directory.stat(), path.stat())]
+        inv.require(
+            identities[0] not in roots and identities[1] not in files,
+            "repeated directory or source control",
+        )
+        roots.add(identities[0])
+        files.add(identities[1])
+        with path.open("rb") as f:
+            inv.require(f.read(1), "empty source control")
+        controls[str(directory)] = test
+    inv.require(len(controls) >= 3, "need three distinct source roots")
+    return controls
+
+
 def denied(controls):
-    hits = 0
-    for path in controls:
+    hits = set()
+    for root, relative in controls.items():
+        path = Path(root) / inv.relative(relative)
         try:
             with path.open("rb") as f:
                 f.read(1)
         except PermissionError:
-            hits += 1
-    inv.require(hits == len(controls) >= 3, "source denial failed")
+            hits.add(root)
+    inv.require(hits == controls.keys() and len(hits) >= 3, "source denial failed")
     with socket.socket() as sock:
         try:
             sock.bind(("127.0.0.1", 0))
         except PermissionError:
-            return hits
+            return len(hits)
     raise inv.Refused("network denial failed")
 
 
 def run_isolated(stage, result, original, denies):
-    params, rules, controls = [], [], []
-    for i, (directory, test) in enumerate(denies):
-        directory = inv.absolute(directory)
-        path = inv.absolute(directory / inv.relative(test))
-        inv.require(directory.is_dir() and path.is_file(), "missing source control")
-        with path.open("rb") as f:
-            inv.require(f.read(1), "empty source control")
-        controls.append(path)
+    controls = bind_controls(denies)
+    params, rules = [], []
+    for i, directory in enumerate(controls):
         params.extend(["-D", f"DIR{i}={directory}"])
         rules.append(f'(subpath (param "DIR{i}"))')
     profile = "(version 1)(allow default)(deny network*)(deny file-read* " + " ".join(rules) + ")"
@@ -63,7 +80,7 @@ def run_isolated(stage, result, original, denies):
                 stage,
                 work,
                 original,
-                *controls,
+                json.dumps(controls),
             ],
             check=True,
             cwd=work,
@@ -174,6 +191,17 @@ def selection_refusals(root, t, candidate):
     for path in ("dependency-selection.json", "verify_domain.py", "candidate-manifest.json"):
         reject(path, root / "verifier" / path, "changed", True)
     reject("verifier", root / "verifier/unselected.py", "extra", True)
+    stdlib = root / "python/lib/python3.12"
+    reject("selected cache", stdlib / "__pycache__/__future__.cpython-312.pyc", "changed", True)
+    source = stdlib / "__future__.py"
+    info = source.stat()
+    try:
+        os.utime(source, (info.st_atime, info.st_mtime + 1))
+        failure = refused(diagnose.evaluate(t, root, candidate))
+        inv.require(failure == "CACHE_FALLBACK_REFUSED", "invalid cache used")
+        cases["stale selected cache"] = failure
+    finally:
+        os.utime(source, ns=(info.st_atime_ns, info.st_mtime_ns))
     try:
         t.verify_interpreter(t.load_selection())
     except t.IntegrityError as exc:
@@ -227,7 +255,7 @@ def install(output, work):
 
 
 def reconcile(root, stage):
-    src, selection, inputs = inv.checkout()
+    src, selection, inputs, _ = inv.checkout()
     owners = build.verify_stage(stage, src, selection, inputs)
     for kind, group in {**inputs, **owners}.items():
         inv.require(
@@ -262,6 +290,44 @@ def checked_call(root):
     return reply
 
 
+def check_distinct_roots(work):
+    folder = work / "duplicate controls"
+    items = [(folder, name) for name in ("one", "two", "three")]
+    for root, name in items:
+        inv.put(root / name, b"readable")
+    try:
+        bind_controls(items)
+    except inv.Refused as exc:
+        inv.require(str(exc) == "repeated directory or source control", "unexpected control error")
+        return True
+    raise inv.Refused("counted one root three times")
+
+
+def check_literal(work):
+    rows = inv.checkout()[0]["project"]
+    project = work / "project copy"
+    shutil.copytree(inv.HERE / "project", project)
+    source = project / (inv.FENCED + ".md")
+    good = inv.read(source)
+    rejected = []
+    for label, bad in [
+        ("framing", b"!" + good[1:]),
+        ("missing final newline", good[: -len(inv.END) - 1] + inv.END),
+        ("same-size edit", good.replace(b"def resolve(", b"def changed(", 1)),
+        ("appended data", good + b"extra"),
+    ]:
+        source.write_bytes(bad)
+        try:
+            inv.project_members(project, rows)
+        except inv.Refused:
+            rejected.append(label)
+        else:
+            raise inv.Refused("changed source accepted")
+    source.write_bytes(good)
+    inv.project_members(project, rows)
+    return rejected
+
+
 def exercise(stage, work, original, controls):
     denied_count = denied(controls)
     output = work / "fresh"
@@ -284,6 +350,8 @@ def exercise(stage, work, original, controls):
                 inventory=totals,
                 build=pins,
                 producerRefusals=refusals,
+                sourceRefusals=check_literal(work),
+                repeatedRootRefused=check_distinct_roots(work),
             )
         ),
     )
@@ -369,9 +437,7 @@ def exercise(stage, work, original, controls):
 if __name__ == "__main__":
     inv.host()
     if sys.argv[1:2] == ["--inside"]:
-        exercise(
-            Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4]), list(map(Path, sys.argv[5:]))
-        )
+        exercise(Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4]), json.loads(sys.argv[5]))
     elif sys.argv[1:2] == ["--probe"]:
         import_probe(Path(sys.argv[2]), Path(sys.argv[3]))
     else:

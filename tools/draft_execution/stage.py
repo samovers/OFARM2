@@ -111,7 +111,7 @@ def copy_public(repo, output, members):
 
 def stage(repo, vendor, output):
     repo, vendor = inv.absolute(repo), inv.absolute(vendor)
-    src, selection, inputs = inv.checkout()
+    src, selection, inputs, _ = inv.checkout()
     assets = inv.external(inputs)
     inv.closed(vendor, assets)
     with inv.fresh(output) as work:

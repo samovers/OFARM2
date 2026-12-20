@@ -11,9 +11,9 @@ from pathlib import Path, PurePosixPath
 
 HERE = Path(__file__).resolve().parent
 SOURCES = "e0b6efa6ffb72d4af6966acf6809d1c92fe7e109c2d50733f60b3fef6a170c6f"
-SELECTION = "3aa917d7f2098dc9898bee909c7afef62272ee5823ed6d26b1333bb6413f5c66"
+SELECTION = "ffc862cdc222cd7be22094b4b359ff78f7043c65056d6f4835ccb02e4428ae6a"
 NOTICES = "e8c9e3fe35a053a14f4d17e1334601065d81d69a33f70a8cf76e8e0f9734c4c7"
-TRANSPORT = "8121dc23d475af0844fcf67af60abc74aaaedbedc1709b2848372774e4e5da70"
+TRANSPORT = "0bb5a4296b186bdbea47293492a2f40fa655a260b40a28a92a4a32fbb13dae83"
 README = "5ca23c0eb01898985c87c1d2fb716b767723178bf4318eed77f23aea7f4d2bbc"
 VENDOR = "runtime-26.1020.11348.tar.xz"
 ARCHIVE = "draft-execution-darwin-arm64.tar"
@@ -138,6 +138,30 @@ def indexed(rows, count):
     return by_name
 
 
+# This issuer's Python file ends with a significant blank line. The Markdown
+# fence is outside the pinned bytes. Never edit, strip or synthesize newlines.
+FENCED = "condition-property-source/resolve_property.py"
+BEGIN, END = b"```python\n", b"```\n"
+
+
+def project_members(directory, rows):
+    entries = indexed(rows, 11)
+    closed(directory, [n + ".md" if n == FENCED else n for n in entries])
+    members = {}
+    for name, row in entries.items():
+        if name == FENCED:
+            content = read(
+                directory / (name + ".md"), size=len(BEGIN) + row["byteLength"] + len(END)
+            )
+            require(content.startswith(BEGIN) and content.endswith(END), "source framing")
+            data = content[len(BEGIN) : -len(END)]
+        else:
+            data = read(directory / name, size=row["byteLength"])
+        require(sha(data) == row["rawSha256"], "project source mismatch")
+        members[name] = data
+    return members
+
+
 def checkout():
     inputs = HERE / "inputs"
     src = json.loads(read(HERE / "sources.json", SOURCES))
@@ -163,15 +187,12 @@ def checkout():
     manifests = {n: json.loads(read(inputs / (n + ".json"), h)) for n, h in pins.items()}
     for n, count in (("stdlib", 935), ("libraries", 146), ("native-runtime", 2), ("act", 26)):
         indexed(manifests[n]["files"], count)
-    project = indexed(src["project"], 11)
+    project = project_members(HERE / "project", src["project"])
     public = indexed(src["verifier"], 270)
     require(project.keys().isdisjoint(public), "ambiguous verifier source")
-    closed(HERE / "project", project)
-    for name, row in project.items():
-        read(HERE / "project" / name, row["rawSha256"], row["byteLength"])
     read(HERE / "owner_calls.py.in", TRANSPORT)
     read(HERE / "BUNDLE.md", README)
-    return src, selection, manifests
+    return src, selection, manifests, project
 
 
 def external(manifests):
@@ -190,7 +211,7 @@ def expected():
     return json.loads(
         read(
             HERE / "expected.json",
-            "11a5d5fd8277d36a4d74a2005a970dd93e480ba3bc858e922da2bcf7328f9095",
+            "2dcc69c18d0185d0d0d81b347a70f4b70159eb08a88c0a8a5cdb3517e3fb26a5",
         )
     )
 

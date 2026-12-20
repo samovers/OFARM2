@@ -1,3 +1,4 @@
+```python
 """Conditional source resolution for a separately selected generic property map.
 
 No source file, network or registry lookup occurs. The caller must select the rule, map
@@ -161,3 +162,4 @@ def resolve(*, rule_bytes, rule_pin, map_bytes, map_pin,
                                 'propertyIdentityPointer': '/definitionId'}
     return result(selected)
 
+```

@@ -134,7 +134,7 @@
     "isolatedMode": true,
     "disableSiteStartup": true,
     "disableBytecodeWrites": true,
-    "moduleOrigins": "Exact selected source/native inventory; source loaded from verified bytes without pyc fallback.",
+    "moduleOrigins": "Use only verified sources, extensions and the 188 selected standard-library caches. No ambient bytecode or fallback for selected caches.",
     "preflight": "Verify all five owner closures, interpreter, standard library and all library files before launching; audit loaded origins and hashes before any checker invocation.",
     "timeoutResult": "OWNER_EXECUTION_TIMEOUT with captured partial streams; never an owner verdict.",
     "externalEffects": "No network operations or runtime writes are implemented. This worker is an integrity boundary, not an OS security sandbox."

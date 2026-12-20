@@ -1,7 +1,6 @@
 """Call only the fictional diagnostic. Check the bundle before starting its Python."""
 
 import argparse
-import importlib.machinery
 import importlib.util
 import json
 import subprocess
@@ -59,22 +58,6 @@ def origins(root, reply):
             )
 
 
-def caches():
-    class CacheOnly(importlib.machinery.SourceFileLoader):
-        def source_to_code(self, *args, **kwargs):
-            raise inv.Refused("selected cache would compile")
-
-        def set_data(self, *args, **kwargs):
-            raise inv.Refused("cache write requested")
-
-    selected = list((Path(sys.prefix) / "lib/python3.12").rglob("*.pyc"))
-    for cache in selected:
-        source = importlib.util.source_from_cache(str(cache))
-        inv.require(CacheOnly("probe", source).get_code("probe") is not None, "cache miss")
-    inv.require(len(selected) == 188, "cache count")
-    return len(selected)
-
-
 def diagnostic(root, descriptor):
     t = transport(root)
     candidate = descriptor["candidateManifestRawSha256"]
@@ -85,6 +68,14 @@ def diagnostic(root, descriptor):
     result = evaluate(t, root, candidate)
     inv.require(result["status"] == "DOMAIN_REPORT", "expected a diagnostic report")
     origins(root, result)
+    cache = result["workerCaches"]
+    inv.require(
+        cache["loaded"] == 188
+        and 0 < cache["usedByGuardedImports"] <= 188
+        and cache["compiledWithSelectedCache"] == 0
+        and cache["compiledWithoutSelectedCache"] > 0,
+        "worker cache accounting",
+    )
     reference = json.loads(inv.read(CHECKS / "baseline-domain-report.json", REFERENCE, 41356))
     inv.require(reference["packageManifestRawSha256"] != candidate, "expected previous reference")
     reference["packageManifestRawSha256"] = candidate
@@ -100,7 +91,7 @@ def diagnostic(root, descriptor):
         publication=descriptor["publication"],
         selectedPrefix=True,
         importsSelected=True,
-        reusedCaches=caches(),
+        workerCaches=cache,
         reportSha256=inv.sha(inv.raw(report)),
         changedFields=["packageManifestRawSha256"],
     )

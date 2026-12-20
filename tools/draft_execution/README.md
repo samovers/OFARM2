@@ -37,7 +37,7 @@ Check for `DOMAIN_REPORT`, `FAIL`, `INCOMPLETE` and a null payload. The command 
 
 The output includes the local directory, a deterministic uncompressed tar archive and `result.json`. [The external pins](expected.json) bind the archive, complete inventory, candidate, dependency selection and transport. Verify against this checkout before use. The tool checks all files before starting the selected interpreter. The archive is local test material. Keep it private.
 
-The [source map](sources.json) identifies 270 public Git originals and eleven generic project files in [project](project/). No embedded workspace reference is an input. [The transport template](owner_calls.py.in) binds one regenerated selection. Only those two members are regenerated among the 283 verifier members. The 935 standard-library files include 188 timestamp caches. The builder aligns the copied source dates with their selected caches and retains two native libraries and 146 wheel files. The bundle preserves OFARM's license, Python's license and bundled notices, wheel notices, and Tcl and Tk terms.
+The [source map](sources.json) identifies 270 public Git originals and eleven generic project files in [project](project/). The issuer supplied one [Python source](project/condition-property-source/resolve_property.py.md) ending in a blank line. Its entire original byte sequence is visible between two fixed Markdown delimiters. This preserves that line without changing repository whitespace policy. The builder checks both delimiters and the length and digest of the complete enclosed file, then writes it under its original name. No embedded workspace reference is an input. [The transport template](owner_calls.py.in) binds one regenerated selection. Only those two members are regenerated among the 283 verifier members. The 935 standard-library files include 188 timestamp caches. The builder aligns copied source dates with their selected caches and retains two native libraries and 146 wheel files. Each worker loads all 188 verified caches into its import loader before checking. It records how many cached modules the guarded imports actually request. Python startup imports precede this counter. The loader compiles other verified sources only when they have no selected cache. A missing, changed or stale selected cache must stop the run. The bundle preserves OFARM's license, Python's license and bundled notices, wheel notices, and Tcl and Tk terms.
 
 ## Reproduce the five Mac checks
 
@@ -47,7 +47,7 @@ Use a fresh checkout and staged inputs outside the directories being denied. Bef
 git -C "$OFARM" show a343920df53a7a85aecd6ec910c644fe245f5dc6:04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/dependency-manifests/act.json > "$WORK/old-act.json"
 ```
 
-On the original host, deny the original workspace, prototype and shared Python. On a new Mac without those originals, use three real source directories such as the OFARM clone, vendor directory and a separate original checkout. For each directory supply an existing readable relative file as a control. This example uses the latter arrangement with `ORIGINAL` set to the other checkout. Use a Python executable outside the denied directories.
+On the original host, deny the original workspace, prototype and shared Python. On a new Mac without those originals, use three real source directories such as the OFARM clone, vendor directory and a separate original checkout. For each distinct directory supply a separate existing readable relative file as a control. The check rejects repeated directory or file identities. This example uses the latter arrangement with `ORIGINAL` set to the other checkout. Use a Python executable outside the denied directories.
 
 ```sh
 "$PY" -I -B -S "$TOOLS/review.py" "$WORK/staged" "$WORK/review" \
@@ -61,10 +61,10 @@ The check requires macOS `sandbox-exec`. It confirms the controls can be read be
 
 | Record | What it checks |
 | --- | --- |
-| E1 | Fresh offline build, pinned archive install, diagnostic call and rejection of missing, changed, extra, linked or old inputs |
+| E1 | Fresh offline build, pinned archive install, diagnostic call and rejection of missing, changed, extra, linked or old inputs, altered source blocks and duplicate denial roots |
 | E2 | Selected code, membership, redirection, interpreter and import refusals before a verdict |
 | E3 | Independent inventories, five preflight hashes, stale candidate rejection and the complete fixed report except its updated package fingerprint |
-| E4 | Two locations, matching imports and findings, no cache compilation or writes, and refusals after the move |
+| E4 | Two locations, matching findings, worker cache loads and actual import counts, no recompilation of cached sources or writes, and refusals after the move |
 | E5 | Closed gates on the fictional request |
 
 Keep review outputs local. The separate practice app can take the new pins only after this delivery merges.

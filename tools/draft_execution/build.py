@@ -47,10 +47,11 @@ def copy_members(source, destination, rows):
         inv.put(destination / path, inv.read(source / path, pin["rawSha256"], pin["byteLength"]))
 
 
-def supply_code(stage, root, src, selection, inputs, owners):
+def supply_code(stage, root, src, selection, inputs, owners, project):
     verifier = root / "verifier"
     copy_members(stage / "verifier", verifier, src["verifier"])
-    copy_members(inv.HERE / "project", verifier, src["project"])
+    for name, data in project.items():
+        inv.put(verifier / name, data)
     for kind, manifest in owners.items():
         path = manifest["root"]
         copy_members(stage / path, root / path, manifest["files"])
@@ -200,10 +201,10 @@ def seal(root, archive, descriptor):
 
 
 def assemble(stage, work):
-    src, selection, inputs = inv.checkout()
+    src, selection, inputs, project = inv.checkout()
     owners = verify_stage(stage, src, selection, inputs)
     root = work / "bundle"
-    descriptor = supply_code(stage, root, src, selection, inputs, owners)
+    descriptor = supply_code(stage, root, src, selection, inputs, owners, project)
     runtime(stage / "vendor", root, selection, inputs)
     inv.put(root / "README.md", inv.read(inv.HERE / "BUNDLE.md", inv.README))
     inv.put(
