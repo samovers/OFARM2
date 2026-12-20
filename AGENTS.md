@@ -26,6 +26,10 @@ Use task-based reading rather than a mandatory tour of the repository:
   applicable instructions in `conformance/REVIEW_BASELINE.md`.
 - **Repository delivery:** use the mandatory procedure below at the relevant
   stage.
+- For MVP responsibilities and when to ask the owner, use the
+  [development charter](docs/rfcs/OFARM2_Development_Charter_v1_0.md) as
+  operating guidance. This file and its incorporated Delivery Protocol govern
+  repository work. The charter grants no permission and adds no approval step.
 
 `M1_BRIEF.md` is historical. M2 and M3 provide later sequencing context; the
 actual task determines the work order. Read governing source material before

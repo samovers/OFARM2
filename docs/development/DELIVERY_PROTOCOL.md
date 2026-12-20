@@ -12,6 +12,10 @@ governed action or claim to have verified its missing requirements.
 Paths mentioned below are repository-root-relative. Code-excellence
 invariants and review classifications remain in [root AGENTS.md](../../AGENTS.md).
 
+The [development charter](../rfcs/OFARM2_Development_Charter_v1_0.md)
+explains who handles MVP decisions. The root instructions and this procedure
+retain precedence, including the rules for approval and final acceptance.
+
 ## Retired exact-action CI transition
 
 [Decision `OFARM2-CI-POLICY-TRANSITION-001` version 4](../rfcs/OFARM2_CI_Policy_Transition_RFC_v0_1.md),
