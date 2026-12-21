@@ -1,0 +1,2060 @@
+{
+  "repository": "https://github.com/samovers/OFARM",
+  "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+  "licenseSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+  "rosterDirectory": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/dependency-manifests/",
+  "rosters": {
+    "act": "5acded8b6468dc11688d54b259a6e51aae8adaaa528e54a6d1ec1f32463878a5",
+    "event": "8295e586f331da197a46748819e16e846b45857c5017922bdb8636f116c38ab5",
+    "authorization": "4a3a50451b6ce64c9c336b4d7bbe15aebddd799f85e73862d2cf4263ef20023c",
+    "occupancy": "9767cdd2add3d4fb5311b38de552ae549fa564bdcc2a48eeb884b96302516c76",
+    "state": "f8b09c6e81624361f999b96cea7e6921f9a50b34d0079c29bbc9d32992bb3d58"
+  },
+  "ownerSources": {
+    "event": {
+      "revision": "2cf45bef00bcdd5e865973535646a9db8b47267d",
+      "groups": {
+        "03_machine_contracts/drafts_non_default/event_ingress_classification_proof": [
+          "contract.json",
+          "schemas/context.schema.json",
+          "schemas/contract.schema.json",
+          "schemas/profile.schema.json",
+          "schemas/proof.schema.json",
+          "schemas/report.schema.json",
+          "source-contracts/CommitIngressRequest.v0.1.json",
+          "source-contracts/SemanticEventEnvelope.v0.1.json",
+          "source-pins.json"
+        ],
+        "04_implementation_and_conformance/conformance_runners/event_ingress_classification_proof": [
+          "report_contract.py",
+          "verify_event_proof.py"
+        ],
+        "04_implementation_and_conformance/examples_and_fixtures/fixtures/event_ingress_classification_proof": [
+          "sources/constitution.md",
+          "sources/event-grammar.md",
+          "sources/event-ingress-rfc.md",
+          "sources/platform.md"
+        ]
+      }
+    },
+    "authorization": {
+      "revision": "b1bf4f56fbdff604e9f5610cc29e8b3e9b31a224",
+      "groups": {
+        "package_meta/history/clean_baseline_migration/phase_reports/canonical_success_path_review_repair_01": [
+          "DELIVERY_MANIFEST.json"
+        ],
+        "03_machine_contracts/drafts_non_default/authorization_decision_evidence/canonical_success_path": [
+          "README.md",
+          "SOURCE_INTERFACE.md",
+          "contract.json",
+          "schemas/context.schema.json",
+          "schemas/evidence.schema.json",
+          "schemas/profile.schema.json",
+          "schemas/report.schema.json",
+          "schemas/types.schema.json",
+          "schemas/wire.schema.json",
+          "source-pins.json"
+        ],
+        "04_implementation_and_conformance/conformance_runners/canonical_success_path": [
+          "path_common.py",
+          "verify_success_path.py"
+        ],
+        "04_implementation_and_conformance/examples_and_fixtures/fixtures/canonical_success_path": [
+          "sources/pr11.md"
+        ]
+      }
+    },
+    "occupancy": {
+      "revision": "96d3cbc511c083f16458d4bd6d9c774be1115029",
+      "groups": {
+        "03_machine_contracts/drafts_non_default/material_occupancy_evidence": [
+          "CONTRACT.md",
+          "PORTABLE_USAGE.md",
+          "contract.json",
+          "schemas/context.schema.json",
+          "schemas/record.schema.json",
+          "schemas/request.schema.json"
+        ],
+        "package_meta/history/clean_baseline_migration/phase_reports/material_occupancy_evidence_delivery_v0_1/review-repair-03": [
+          "DELIVERY_MANIFEST.json"
+        ],
+        "04_implementation_and_conformance/examples_and_fixtures/fixtures/material_occupancy_evidence": [
+          "sources/constitution.md",
+          "sources/container-continuity-example.json",
+          "sources/identity-lifecycle.md",
+          "sources/identity-lifecycle.schema.json"
+        ],
+        "04_implementation_and_conformance/conformance_runners/material_occupancy_evidence": [
+          "verify_occupancy.py"
+        ]
+      }
+    }
+  },
+  "state": {
+    "kind": "state",
+    "selection": "EXACT_OFFLINE_GIT_OBJECTS",
+    "repository": "https://github.com/samovers/OFARM",
+    "head": "538d04075881b885ed370d14326acfab7aaf429e",
+    "root": "owners/state",
+    "sourceManifestRawSha256": "3b2bf9b7df33363e57e4ef3d3af3be032912fbb9ac41b3545ca739875d4ff1e1",
+    "fileCount": 259
+  },
+  "verifier": [
+    {
+      "path": "activity_condition_meanings.py",
+      "byteLength": 3819,
+      "rawSha256": "d15218264edecdabf5ae2d8ec3091f8bc0f9e184f2e2b8826294a45f1f65fa87",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/activity_condition_meanings.py"
+    },
+    {
+      "path": "analysis_output_definitions.py",
+      "byteLength": 2037,
+      "rawSha256": "d0566d36215091550919d6b7eb87d50c1969f71562edc9a2c64bdb109a696636",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/analysis_output_definitions.py"
+    },
+    {
+      "path": "analysis_output_sources.py",
+      "byteLength": 9611,
+      "rawSha256": "fe315e8a78bbed7bbc3ef3d69a9037e47b836aeebf3e633bc004512a2869d35e",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/analysis_output_sources.py"
+    },
+    {
+      "path": "authorization_sources.py",
+      "byteLength": 16516,
+      "rawSha256": "bc5faebd04699009007548c8277cef7268eee553c6e7d58e13353dded1381249",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/authorization_sources.py"
+    },
+    {
+      "path": "build_payload_amendment.py",
+      "byteLength": 6470,
+      "rawSha256": "c8b89f54b56888f8720d097508704d15a5069c039f79a4d5daaec3b5fff3b6e9",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/build_payload_amendment.py"
+    },
+    {
+      "path": "c3_dependency_coverage.py",
+      "byteLength": 23198,
+      "rawSha256": "0ec118e12b9f46599b918172ec2a5b46a68c982bed9e51e33dbef2964addb324",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/c3_dependency_coverage.py"
+    },
+    {
+      "path": "closure_graph.py",
+      "byteLength": 67265,
+      "rawSha256": "bb619a757ef1d04ef3e9402ead2a5f2071cae117c2435104107a5eab00ceff7a",
+      "revision": "180190af1f3c6cf866bbac3037df6ba1ebfbb1cf",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/closure_graph.py"
+    },
+    {
+      "path": "completion_count_meanings.py",
+      "byteLength": 5683,
+      "rawSha256": "2185e7e041906e9522707993a3b4593250cd15d44a85c6883d5ab452b27f0ed6",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/completion_count_meanings.py"
+    },
+    {
+      "path": "compliance_sources.py",
+      "byteLength": 6204,
+      "rawSha256": "829ef2e442deef1fa726af5ba98904e6a622b0b3df45ea2cdf93c3c2ecd18f6d",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/compliance_sources.py"
+    },
+    {
+      "path": "component_calls.py",
+      "byteLength": 15420,
+      "rawSha256": "88629800eca6e3f1c3ac77d29ad16d73b53d1fdc6b7639c48110e3018cb6a1c5",
+      "revision": "180190af1f3c6cf866bbac3037df6ba1ebfbb1cf",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/component_calls.py"
+    },
+    {
+      "path": "components/COMPONENT_CHECKPOINT.md",
+      "byteLength": 3854,
+      "rawSha256": "59dc383a77eb549cdb8d8ccb66ab8ca7f40bd1f60cbcf16ba911e99567b2ac72",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/COMPONENT_CHECKPOINT.md"
+    },
+    {
+      "path": "components/INTERFACE_FEASIBILITY.md",
+      "byteLength": 2743,
+      "rawSha256": "e83b7e381c2893bed0425763733793b7b7ceea07685046e3db2af47aa7308344",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/INTERFACE_FEASIBILITY.md"
+    },
+    {
+      "path": "components/build_execution_map.py",
+      "byteLength": 6690,
+      "rawSha256": "6075846e1177eb9ca58ef1b202802881cf1b06a058b3b7241d0b177d037b25af",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/build_execution_map.py"
+    },
+    {
+      "path": "components/build_owned_cases.py",
+      "byteLength": 24417,
+      "rawSha256": "4368fa39af52c7e2f089cb6b0528c414d7d5c7ad0a67ba0e07d62e8937223a54",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/build_owned_cases.py"
+    },
+    {
+      "path": "components/build_owned_inputs.py",
+      "byteLength": 15802,
+      "rawSha256": "a1dcf5fd159cb82b17bf97f15d3640e364503709f1872724e413e3c197eae1e9",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/build_owned_inputs.py"
+    },
+    {
+      "path": "components/build_value_types.py",
+      "byteLength": 12688,
+      "rawSha256": "b099c17cddea2bdf844f0bbd7aa4d47c061a7e65213c6ff0c3d37852f6a2f883",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/build_value_types.py"
+    },
+    {
+      "path": "components/checkpoint-manifest.json",
+      "byteLength": 3885,
+      "rawSha256": "f294ae03ec72ab7fd404b412014261823783a9ce71578fa12884115efa91a775",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/checkpoint-manifest.json"
+    },
+    {
+      "path": "components/definition-construction-map.json",
+      "byteLength": 630821,
+      "rawSha256": "38525fd5f4f03c465e6526d2ae0cddb1bc1befaf48eff7ebc2b631b243f1bfa5",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/definition-construction-map.json"
+    },
+    {
+      "path": "components/domain_owned.py",
+      "byteLength": 27074,
+      "rawSha256": "7ed02a8ab2b0ee5f4f0d233b715940c0b33c73d24cdccd6ffd6f34f9e71dfe35",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/domain_owned.py"
+    },
+    {
+      "path": "components/execution-map.json",
+      "byteLength": 434011,
+      "rawSha256": "cc027dce34772095408a8d466c7776ea8efc95efc3e288a3fc2da895e4ba5669",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/execution-map.json"
+    },
+    {
+      "path": "components/finite-form-positives.json",
+      "byteLength": 353492,
+      "rawSha256": "d8fe8f35e629f7f12edd0b56a3abdee3dfe957ef34ece15a986d17cb62248598",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/finite-form-positives.json"
+    },
+    {
+      "path": "components/finite-reviewed-forms.schema.json",
+      "byteLength": 382331,
+      "rawSha256": "34f154c754192a207e1eb471ed4c304d16c3f0dfcbcc6e08689935af50c74e69",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/finite-reviewed-forms.schema.json"
+    },
+    {
+      "path": "components/independent-cases.json",
+      "byteLength": 704841,
+      "rawSha256": "fb47e74a95ead4c49fca61286f57285995abb66c4ac9abdcfc0a6c73691e9d85",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/independent-cases.json"
+    },
+    {
+      "path": "components/interface-feasibility.json",
+      "byteLength": 25317,
+      "rawSha256": "b6f0faed07bed58b1d82efa690633048ec6f0576b0411bc876854277dd534bd8",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/interface-feasibility.json"
+    },
+    {
+      "path": "components/obligation-retention-map.json",
+      "byteLength": 17580,
+      "rawSha256": "0951394e2c20dedfa66da790a5586507565d82250fc6b4f6d8c8fa0e59753dae",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/obligation-retention-map.json"
+    },
+    {
+      "path": "components/owned-contract-inputs.json",
+      "byteLength": 209694,
+      "rawSha256": "3e1ee609d4f7b3aab707a066607248bb30c6e3e24e8763f9ca0cb2f3b0b8a57f",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/owned-contract-inputs.json"
+    },
+    {
+      "path": "components/owned-value-types.schema.json",
+      "byteLength": 42030,
+      "rawSha256": "0b337234dd36e686f819455d352ec417a877d8483b7395a39897ce3cc5679582",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/owned-value-types.schema.json"
+    },
+    {
+      "path": "components/rebuild-check.json",
+      "byteLength": 1261,
+      "rawSha256": "7eb32b585ed56a264fcdca74c35d9f255798ba578adcaca1c060a61d02e57711",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/rebuild-check.json"
+    },
+    {
+      "path": "components/requirement-construction-map.json",
+      "byteLength": 102608,
+      "rawSha256": "36554715e400cd708447a44c0b2b6791d0030537838fcf5db878b67d613bc6bd",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/requirement-construction-map.json"
+    },
+    {
+      "path": "components/revision-02/ROW_INTERFACE_GAPS.json",
+      "byteLength": 4485,
+      "rawSha256": "4be8ada9026bcb58a0932aa870f80aa62cafd45577ed45c50c7b535bc08b1c85",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/ROW_INTERFACE_GAPS.json"
+    },
+    {
+      "path": "components/revision-02/adapted-propositions.json",
+      "byteLength": 144192,
+      "rawSha256": "41d560aeda877d1c99e7ec31b3bd390e790ba390f31ea8eee4a04c8099781d80",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/adapted-propositions.json"
+    },
+    {
+      "path": "components/revision-02/build_canonical_inputs.py",
+      "byteLength": 13319,
+      "rawSha256": "644e90f977ee0437d65c9fbd2947c69d925b29202b18c39cc0f9d4d766d6e8f4",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/build_canonical_inputs.py"
+    },
+    {
+      "path": "components/revision-02/build_coverage_ledger.py",
+      "byteLength": 4253,
+      "rawSha256": "938bc12e593bc2a6ceb4f6688603861e4abde1887b02b1c575755949e7965326",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/build_coverage_ledger.py"
+    },
+    {
+      "path": "components/revision-02/build_proposition_schema.py",
+      "byteLength": 10989,
+      "rawSha256": "a3fc6704a4a9a9daccb4b8dce7d4c525eded913915d2288c06a7bf4030feeb2b",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/build_proposition_schema.py"
+    },
+    {
+      "path": "components/revision-02/build_value_amendment.py",
+      "byteLength": 3930,
+      "rawSha256": "7bd1d077d8fe8ceb624b2d0e90aefc451b390ac5ecabe90c03f6511f043f9ca6",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/build_value_amendment.py"
+    },
+    {
+      "path": "components/revision-02/canonical-input-ledger.json",
+      "byteLength": 178529,
+      "rawSha256": "2f068921bc70371009df070298d9da75e186ce14fdd66217b89d710b3b42be8a",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/canonical-input-ledger.json"
+    },
+    {
+      "path": "components/revision-02/canonical-inputs.schema.json",
+      "byteLength": 67588,
+      "rawSha256": "caac8e7afcb7c7d01da94d80a4f78da2847ca104dcabffa62aa58af5d848f96f",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/canonical-inputs.schema.json"
+    },
+    {
+      "path": "components/revision-02/carrier_adapters.py",
+      "byteLength": 21828,
+      "rawSha256": "9407e8582013c99b7a1bef018af53801a4b6c3ff6cde057874e8c31fd199a105",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/carrier_adapters.py"
+    },
+    {
+      "path": "components/revision-02/common.py",
+      "byteLength": 3511,
+      "rawSha256": "123b52ae388eb6b7effc37313929468350ee2c6d7b3efaa9076c28a5bab9e36f",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/common.py"
+    },
+    {
+      "path": "components/revision-02/compliance_types.py",
+      "byteLength": 10721,
+      "rawSha256": "c1437b6b312ac0c0c3c34ea94b8789b7148914d29b3b7b61c2e608b1d4391d90",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/compliance_types.py"
+    },
+    {
+      "path": "components/revision-02/coverage-ledger.json",
+      "byteLength": 427646,
+      "rawSha256": "14322b4f720074e31ac34b4bd98822e7780c3eb08699e7dff3d4448fe267304f",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/coverage-ledger.json"
+    },
+    {
+      "path": "components/revision-02/domain_api.py",
+      "byteLength": 3064,
+      "rawSha256": "22c752e4943c657b563d27f947369f18ff1d8e892dbec202c302766e9a92587a",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/domain_api.py"
+    },
+    {
+      "path": "components/revision-02/field-contract-ledger.json",
+      "byteLength": 66664,
+      "rawSha256": "d999adc88a85479f89e683de93f6cdeb5bb7b88c76b7cfae8b9c7f485b9b9907",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/field-contract-ledger.json"
+    },
+    {
+      "path": "components/revision-02/intrinsics.py",
+      "byteLength": 11052,
+      "rawSha256": "31c5a575f10fea4c1e286000c5491b928aa78292ddf0161455785203baa74c00",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/intrinsics.py"
+    },
+    {
+      "path": "components/revision-02/meaning_comparisons.py",
+      "byteLength": 8421,
+      "rawSha256": "cae1e3f9126167bf0f0a37b169815363a0a4ab750d626953713ba6534a917373",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/meaning_comparisons.py"
+    },
+    {
+      "path": "components/revision-02/occupancy-request-source.schema.json",
+      "byteLength": 48755,
+      "rawSha256": "69f08563ea4320ddfe03a64d042ce8e80a2fe0c3ee784d4ed05f81b37dfc34be",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/occupancy-request-source.schema.json"
+    },
+    {
+      "path": "components/revision-02/operation-source-inputs.schema.json",
+      "byteLength": 86924,
+      "rawSha256": "df3dd5496566974c6991a820de749e657d68d83d56bd44848e6192c0c4ab033c",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/operation-source-inputs.schema.json"
+    },
+    {
+      "path": "components/revision-02/operation_adapters.py",
+      "byteLength": 20490,
+      "rawSha256": "21a6ff628e56bf26064cb27dadd3f536a7821cdf1c02599bcdaec061358f000f",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/operation_adapters.py"
+    },
+    {
+      "path": "components/revision-02/original_operand.py",
+      "byteLength": 1664,
+      "rawSha256": "5cdabec141be56a4a4247704cfda7c4c7a836fa0a6e4aa378120d897d1227c21",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/original_operand.py"
+    },
+    {
+      "path": "components/revision-02/owned-value-types-amendment.json",
+      "byteLength": 1217,
+      "rawSha256": "e7e6c81e970765669756cfff749d511d6650b407d18f92c51bee1818acda35dc",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/owned-value-types-amendment.json"
+    },
+    {
+      "path": "components/revision-02/owned-value-types-amendment.schema.json",
+      "byteLength": 43179,
+      "rawSha256": "91ae155c25f0ce0c81d112ec2d60774a8f4992b62e425d643e30909f11751ccc",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_record_submission/complete_typed/value-types.schema.json"
+    },
+    {
+      "path": "components/revision-02/prepare_sources.py",
+      "byteLength": 5415,
+      "rawSha256": "78fbd0392c23a0f7a478e09758228a3f4ded0c73e8f281b0846a92e23d883add",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/prepare_sources.py"
+    },
+    {
+      "path": "components/revision-02/proposition.schema.json",
+      "byteLength": 416844,
+      "rawSha256": "0d50b7a4685109cdc015ebd60ddf7d136a1e1416b4c881c71428ca659001f746",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_record_submission/complete_typed/proposition.schema.json"
+    },
+    {
+      "path": "components/revision-02/record-comparison-rules.json",
+      "byteLength": 2470,
+      "rawSha256": "6e8204e4c044c32c458dc85f3ad84a77b814076e5eddec8e49bc3f6832c41a69",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/record-comparison-rules.json"
+    },
+    {
+      "path": "components/revision-02/record_comparisons.py",
+      "byteLength": 36583,
+      "rawSha256": "7c05ab6598bb4214309ebcd4b08acf5780141dc8155298b6f475e69c749d6c1d",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/record_comparisons.py"
+    },
+    {
+      "path": "components/revision-02/row-source-inputs.schema.json",
+      "byteLength": 20868,
+      "rawSha256": "dde6a55528923bd08394ab020f412a8f31cfe955fa677e79cc31b9397ed97992",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/row-source-inputs.schema.json"
+    },
+    {
+      "path": "components/revision-02/runtime_support.py",
+      "byteLength": 4565,
+      "rawSha256": "fa14ba2f560a64aabc836ac7407b3f03cf815413909da59add2017407a4c0774",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/runtime_support.py"
+    },
+    {
+      "path": "components/revision-02/source-pins.json",
+      "byteLength": 54662,
+      "rawSha256": "1ea0921e64f843fc8148aaa5452447aa82ee2199d2289300ef2149434523461f",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/source-pins.json"
+    },
+    {
+      "path": "components/revision-02/source-transformation-ledger.json",
+      "byteLength": 258581,
+      "rawSha256": "be5c55450cd45c91b4d7b87e3537e4f10e61ba029655f3055c1ab4b3531ef3ad",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/source-transformation-ledger.json"
+    },
+    {
+      "path": "components/revision-02/source_adapter.py",
+      "byteLength": 4199,
+      "rawSha256": "6a6550e67ecdd6273a8340579cd174ee5e63e4c566ddaa238504849c4e83eb93",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/source_adapter.py"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/00_active_baseline/OFARM_Platform_Runtime_and_Product_Architecture_RC2_1.md",
+      "byteLength": 96406,
+      "rawSha256": "76357c6c7c184893f80219720f6343a682a859098f3703eb84c282fba0c02256",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "00_active_baseline/OFARM_Platform_Runtime_and_Product_Architecture_RC2_1.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/00_active_baseline/OFARM_Reference_Model_and_Artifact_Constitution_RC2_1.md",
+      "byteLength": 169774,
+      "rawSha256": "7079e66ab160e2f79bc1a2a6f2c37726c0bea2af921312fcd93b434b9f9c4e3d",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "00_active_baseline/OFARM_Reference_Model_and_Artifact_Constitution_RC2_1.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/01_companion_artifacts/OFARM_Event_Grammar_and_Commit_Matrix_v0_1.md",
+      "byteLength": 8326,
+      "rawSha256": "47784169916b66fec510a7a95c86b19b5c222ef987c6d29c26f9a250632a61b3",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "01_companion_artifacts/OFARM_Event_Grammar_and_Commit_Matrix_v0_1.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/01_companion_artifacts/OFARM_Temporal_Field_Conformance_Matrix_v0_1.md",
+      "byteLength": 3590,
+      "rawSha256": "81a39fc5cf84c1606a9544d56d54141a3fa2bbcb6c6156401cf8195c136aa270",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "01_companion_artifacts/OFARM_Temporal_Field_Conformance_Matrix_v0_1.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/02_accepted_rfcs/OFARM_Agronomic_Carrier_Field_Canonicalization_and_Temporal_Conformance_RFC_v0_1.md",
+      "byteLength": 2727,
+      "rawSha256": "1a946b6ed6231de6629bbf079a83334e0d7712d703f1bd015516c9248488eebb",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "02_accepted_rfcs/OFARM_Agronomic_Carrier_Field_Canonicalization_and_Temporal_Conformance_RFC_v0_1.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/02_accepted_rfcs/OFARM_Agronomic_Code_Binding_and_Standards_Profile_RFC_v0_1.md",
+      "byteLength": 10016,
+      "rawSha256": "2f558af001a25f49d6242f026e3f91f541ab618dfb1242a3ee895c3f58b6d4b7",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "02_accepted_rfcs/OFARM_Agronomic_Code_Binding_and_Standards_Profile_RFC_v0_1.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/02_accepted_rfcs/OFARM_Agronomic_Observation_and_Measurement_Context_RFC_v0_1.md",
+      "byteLength": 10721,
+      "rawSha256": "6903d30cbf6bc0a89c56a24d281d270f25dad84c4bfebd50930df757f284b7d0",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "02_accepted_rfcs/OFARM_Agronomic_Observation_and_Measurement_Context_RFC_v0_1.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/02_accepted_rfcs/OFARM_Durable_Relationship_Semantics_RFC_v0_1.md",
+      "byteLength": 7659,
+      "rawSha256": "5bf8f4df12709f428e6adc4cf881ee6fef1f5af5e4e1d00dc45998e3d96aeca9",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "02_accepted_rfcs/OFARM_Durable_Relationship_Semantics_RFC_v0_1.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/02_accepted_rfcs/OFARM_External_Code_Binding_Currentness_and_Verification_RFC_v0_1.md",
+      "byteLength": 9168,
+      "rawSha256": "f136a736ee04ca5042ab5d11ce7a1f556c78f4523ae93af457243e0fc36c92f6",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "02_accepted_rfcs/OFARM_External_Code_Binding_Currentness_and_Verification_RFC_v0_1.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/02_accepted_rfcs/OFARM_Identity_and_Lifecycle_RFC_v0_1.md",
+      "byteLength": 12780,
+      "rawSha256": "85b6ccbd0a70dea3db7e2347685d770354efa49b91602b386f1e08193190fde2",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "02_accepted_rfcs/OFARM_Identity_and_Lifecycle_RFC_v0_1.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/02_accepted_rfcs/OFARM_Local_Knowledge_and_Planning_Closure_RFC_v0_1.md",
+      "byteLength": 4608,
+      "rawSha256": "31544aa0bd89c0f67ba13276800f05e5ba62937088233d159d4292be96dcffd4",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "02_accepted_rfcs/OFARM_Local_Knowledge_and_Planning_Closure_RFC_v0_1.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/02_accepted_rfcs/OFARM_Lot_Traceability_and_Claim_Basis_RFC_v0_1.md",
+      "byteLength": 10590,
+      "rawSha256": "cfa920d0b968b0448172c360b5fdde8e81d21494a1b8425441132e933c523a04",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "02_accepted_rfcs/OFARM_Lot_Traceability_and_Claim_Basis_RFC_v0_1.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/02_accepted_rfcs/OFARM_Partial_Extent_and_Geometry_Basis_RFC_v0_1.md",
+      "byteLength": 6711,
+      "rawSha256": "61c0c18d0128010b62cc0473a180233ad940f84208950c10cfc3ad9d7687b5bc",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "02_accepted_rfcs/OFARM_Partial_Extent_and_Geometry_Basis_RFC_v0_1.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/02_accepted_rfcs/OFARM_Quantity_Bearing_Intervention_and_As_Applied_RFC_v0_1.md",
+      "byteLength": 9213,
+      "rawSha256": "f12e6fc8e14977890f3fbf8ec5131e219b088bdb3554baa80c5a63bde79656fb",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "02_accepted_rfcs/OFARM_Quantity_Bearing_Intervention_and_As_Applied_RFC_v0_1.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/02_accepted_rfcs/OFARM_Reference_Resolution_and_Semantic_Conformance_RFC_v0_1.md",
+      "byteLength": 3481,
+      "rawSha256": "6b869b7af12e8676a1551bd30797c3a38d433ed7a36b7d1274b579c4e9f2fca8",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "02_accepted_rfcs/OFARM_Reference_Resolution_and_Semantic_Conformance_RFC_v0_1.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/03_machine_contracts/drafts_non_default/assertion_record_submission/OFARM_AssertionRecord_schema_v0_2.json",
+      "byteLength": 40882,
+      "rawSha256": "3a7044086a2b0a226109ac00b361332503d77b07efd602b29402662515b67f1e",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_record_submission/OFARM_AssertionRecord_schema_v0_2.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/03_machine_contracts/drafts_non_default/assertion_record_submission/domain_validation/DESIGN.md",
+      "byteLength": 12305,
+      "rawSha256": "7d99810566ef2dc422978dc74c197540d4624d07ec8bab684ef712a5aafd9889",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_record_submission/domain_validation/DESIGN.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/03_machine_contracts/drafts_non_default/authorization_finalization_evidence/protected_effect_validation/OFARM_ProtectedEffectValidationTrace_envelope_schema_v0_1.json",
+      "byteLength": 11193,
+      "rawSha256": "a5150119555a2faaa0531ae96e650dcefd5cb491fa30fd8ffe337c873f6cdae3",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/drafts_non_default/authorization_finalization_evidence/protected_effect_validation/OFARM_ProtectedEffectValidationTrace_envelope_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/03_machine_contracts/schemas/agronomic/OFARM_AgronomicCodeBindingProfile_schema_v0_1.json",
+      "byteLength": 8320,
+      "rawSha256": "b5ff226251757c665da069ec0333f896893d328de4ceef02fbc0fe238b8fd98b",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/agronomic/OFARM_AgronomicCodeBindingProfile_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/03_machine_contracts/schemas/agronomic/OFARM_AgronomicIdentityBinding_schema_v0_1.json",
+      "byteLength": 11673,
+      "rawSha256": "3bdbc7137df159e747f473cbf7472c53904b7534292929c9db2f74d0c91c0908",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/agronomic/OFARM_AgronomicIdentityBinding_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/03_machine_contracts/schemas/agronomic/OFARM_AgronomicObservationContext_schema_v0_1.json",
+      "byteLength": 12889,
+      "rawSha256": "9b7919083305f7fa3739580f9a8cd2b63ec7938c4cf5a75249ea32f991556ebe",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/agronomic/OFARM_AgronomicObservationContext_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/03_machine_contracts/schemas/agronomic/OFARM_ExecutionRecordPayload_schema_v0_1.json",
+      "byteLength": 20245,
+      "rawSha256": "ca62f01d056794ee588d55c3f5df652fc039124b76af5631d417714bc7059ff0",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/agronomic/OFARM_ExecutionRecordPayload_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/03_machine_contracts/schemas/agronomic/OFARM_InterventionIntentPayload_schema_v0_1.json",
+      "byteLength": 18725,
+      "rawSha256": "72e4603d3cc98fcd99439f8a06c80724e14d4961031ff3b0a1774f3407725ec0",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/agronomic/OFARM_InterventionIntentPayload_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/03_machine_contracts/schemas/agronomic/OFARM_PartialExtent_schema_v0_1.json",
+      "byteLength": 12621,
+      "rawSha256": "ac0710a29c1b95656fcf7edd2f31fd77d01d288326245845400d1d8a713c16c7",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/agronomic/OFARM_PartialExtent_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/03_machine_contracts/schemas/authority/OFARM_PartyRelationship_schema_v0_1.json",
+      "byteLength": 4006,
+      "rawSha256": "b174fdf68ae0f96e35a4e15073af84795ba66959bef2e2f3d1f0fc466f12cc65",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/authority/OFARM_PartyRelationship_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/03_machine_contracts/schemas/event_ingress/OFARM_SemanticEventEnvelope_schema_v0_1.json",
+      "byteLength": 4238,
+      "rawSha256": "75662a6c4952a62b7e8f8e9de99c23c98899c692914a98ba4b752873f48bd1a4",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/event_ingress/OFARM_SemanticEventEnvelope_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/03_machine_contracts/schemas/evidence/OFARM_EvidenceSufficiencyCase_schema_v0_2.json",
+      "byteLength": 12209,
+      "rawSha256": "b3d93fa6ce4d6ff0693e5a71791a4429fb39753e7e9ba2cac192d53216c7a1ab",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/evidence/OFARM_EvidenceSufficiencyCase_schema_v0_2.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/03_machine_contracts/schemas/evidence/OFARM_MeasurementEvidence_schema_v0_1.json",
+      "byteLength": 13115,
+      "rawSha256": "90c4cf2d1387633172e772c970d0c76889ceec0fca4682a5053914375bdc9280",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/evidence/OFARM_MeasurementEvidence_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/03_machine_contracts/schemas/identity_lifecycle/OFARM_IdentityLifecycleChange_schema_v0_1.json",
+      "byteLength": 6682,
+      "rawSha256": "1802c9593400e2016339d41c50eb8286455b3061f0fd6418a6f3a62c33cd0be1",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/identity_lifecycle/OFARM_IdentityLifecycleChange_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/03_machine_contracts/schemas/identity_lifecycle/OFARM_ReferenceResolutionReport_schema_v0_1.json",
+      "byteLength": 4655,
+      "rawSha256": "efa4845ddd450191180395c4e051d513d6143d2c663b0788b65cf3b6c463ceab",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/identity_lifecycle/OFARM_ReferenceResolutionReport_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/03_machine_contracts/schemas/identity_lifecycle/OFARM_ScopeResponsibilityRelationship_schema_v0_1.json",
+      "byteLength": 4237,
+      "rawSha256": "be3df953ae8a7917c5bb4df12b9dedbcc5cb8602dee66dbfb74c622bc46fcfa4",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/identity_lifecycle/OFARM_ScopeResponsibilityRelationship_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/03_machine_contracts/schemas/interoperability/OFARM_ExternalCommitmentLink_schema_v0_1.json",
+      "byteLength": 3244,
+      "rawSha256": "562f4c75610b7e4442a6c7bbf4934dbfd7e2535a4c6a1a5fe5bdd045fb6da57c",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/interoperability/OFARM_ExternalCommitmentLink_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/03_machine_contracts/schemas/output_assembly/OFARM_ReviewDecision_schema_v0_1.json",
+      "byteLength": 2799,
+      "rawSha256": "fb6d3db91f59d566772286d5b3d1c2ee7953b88fbd30dc0a39de866b57f0b500",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/output_assembly/OFARM_ReviewDecision_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/agronomic/OFARM_AgronomicCodeBindingProfile_example_be_crop_protection_authorisation_currentness_v0_1.json",
+      "byteLength": 10094,
+      "rawSha256": "e9e844945af6603e11bcd602b0848f3a11bde8e959c7d50b32f70abfa911b34f",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/agronomic/OFARM_AgronomicCodeBindingProfile_example_be_crop_protection_authorisation_currentness_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/agronomic/OFARM_AgronomicCodeBindingProfile_example_si_crop_protection_core_v0_1.json",
+      "byteLength": 10723,
+      "rawSha256": "ad7c610f0df83c7fd659c6cccfe21f6f9aec8e719ee5e53220ced65e33eb99bc",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/agronomic/OFARM_AgronomicCodeBindingProfile_example_si_crop_protection_core_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/agronomic/OFARM_AgronomicIdentityBinding_example_soil_sampling_method_profile_v0_1.json",
+      "byteLength": 1640,
+      "rawSha256": "118c3a82b2c16b4096c44e3058d1376821e2509537336a3f15910352fd18d5f7",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/agronomic/OFARM_AgronomicIdentityBinding_example_soil_sampling_method_profile_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/agronomic/OFARM_AgronomicObservationContext_example_field_17_soil_sample_pending_lab_v0_1.json",
+      "byteLength": 2559,
+      "rawSha256": "1ec6935ab75b5c8dd40e8e0876466c3bc94cf3cbfe74ba3084da64b724974182",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/agronomic/OFARM_AgronomicObservationContext_example_field_17_soil_sample_pending_lab_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/agronomic/OFARM_ExecutionRecordPayload_example_field_17_canopy_pruning_operation_claim_from_local_rule_v0_1.json",
+      "byteLength": 2554,
+      "rawSha256": "f8bcf3dda485247c39831a83703eb631a23d99a9f4915c98d58afa75aa69899e",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/agronomic/OFARM_ExecutionRecordPayload_example_field_17_canopy_pruning_operation_claim_from_local_rule_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/agronomic/OFARM_ExecutionRecordPayload_example_field_17_contractor_spot_spray_claim_late_sync_v0_1.json",
+      "byteLength": 3126,
+      "rawSha256": "1cc9eb42260acacffb4738e3dc586f96fd1f34668788b0af75b9f8ff9085bb15",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/agronomic/OFARM_ExecutionRecordPayload_example_field_17_contractor_spot_spray_claim_late_sync_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/agronomic/OFARM_ExecutionRecordPayload_example_field_17_machine_log_partial_application_v0_1.json",
+      "byteLength": 5121,
+      "rawSha256": "d4fcf8feceb1fc93cb908f1555520dbd2f5955344795cde196a7ef597978d535",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/agronomic/OFARM_ExecutionRecordPayload_example_field_17_machine_log_partial_application_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/agronomic/OFARM_MeasurementEvidence_example_field_17_weed_patch_photo_count_v0_1.json",
+      "byteLength": 2539,
+      "rawSha256": "6c25dac7e1d0dfac5799bbd6bea1535be51d422416a19d13067ca0762848c2f6",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/agronomic/OFARM_MeasurementEvidence_example_field_17_weed_patch_photo_count_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/agronomic/OFARM_MeasurementEvidence_example_soil_nitrate_below_loq_lab_result_v0_1.json",
+      "byteLength": 2616,
+      "rawSha256": "8c72a8adb681407b39bc066505deef284f6c6e1322347a69216f2be3054b8e51",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/agronomic/OFARM_MeasurementEvidence_example_soil_nitrate_below_loq_lab_result_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/agronomic/OFARM_MeasurementEvidence_example_soil_nitrate_with_code_profile_v0_1.json",
+      "byteLength": 3327,
+      "rawSha256": "edf848068abc2c277f33b27b1eb3e5a117b06f19d4e52ea59deccc2d98e6bbc6",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/agronomic/OFARM_MeasurementEvidence_example_soil_nitrate_with_code_profile_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/agronomic/OFARM_MeasurementEvidence_example_soil_sample_collected_pending_lab_v0_1.json",
+      "byteLength": 1777,
+      "rawSha256": "e4f8497175683a1ab5c6bf91f619ebc6acf844de88dedb4f2dd5ebc25b9dacd2",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/agronomic/OFARM_MeasurementEvidence_example_soil_sample_collected_pending_lab_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/agronomic/OFARM_SemanticEventEnvelope_example_field_17_contractor_spot_spray_late_sync_v0_1.json",
+      "byteLength": 1608,
+      "rawSha256": "bfb02b92b2e3d642c715bb9865b6f39131b9a383848b52bbdf1add790b8f6ec8",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/agronomic/OFARM_SemanticEventEnvelope_example_field_17_contractor_spot_spray_late_sync_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/agronomic/OFARM_SemanticEventEnvelope_example_pruning_operation_v0_1.json",
+      "byteLength": 918,
+      "rawSha256": "bdbe24bfb7d602b65ef5b517c21b54f134b1539f12c35c428530d20f49971ac9",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/agronomic/OFARM_SemanticEventEnvelope_example_pruning_operation_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/evidence/OFARM_MeasurementEvidence_example_leaf_wetness_sensor_calibrated_v0_1.json",
+      "byteLength": 2255,
+      "rawSha256": "d0486ee7117c219cfcf61b8f44d94e7d6ffb4305c46873b16de337caf9891789",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/evidence/OFARM_MeasurementEvidence_example_leaf_wetness_sensor_calibrated_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/04_implementation_and_conformance/implementation_notes/runtime_surface_and_capability/OFARM_runtime_event_family_coverage_records_v0_1.json",
+      "byteLength": 11000,
+      "rawSha256": "5fd3019711fada0fd89d8168dbad16d1c041215a7dfaecce7ed87a2665a5a905",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/implementation_notes/runtime_surface_and_capability/OFARM_runtime_event_family_coverage_records_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/04_implementation_and_conformance/implementation_notes/runtime_surface_and_capability/OFARM_runtime_event_subtype_compatibility_records_v0_1.json",
+      "byteLength": 8459,
+      "rawSha256": "4cf8f1bbaf71e5f246ed7e175529451a3af06a1ec100b6771596c34fcff4fe9a",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/implementation_notes/runtime_surface_and_capability/OFARM_runtime_event_subtype_compatibility_records_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/07_linked_domain_architectures/OFARM_Exchange_Constitutional_Tenets_v0_1.md",
+      "byteLength": 3658,
+      "rawSha256": "e701530d31c10127deee4432d8a10875b2899d4d9cd57efcddea6fc0596ffe9a",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "07_linked_domain_architectures/OFARM_Exchange_Constitutional_Tenets_v0_1.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/2110f6d78451/07_linked_domain_architectures/OFARM_Linked_Domain_Family_Map_v0_1.md",
+      "byteLength": 3708,
+      "rawSha256": "854a0346e7fac31497b77cddbf02d028d09fa4bf18bc70f5f190516db9a8b734",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "07_linked_domain_architectures/OFARM_Linked_Domain_Family_Map_v0_1.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/drafts_non_default/assertion_record_submission/OFARM_AssertionRecord_schema_v0_2.json",
+      "byteLength": 40882,
+      "rawSha256": "3a7044086a2b0a226109ac00b361332503d77b07efd602b29402662515b67f1e",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_record_submission/OFARM_AssertionRecord_schema_v0_2.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/agronomic/OFARM_AgronomicCodeBindingProfile_schema_v0_1.json",
+      "byteLength": 8320,
+      "rawSha256": "b5ff226251757c665da069ec0333f896893d328de4ceef02fbc0fe238b8fd98b",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/agronomic/OFARM_AgronomicCodeBindingProfile_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/agronomic/OFARM_AgronomicIdentityBinding_schema_v0_1.json",
+      "byteLength": 11673,
+      "rawSha256": "3bdbc7137df159e747f473cbf7472c53904b7534292929c9db2f74d0c91c0908",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/agronomic/OFARM_AgronomicIdentityBinding_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/agronomic/OFARM_AgronomicObservationContext_schema_v0_1.json",
+      "byteLength": 12889,
+      "rawSha256": "9b7919083305f7fa3739580f9a8cd2b63ec7938c4cf5a75249ea32f991556ebe",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/agronomic/OFARM_AgronomicObservationContext_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/agronomic/OFARM_ExecutionRecordPayload_schema_v0_1.json",
+      "byteLength": 20245,
+      "rawSha256": "ca62f01d056794ee588d55c3f5df652fc039124b76af5631d417714bc7059ff0",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/agronomic/OFARM_ExecutionRecordPayload_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/agronomic/OFARM_InterventionIntentPayload_schema_v0_1.json",
+      "byteLength": 18725,
+      "rawSha256": "72e4603d3cc98fcd99439f8a06c80724e14d4961031ff3b0a1774f3407725ec0",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/agronomic/OFARM_InterventionIntentPayload_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/agronomic/OFARM_PartialExtent_schema_v0_1.json",
+      "byteLength": 12621,
+      "rawSha256": "ac0710a29c1b95656fcf7edd2f31fd77d01d288326245845400d1d8a713c16c7",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/agronomic/OFARM_PartialExtent_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/authority/OFARM_PartyRelationship_schema_v0_1.json",
+      "byteLength": 4006,
+      "rawSha256": "b174fdf68ae0f96e35a4e15073af84795ba66959bef2e2f3d1f0fc466f12cc65",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/authority/OFARM_PartyRelationship_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/core/OFARM_LocalArtifact_schema_v0_1.json",
+      "byteLength": 2169,
+      "rawSha256": "aeb637532e941b03faaf9cf9bafdff57701023f936f538fc6afef4fb6d4ded0d",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/core/OFARM_LocalArtifact_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/core/OFARM_LotLineageChange_schema_v0_1.json",
+      "byteLength": 3398,
+      "rawSha256": "9739eb2403fb63f82eace000ad880a18891badd147f6850ad6b1b2a2bc196697",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/core/OFARM_LotLineageChange_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/core/OFARM_TraceabilityClaimBasis_schema_v0_1.json",
+      "byteLength": 2169,
+      "rawSha256": "ceae16db09388f76c3d86e6b89e0f2c89e9d26d42b6f46560fc2a2726866d584",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/core/OFARM_TraceabilityClaimBasis_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/event_ingress/OFARM_SemanticEventEnvelope_schema_v0_1.json",
+      "byteLength": 4238,
+      "rawSha256": "75662a6c4952a62b7e8f8e9de99c23c98899c692914a98ba4b752873f48bd1a4",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/event_ingress/OFARM_SemanticEventEnvelope_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/evidence/OFARM_EvidenceSufficiencyCase_schema_v0_2.json",
+      "byteLength": 12209,
+      "rawSha256": "b3d93fa6ce4d6ff0693e5a71791a4429fb39753e7e9ba2cac192d53216c7a1ab",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/evidence/OFARM_EvidenceSufficiencyCase_schema_v0_2.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/evidence/OFARM_ExternalRegistryVerificationTrace_schema_v0_1.json",
+      "byteLength": 9125,
+      "rawSha256": "978c78ac5cf5f9d45b199b624b8e05b8be660355757c1a2cbf62aa50a93c99b1",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/evidence/OFARM_ExternalRegistryVerificationTrace_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/evidence/OFARM_MeasurementEvidence_schema_v0_1.json",
+      "byteLength": 13115,
+      "rawSha256": "90c4cf2d1387633172e772c970d0c76889ceec0fca4682a5053914375bdc9280",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/evidence/OFARM_MeasurementEvidence_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/identity_lifecycle/OFARM_IdentityLifecycleChange_schema_v0_1.json",
+      "byteLength": 6682,
+      "rawSha256": "1802c9593400e2016339d41c50eb8286455b3061f0fd6418a6f3a62c33cd0be1",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/identity_lifecycle/OFARM_IdentityLifecycleChange_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/identity_lifecycle/OFARM_ScopeResponsibilityRelationship_schema_v0_1.json",
+      "byteLength": 4237,
+      "rawSha256": "be3df953ae8a7917c5bb4df12b9dedbcc5cb8602dee66dbfb74c622bc46fcfa4",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/identity_lifecycle/OFARM_ScopeResponsibilityRelationship_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/interoperability/OFARM_ExternalCommitmentLink_schema_v0_1.json",
+      "byteLength": 3244,
+      "rawSha256": "562f4c75610b7e4442a6c7bbf4934dbfd7e2535a4c6a1a5fe5bdd045fb6da57c",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/interoperability/OFARM_ExternalCommitmentLink_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/output_assembly/OFARM_ReviewDecision_schema_v0_1.json",
+      "byteLength": 2799,
+      "rawSha256": "fb6d3db91f59d566772286d5b3d1c2ee7953b88fbd30dc0a39de866b57f0b500",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/output_assembly/OFARM_ReviewDecision_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/evidence/OFARM_EvidenceSufficiencyCase_example_qualified_lab_result_support_v0_2.json",
+      "byteLength": 2487,
+      "rawSha256": "5eaf9159aea97f8e9030733ea35ae47ed4eca8181d85f309ea2894fc22fa19d0",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/evidence/OFARM_EvidenceSufficiencyCase_example_qualified_lab_result_support_v0_2.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/evidence/OFARM_ExternalRegistryVerificationTrace_example_be_phytoweb_authorisation_pass_v0_1.json",
+      "byteLength": 3046,
+      "rawSha256": "1b476de7ca0a3f243d1fd26ba471c044008e4e0def05b04ac5b2dd8cd4374a7a",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/examples_and_fixtures/examples/machine_contracts/evidence/OFARM_ExternalRegistryVerificationTrace_example_be_phytoweb_authorisation_pass_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/review-amendment-02/compliance-role-cases-v3.json",
+      "byteLength": 18191,
+      "rawSha256": "e2447ae4910f4c2e29ecd97ee43c6944c2e306bc606f7aeb45ef181f556a6925",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/review-amendment-02/compliance-role-cases-v3.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/review-amendment-03/candidate-examples-v4.json",
+      "byteLength": 624611,
+      "rawSha256": "9847e99bd5a820acd060a39971b3c26bf2c2debf0420aadb9e120a3f17b4e50a",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/review-amendment-03/candidate-examples-v4.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/review-amendment-03/evidence-selectors-v4.json",
+      "byteLength": 11134,
+      "rawSha256": "6683b9066b6fa190e5155d1a95407c0586b609a192976cef0af6999dceb9cbef",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/review-amendment-03/evidence-selectors-v4.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/review-amendment-03/measurement-role-contract-v4.json",
+      "byteLength": 11349,
+      "rawSha256": "b7a4ed1a356d2038b469ed813e1150eec7ca8535223beedae52a873b39e989be",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/review-amendment-03/measurement-role-contract-v4.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/reviewed-input/canonical/inventory.json",
+      "byteLength": 337577,
+      "rawSha256": "4aec570ad05349924218a1ccef4d9c2e017f27f8ca986a274779f1fe8a970557",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/reviewed-input/canonical/inventory.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/reviewed-input/canonical/source-map.json",
+      "byteLength": 40407,
+      "rawSha256": "43e4d4087598454df16ea1dbebf5f966d03935fdabe2855e341970dff6de0916",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/reviewed-input/canonical/source-map.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/reviewed-input/domain/atom-contract.json",
+      "byteLength": 5007,
+      "rawSha256": "c70566d0fe6a066a63d3dc4c3a30e7d8c54139494b5505a38169abb8139258d9",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/reviewed-input/domain/atom-contract.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/reviewed-input/domain/inventory.json",
+      "byteLength": 1006288,
+      "rawSha256": "56997a2e844fa3384d19ae75c89317cde5b1245bee44a62d8bd6beab02128d0c",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/reviewed-input/domain/inventory.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/reviewed-input/domain/occurrence-definitions.json",
+      "byteLength": 116067,
+      "rawSha256": "f33204fc3167b8b6db6fa5d1f9f0ff84500f3bb913377ca6fa35947133ffabf0",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/reviewed-input/domain/occurrence-definitions.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/reviewed-input/domain/operation-profile-contract.json",
+      "byteLength": 10807,
+      "rawSha256": "677fd66b099cc8560f41b38f4b218674a312a4b06e18437c72146d181c2e83b7",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/reviewed-input/domain/operation-profile-contract.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/reviewed-input/domain/quantity-contract.json",
+      "byteLength": 10479,
+      "rawSha256": "0860eda17b83e48e500557391b5b96754856e1438aa271f4ead8d11fa8712973",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/reviewed-input/domain/quantity-contract.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/reviewed-input/domain/requirements.json",
+      "byteLength": 96049,
+      "rawSha256": "2f61281b5ede98a6774785f592e303a4237f49e7c318bffc44724f7a4850ec19",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/reviewed-input/domain/requirements.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/reviewed-input/domain/sources.json",
+      "byteLength": 24514,
+      "rawSha256": "7e144dd1d706961754ecf8dc28fb10fa79058e219ff6acf8e748c364fe3afb4f",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/reviewed-input/domain/sources.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/389a8f6b6bb2/package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/reviewed-input/domain/work-condition-definitions.json",
+      "byteLength": 22289,
+      "rawSha256": "3334642f506968c8970945bd27be3b569946e5453b75757af31f32e61064dd11",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/reviewed-input/domain/work-condition-definitions.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/6c5c6eb754ba/package_meta/history/clean_baseline_migration/phase_reports/assertion_record_submission_protected_effect_contract_rfc_candidate_v0_1.md",
+      "byteLength": 90964,
+      "rawSha256": "b4b4b502666f78b69fc54b55ffaeb3b9c6759acde946bbdfdc782b86819e5809",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/review-amendment-02/commit-class-sources/pr23.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM/bfd15b98c48f/03_machine_contracts/drafts_non_default/assertion_record_submission/OFARM_AssertionRecord_schema_v0_2.json",
+      "byteLength": 40882,
+      "rawSha256": "3a7044086a2b0a226109ac00b361332503d77b07efd602b29402662515b67f1e",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_record_submission/OFARM_AssertionRecord_schema_v0_2.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM2/92b3c462058a/CORE.md",
+      "byteLength": 5560,
+      "rawSha256": "c39d38f26cf4fee1e67a1c8224669d1fb2cf0bf0446f40e509f1eba008e1c908",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/sources/OFARM2/92b3c462058a/CORE.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM2/92b3c462058a/contracts/core/OFARM_AppliedResourceIdentityPayload_schema_v0_1.json",
+      "byteLength": 1684,
+      "rawSha256": "a9528c9083cedbae3e01ea52a3e79381dc936ca3d1b344ab6f0b2b605da44f7a",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/sources/OFARM2/92b3c462058a/contracts/core/OFARM_AppliedResourceIdentityPayload_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM2/92b3c462058a/contracts/core/OFARM_CropCycleIdentityPayload_schema_v0_1.json",
+      "byteLength": 2008,
+      "rawSha256": "e166e0c9cef5629418a1024e4d1fe18ce5043681b4d32e8285a46d615a0c7cb7",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/sources/OFARM2/92b3c462058a/contracts/core/OFARM_CropCycleIdentityPayload_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM2/92b3c462058a/contracts/core/OFARM_EquipmentIdentityPayload_schema_v0_1.json",
+      "byteLength": 1593,
+      "rawSha256": "c65758044ee68b0559c0cc2c62c96a57491057874c39ff9471feda0f83f396d7",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/sources/OFARM2/92b3c462058a/contracts/core/OFARM_EquipmentIdentityPayload_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM2/92b3c462058a/contracts/core/OFARM_FieldIdentityPayload_schema_v0_1.json",
+      "byteLength": 2265,
+      "rawSha256": "baadfd40d8d1157f17dbedfb3e3905287b1e8a2d86a9dd0506b48d6aca95a983",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/sources/OFARM2/92b3c462058a/contracts/core/OFARM_FieldIdentityPayload_schema_v0_1.json"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM2/92b3c462058a/profile_nl_go_glmc7_2026/README.md",
+      "byteLength": 3414,
+      "rawSha256": "d9a5f2a6a9b2f3b07f782cfcddb115b8620c93003d78e866a9867465a771cb9f",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/sources/OFARM2/92b3c462058a/profile_nl_go_glmc7_2026/README.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM2/92b3c462058a/profile_nl_go_glmc7_2026/commit_classes/nl_glmc7_crop_rotation_compliance_assertion.md",
+      "byteLength": 3141,
+      "rawSha256": "8eb6983702fdb62d4d750631bd8fd37eeecd0dce8ab8a8bf4404511ac91542d4",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/sources/OFARM2/92b3c462058a/profile_nl_go_glmc7_2026/commit_classes/nl_glmc7_crop_rotation_compliance_assertion.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM2/92b3c462058a/profile_nl_go_glmc7_2026/evidence/go_glmc7_evidence_floor.md",
+      "byteLength": 2332,
+      "rawSha256": "a2f6f798c732b7f9c33edb5a9889a03c7c31cec41e58d1115d277abb2dc44f3e",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/sources/OFARM2/92b3c462058a/profile_nl_go_glmc7_2026/evidence/go_glmc7_evidence_floor.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM2/92b3c462058a/profile_rs_organic_crop/README.md",
+      "byteLength": 4049,
+      "rawSha256": "f633f72e0595f9216cf4f1daaa358ff21c9affe47457eb36f3eb542bedf5d85e",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/sources/OFARM2/92b3c462058a/profile_rs_organic_crop/README.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM2/92b3c462058a/profile_rs_organic_crop/commit_classes/rs_farm_holding_registration_assertion.md",
+      "byteLength": 1995,
+      "rawSha256": "4f31e9752fae951315833417a1d02bbe544a469b5c101020bf2cecc3dfffc8d1",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/sources/OFARM2/92b3c462058a/profile_rs_organic_crop/commit_classes/rs_farm_holding_registration_assertion.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM2/92b3c462058a/profile_rs_organic_crop/commit_classes/rs_organic_certification_status_assertion.md",
+      "byteLength": 2305,
+      "rawSha256": "e38cf1c1fda839872c1a28885a53e5e373bca88c6eaa7624bf39b435056212ab",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/sources/OFARM2/92b3c462058a/profile_rs_organic_crop/commit_classes/rs_organic_certification_status_assertion.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM2/92b3c462058a/profile_rs_organic_crop/evidence/farm_registration_and_organic_certificate_evidence_floor.md",
+      "byteLength": 3437,
+      "rawSha256": "efd12c2e07fc6ee9caab39b80998a99086fef30f994792c9bd01c0444eb46778",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/sources/OFARM2/92b3c462058a/profile_rs_organic_crop/evidence/farm_registration_and_organic_certificate_evidence_floor.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM2/92b3c462058a/profile_si_ffs/PROFILE.md",
+      "byteLength": 9919,
+      "rawSha256": "e478186b29691259c37d194a90ce7790cb4a8d80d229869602ab4b1d7e991ffe",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/sources/OFARM2/92b3c462058a/profile_si_ffs/PROFILE.md"
+    },
+    {
+      "path": "components/revision-02/sources/OFARM2/92b3c462058a/profile_si_ffs/SI_RECORD_FIELDS.md",
+      "byteLength": 5159,
+      "rawSha256": "a6a3c7b84c09fb189b77679e30c785c9c81eb371e314ae090812b316d0e1574f",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/sources/OFARM2/92b3c462058a/profile_si_ffs/SI_RECORD_FIELDS.md"
+    },
+    {
+      "path": "components/revision-02/structure_operation_types.py",
+      "byteLength": 13099,
+      "rawSha256": "07af63b1fdc22a2057bc804b4f90c22ba3c9da77026b2cc9f25577d736865041",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/structure_operation_types.py"
+    },
+    {
+      "path": "components/revision-02/time_validation.py",
+      "byteLength": 1956,
+      "rawSha256": "371611e88068e641ab21adc146bec1af1fc77b8c6bcb1ac94e3ec6aaeeca5951",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/revision-02/time_validation.py"
+    },
+    {
+      "path": "components/source-pins.json",
+      "byteLength": 11330,
+      "rawSha256": "d17b2629c716b9d510f239433ab918909a8cf0f67d6ef5f91da946f91834e73a",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/source-pins.json"
+    },
+    {
+      "path": "components/verification-results.json",
+      "byteLength": 77037,
+      "rawSha256": "c60082174743b5aec5eae60800ed53cdab9a77178ab6fb925719aa3e60aa4083",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/verification-results.json"
+    },
+    {
+      "path": "components/verify_owned.py",
+      "byteLength": 7149,
+      "rawSha256": "f0d2204bd6dbeb7021e392530c7f867c7b3a06bb54ffc0711811291e323ed070",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/verify_owned.py"
+    },
+    {
+      "path": "components/whole-meaning-source-map.json",
+      "byteLength": 9603,
+      "rawSha256": "6386688a377fdfc202d41c933dbaac4396f3c49c58f3f278ac39c444cc2fd2f2",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/components/whole-meaning-source-map.json"
+    },
+    {
+      "path": "condition-property-source/strict_inputs.py",
+      "byteLength": 4407,
+      "rawSha256": "16b15acefb52df11ff3c539017d8a794bf0280bc81c48a2cd526dd26668025b6",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/strict_inputs.py"
+    },
+    {
+      "path": "condition_property_resolution.py",
+      "byteLength": 10897,
+      "rawSha256": "d9b9eb4a10bf4cf670e36e68c44ca89f6e0afaaa52f4869a4c92d76acf401e30",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/condition_property_resolution.py"
+    },
+    {
+      "path": "condition_sources.py",
+      "byteLength": 49261,
+      "rawSha256": "ca6dbefb99301e4733be5a9dc24567133551449a3eb250fe2e1894e0e8594a29",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/condition_sources.py"
+    },
+    {
+      "path": "construction-report.schema.json",
+      "byteLength": 10310,
+      "rawSha256": "65bb23861d82f48c2a2555e5f3fbf4e72ca77eacc3574cf5b11682c4a7133800",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/construction-report.schema.json"
+    },
+    {
+      "path": "context_sources.py",
+      "byteLength": 9249,
+      "rawSha256": "db128efba7fde96e25a69b89a41ead41afb7e8a95e2596d3abec9ddf520d67ca",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/context_sources.py"
+    },
+    {
+      "path": "criterion_sources.py",
+      "byteLength": 40710,
+      "rawSha256": "80de112cd0a1cc41f8af6f8d5a0dff87aecbcefc4acfb174a00dcc4311ee93db",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/criterion_sources.py"
+    },
+    {
+      "path": "definition_inputs.py",
+      "byteLength": 20712,
+      "rawSha256": "8d8ec011d754f6527914ca48b897089b2197c2ab57d56c616a7be8c465490387",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/definition_inputs.py"
+    },
+    {
+      "path": "definitions/analysisOutput.schema.json",
+      "byteLength": 4010,
+      "rawSha256": "6da2424c3a083b730eb20a881866a3dcab90f127e50268030e6dcecc61836018",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/definitions/analysisOutput.schema.json"
+    },
+    {
+      "path": "definitions/completion-count-meanings.json",
+      "byteLength": 5774,
+      "rawSha256": "6fab077af3b7bd1777ef923271e0914f25d9fb5a1886627942bbee5b0b4006ab",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/definitions/completion-count-meanings.json"
+    },
+    {
+      "path": "definitions/criterion.schema.json",
+      "byteLength": 6658,
+      "rawSha256": "f982657074688d82f413e0e577a11929b8061a08c0155a87821dc8042cc8e29e",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/definitions/criterion.schema.json"
+    },
+    {
+      "path": "definitions/drying.schema.json",
+      "byteLength": 4283,
+      "rawSha256": "eabe72ce59266d331c4a101e8d5fca636ce5c62a81440f542e22c315ee02ee51",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/definitions/drying.schema.json"
+    },
+    {
+      "path": "definitions/eventExtension.schema.json",
+      "byteLength": 1658,
+      "rawSha256": "8a81caf44cb6aff5f3c4942ea5892455e81bed5987ccd3dab277cfe40f5a6e46",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/definitions/eventExtension.schema.json"
+    },
+    {
+      "path": "definitions/eventPack.schema.json",
+      "byteLength": 1373,
+      "rawSha256": "56633c572addc7d0b35794e73675183e5bd563e73027eb362a00d59f49764de0",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/definitions/eventPack.schema.json"
+    },
+    {
+      "path": "definitions/eventUse.schema.json",
+      "byteLength": 2855,
+      "rawSha256": "cf8cd1b1b9d2b9d93a4bce1b0fc1a46713b796bde050d5c31e7462e19f7efbd4",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/definitions/eventUse.schema.json"
+    },
+    {
+      "path": "definitions/eventVocabulary.schema.json",
+      "byteLength": 1075,
+      "rawSha256": "08b2e3bcb6f65b298db092ca03540cbbcbc4d234ef1f46812777fa93b7a442f7",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/definitions/eventVocabulary.schema.json"
+    },
+    {
+      "path": "definitions/evidencePolicyMeaning.schema.json",
+      "byteLength": 2768,
+      "rawSha256": "f4b6e6c8733d6b2036da0aa2fb5d65a8baffdc97af18ab5f3d9e8507d89c89d8",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/definitions/evidencePolicyMeaning.schema.json"
+    },
+    {
+      "path": "definitions/identifierAttribute.schema.json",
+      "byteLength": 2580,
+      "rawSha256": "634245ca861a612ae524d641ab888778bd2d735b95ce9b034aa6448564f8f53a",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/definitions/identifierAttribute.schema.json"
+    },
+    {
+      "path": "definitions/irrigation.schema.json",
+      "byteLength": 7587,
+      "rawSha256": "a683ab4b1481e209859610ab1b3337464d96cb71eada782e0a8a9c5321a0b0b7",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/definitions/irrigation.schema.json"
+    },
+    {
+      "path": "definitions/jurisdiction.schema.json",
+      "byteLength": 1264,
+      "rawSha256": "db95f6897ea4de77093d7f9bd8df24943d568eec81a14a6a7c834449a537ad0c",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/definitions/jurisdiction.schema.json"
+    },
+    {
+      "path": "definitions/mapping.schema.json",
+      "byteLength": 4299,
+      "rawSha256": "0b5dbebb957802532b4e621d77892801b6f50610e2f202b602fab4cac46cdd75",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/definitions/mapping.schema.json"
+    },
+    {
+      "path": "definitions/method.schema.json",
+      "byteLength": 10626,
+      "rawSha256": "4a58b0066a51e9a05b4340daa168dc424c9c8c74ff9a559acbee15335db30384",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/definitions/method.schema.json"
+    },
+    {
+      "path": "definitions/observationAcquisition.schema.json",
+      "byteLength": 4732,
+      "rawSha256": "300afdc999b7107ba3c0d1c93accd836abb493956004de939e9fbae50e8befda",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/definitions/observationAcquisition.schema.json"
+    },
+    {
+      "path": "definitions/ruleMeaning.schema.json",
+      "byteLength": 3938,
+      "rawSha256": "6630c6429b241fe5c21baf93d433d269bd3f514d4fe89537da5b92d86822cb88",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/definitions/ruleMeaning.schema.json"
+    },
+    {
+      "path": "definitions/sampleCollection.schema.json",
+      "byteLength": 3712,
+      "rawSha256": "9f6b82ac96819d7ec029c6f53440e919d645f142d010a87c5582297685994849",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/definitions/sampleCollection.schema.json"
+    },
+    {
+      "path": "definitions/sampleTargetUse.schema.json",
+      "byteLength": 4848,
+      "rawSha256": "0dfbbb5aa26b98e9210baf11cba24876da1ca65521d5523091f4cc406281b045",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/definitions/sampleTargetUse.schema.json"
+    },
+    {
+      "path": "definitions/sanitation.schema.json",
+      "byteLength": 7820,
+      "rawSha256": "b19089b4c5ce9ecf14ca738923d1858203ae346cac816518ac3e1fe56fbb3ed0",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/definitions/sanitation.schema.json"
+    },
+    {
+      "path": "definitions/term.schema.json",
+      "byteLength": 26562,
+      "rawSha256": "f773ebacbbf66423d76391025f89602461f5bf2b094fdb9b41729b043b97305d",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/definitions/term.schema.json"
+    },
+    {
+      "path": "definitions/work.schema.json",
+      "byteLength": 9593,
+      "rawSha256": "18fc41b53362102b9217f64384cd6f08f17e3ef098ed97aa84c2eca0faf0d749",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/definitions/work.schema.json"
+    },
+    {
+      "path": "definitions/workCondition.schema.json",
+      "byteLength": 13554,
+      "rawSha256": "f0a3d24830b5654443c77e4d4ca34043d88f14c1149e8d01c639231c8d6bb780",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/definitions/workCondition.schema.json"
+    },
+    {
+      "path": "domain-definitions.json",
+      "byteLength": 1757386,
+      "rawSha256": "67bb3356223f48e4bc3f5045a88eed8ec37b26d36b6aa740c653b837031d481d",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_record_submission/complete_typed/definitions.json"
+    },
+    {
+      "path": "domain_reader_occurrences.py",
+      "byteLength": 26089,
+      "rawSha256": "8839498a69a6ab4f3253ea58e538d01e5cb03a98f9c6ad8985d7423b605d5ca0",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/domain_reader_occurrences.py"
+    },
+    {
+      "path": "drying_definitions.py",
+      "byteLength": 1889,
+      "rawSha256": "597bcbaab7cf4b3cbff1b78e1e0240a9880dadc02707c0bea13c8dfd9760328b",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/drying_definitions.py"
+    },
+    {
+      "path": "drying_sources.py",
+      "byteLength": 12749,
+      "rawSha256": "36d10d8a58794664809375e46ac343ec83a5589735d0c82c569aa5358db78bd1",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/drying_sources.py"
+    },
+    {
+      "path": "duty-graph.json",
+      "byteLength": 18129,
+      "rawSha256": "8d127c6b173252d2ac243055c00a54571b1a7df793d39f49f5862ea2bf00b943",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_record_submission/complete_typed/duty-graph.json"
+    },
+    {
+      "path": "duty_graph.py",
+      "byteLength": 6834,
+      "rawSha256": "9c959223989932ae7a89bacef5da66c56aa37e9fb3d5315ff67ad8e124fa1c76",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/duty_graph.py"
+    },
+    {
+      "path": "evaluation-selection.schema.json",
+      "byteLength": 2034,
+      "rawSha256": "6da3484fbef5c9c5ac8f8be1f1603d5a68515d19c5bbcd33ff2f1a7ce0dfeeac",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/evaluation-selection.schema.json"
+    },
+    {
+      "path": "event_definition_inputs.py",
+      "byteLength": 13869,
+      "rawSha256": "a5a80130067964501f16a58f895f4e9c942a4ece462d8d0736b485240686d457",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/event_definition_inputs.py"
+    },
+    {
+      "path": "event_extent_sources.py",
+      "byteLength": 9069,
+      "rawSha256": "9875c43c288f93f8c37d57eb5138af1484e1108c433afd40cd2afe09fab8efe5",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/event_extent_sources.py"
+    },
+    {
+      "path": "event_observation_sources.py",
+      "byteLength": 6273,
+      "rawSha256": "b5da61363c96b01b165ac6310f597820b3ca04faf56f8050fcc77c2f2c001c65",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/event_observation_sources.py"
+    },
+    {
+      "path": "event_relation_sources.py",
+      "byteLength": 11209,
+      "rawSha256": "8fc436464e0e7e3c8e3a9f38bc93205542bb73ba73276ab1c91b5dc5baf9f5a5",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/event_relation_sources.py"
+    },
+    {
+      "path": "event_sources.py",
+      "byteLength": 35199,
+      "rawSha256": "d62da166502267133695393dafc713dc2aa99015f4de4a8ed5113b00fb0f6843",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/event_sources.py"
+    },
+    {
+      "path": "evidence_sources.py",
+      "byteLength": 6337,
+      "rawSha256": "74be85771355b0f25e4b7f86df46299bbe7de3821f7d152b641b2196bf31bef7",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/evidence_sources.py"
+    },
+    {
+      "path": "extent_temporal.py",
+      "byteLength": 2648,
+      "rawSha256": "f70971f399c5e8b468274550694f7eab2efa2f2788cc29846c1fa42e45696a6d",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/extent_temporal.py"
+    },
+    {
+      "path": "identifier_sources.py",
+      "byteLength": 15898,
+      "rawSha256": "effb7d196c43b2060598c52fd3be90411ece6cbe597ea766ff2c1cd3b02eee2a",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/identifier_sources.py"
+    },
+    {
+      "path": "identity-source-pins.json",
+      "byteLength": 664,
+      "rawSha256": "93259020c22ca30b76ae44384cf6b38e485529978dbb822a780419915a8c3775",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/identity-source-pins.json"
+    },
+    {
+      "path": "identity_sources.py",
+      "byteLength": 10496,
+      "rawSha256": "434fae715d3670a3d663709d3cb6fc528c13e25cacef9af40003aaa15f2de667",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/identity_sources.py"
+    },
+    {
+      "path": "input-pins.json",
+      "byteLength": 111840,
+      "rawSha256": "cec014699f8a537b69bdd6cd5cfbf01f0eb8481ed074d9f7e0286542ac856a07",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/input-pins.json"
+    },
+    {
+      "path": "input_manifest.py",
+      "byteLength": 12247,
+      "rawSha256": "2f0f2c16d7ad879888ec9c85b584de20258d07c5e75150f485b75ee437e5e899",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/input_manifest.py"
+    },
+    {
+      "path": "irrigation_definitions.py",
+      "byteLength": 2614,
+      "rawSha256": "a03f95cdc3ff6d2cffdfa7435a6c829f84df15c7813c71ec2252a6cead962017",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/irrigation_definitions.py"
+    },
+    {
+      "path": "irrigation_sources.py",
+      "byteLength": 17155,
+      "rawSha256": "d25e2f14877a10449167f60fcc1e6e0cf418f9df311008eecdab1c46af79d537",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/irrigation_sources.py"
+    },
+    {
+      "path": "jurisdiction_sources.py",
+      "byteLength": 6503,
+      "rawSha256": "71b1871b790176dd2b2598dce86a96ba847922e2ecd0346dcd4a61ecd1e2c234",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/jurisdiction_sources.py"
+    },
+    {
+      "path": "nested_source_occurrences.py",
+      "byteLength": 214781,
+      "rawSha256": "b4d93db92e0bb6f7b703ab9e5eabd9a79678a7d35ee37cc5e5883b8ced1c1190",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/nested_source_occurrences.py"
+    },
+    {
+      "path": "observation_acquisition_definitions.py",
+      "byteLength": 1522,
+      "rawSha256": "d976f90c0983d6fc6db32037d0a040c37c9a5d6f1f6b7b0851270a8d53601f56",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/observation_acquisition_definitions.py"
+    },
+    {
+      "path": "observation_acquisition_sources.py",
+      "byteLength": 19542,
+      "rawSha256": "6f0c8b695857486afa4597fdd3136feccfbd71726689c13a0cbe4c0a3a15fe95",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/observation_acquisition_sources.py"
+    },
+    {
+      "path": "occupancy_sources.py",
+      "byteLength": 7018,
+      "rawSha256": "5827c154d21e2b2848a21afa5049dddb336a67946d1fa6e5c716cb0792c0956c",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/occupancy_sources.py"
+    },
+    {
+      "path": "original_inputs.py",
+      "byteLength": 9679,
+      "rawSha256": "bf788e343667dd0e05ddec254f6cb426e59b5fa4c253af0a6c9a9a732fe3db1d",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/original_inputs.py"
+    },
+    {
+      "path": "outer/carriers/compliance-intent.schema.json",
+      "byteLength": 7523,
+      "rawSha256": "91dcf0b8764762dd494fb082c7fa341320f90fddce9674af4feadd1fec474cac",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_record_submission/complete_typed/compliance-intent.schema.json"
+    },
+    {
+      "path": "outer/carriers/operation-intent.schema.json",
+      "byteLength": 11978,
+      "rawSha256": "bacf7bc27ae430e79fc5c5c084a7fe1bef529ef8d6a5487c384ee5e69b485c71",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_record_submission/complete_typed/operation-intent.schema.json"
+    },
+    {
+      "path": "outer/carriers/result.schema.json",
+      "byteLength": 42821,
+      "rawSha256": "f3362cbbb135584f8d7c96dcf01c27c60e727b48b1b1f8700f9f57ec0bbe9f05",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_record_submission/complete_typed/result.schema.json"
+    },
+    {
+      "path": "outer/carriers/structure-intent.schema.json",
+      "byteLength": 6533,
+      "rawSha256": "e1f2388d8a277a0083bdd6c68549a674280d14449d7d83e74c237a137eb83817",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_record_submission/complete_typed/structure-intent.schema.json"
+    },
+    {
+      "path": "outer/domain_mapping.py",
+      "byteLength": 10082,
+      "rawSha256": "db6a2a9b0f8bd4344b0e22191afa716b3b848c7abd7eae82a58520c74c0b8f79",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/outer/domain_mapping.py"
+    },
+    {
+      "path": "outer/payload-schema.json",
+      "byteLength": 34670,
+      "rawSha256": "1a1622fdce7d4437c5d63afbb6888e17a01c89dba8fb363cf7a051ace6493add",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/outer/payload-schema.json"
+    },
+    {
+      "path": "outer/source-duties.json",
+      "byteLength": 11906,
+      "rawSha256": "3a2c48335c446e3423f777833942bf9c8035b57622ac51a41764fae05a8bb16c",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/outer/source-duties.json"
+    },
+    {
+      "path": "owner_input_occurrences.py",
+      "byteLength": 9879,
+      "rawSha256": "84ccdde3687f2de72b467c321fa0d028fd5eb2babf1bc296e5faf8cfd5ec73f9",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/owner_input_occurrences.py"
+    },
+    {
+      "path": "parent_claim_sources.py",
+      "byteLength": 8162,
+      "rawSha256": "25246bf1daf946b0544a344324941db0c731b9409b8132ee32456d1872fd83ca",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/parent_claim_sources.py"
+    },
+    {
+      "path": "payload-schema-amendment.json",
+      "byteLength": 1161,
+      "rawSha256": "7c8a28a34c312b67e7712d6c67b648d7b6fdf250eccfcdc8dd89f73ec1de966c",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/payload-schema-amendment.json"
+    },
+    {
+      "path": "payload-schema-amendment.schema.json",
+      "byteLength": 42373,
+      "rawSha256": "b9427383940f426d8889a1757748630f5fbea1a7d7c33682b57fabf622e0d812",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/payload-schema-amendment.schema.json"
+    },
+    {
+      "path": "payload_builder.py",
+      "byteLength": 39339,
+      "rawSha256": "9215f3f11cbcebd0617680f1daa9c7ad9f0117175881d384da4f46631d41401e",
+      "revision": "180190af1f3c6cf866bbac3037df6ba1ebfbb1cf",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/payload_builder.py"
+    },
+    {
+      "path": "payload_inputs.py",
+      "byteLength": 7859,
+      "rawSha256": "d44d5903860146b0512847e1426c776dd8322b64cff2c99bb62a054201e4a4d7",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/payload_inputs.py"
+    },
+    {
+      "path": "proposition-rules.json",
+      "byteLength": 2488,
+      "rawSha256": "0c1595b2b04a9352974fe205a5108d7768af4ab660fe04fa318fdb28711d037e",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/proposition-rules.json"
+    },
+    {
+      "path": "proposition_logic.py",
+      "byteLength": 7336,
+      "rawSha256": "06a9625b3549c2fc25aa542ff5fa2d2cd7a5888dbdcb4a0d8a82991bdd4da050",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/proposition_logic.py"
+    },
+    {
+      "path": "protected_identity_provenance.py",
+      "byteLength": 13141,
+      "rawSha256": "2477450a8ab19ea72d86bf23cf2ac56ab8cde574d259e11430bb9a055f9229c7",
+      "revision": "180190af1f3c6cf866bbac3037df6ba1ebfbb1cf",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/protected_identity_provenance.py"
+    },
+    {
+      "path": "protected_known_write.py",
+      "byteLength": 6973,
+      "rawSha256": "e6eaab827dcad8f4a9390a8b331e9cf978b00238a65dd12f9f7ba41aa79d997e",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/protected_known_write.py"
+    },
+    {
+      "path": "protected_state_comparison.py",
+      "byteLength": 27514,
+      "rawSha256": "d4e3e662957bd36f641a206728ff6cc4a72666c06a8344a460a68ddfa68208dc",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/protected_state_comparison.py"
+    },
+    {
+      "path": "reference_roles.py",
+      "byteLength": 21071,
+      "rawSha256": "ec0185ca4b557ad73aa966c73d547025b15e8b5b1b362194fdd77cd1e7b1b5b2",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/reference_roles.py"
+    },
+    {
+      "path": "relation_sources.py",
+      "byteLength": 12503,
+      "rawSha256": "188fdc4cb9aaefe9ff8569dbb60dea15f4339a777fdadbfc4080e1a1e020e5c4",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/relation_sources.py"
+    },
+    {
+      "path": "report_contract.py",
+      "byteLength": 219,
+      "rawSha256": "a91aae4d29ff245bc2010274eef7b6674067a5d9c3e3cfd42247140b58165f6b",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/report_contract.py"
+    },
+    {
+      "path": "rule_meaning_sources.py",
+      "byteLength": 22594,
+      "rawSha256": "98cd3cd9f06072e02c7c6a4f83b1ad69fe508e076c373bb5405d68860aa47bf6",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/rule_meaning_sources.py"
+    },
+    {
+      "path": "sample_collection_definitions.py",
+      "byteLength": 1689,
+      "rawSha256": "5497049cd110b21dedbb3cae537acdd38f1b2f825fdcfc987d166bd2e1df67ae",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/sample_collection_definitions.py"
+    },
+    {
+      "path": "sample_collection_sources.py",
+      "byteLength": 14729,
+      "rawSha256": "052053fc91b458c514869f98b25727579500e5399aa0f9c73277b8a3bd478a6a",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/sample_collection_sources.py"
+    },
+    {
+      "path": "sample_relation_sources.py",
+      "byteLength": 21663,
+      "rawSha256": "b8178a8501b7f87c251655d37046a12c789a09347a2f017281e97bab21c782db",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/sample_relation_sources.py"
+    },
+    {
+      "path": "sanitation_definitions.py",
+      "byteLength": 2923,
+      "rawSha256": "0e4088f7eaf017fd045738bdd49b285a8a8653ef1d0fae6047cc533bad6fe231",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/sanitation_definitions.py"
+    },
+    {
+      "path": "sanitation_sources.py",
+      "byteLength": 20966,
+      "rawSha256": "6f9b5c43405627edf6bffa26b2ab7358bba9933370df0632a0b936805244689b",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/sanitation_sources.py"
+    },
+    {
+      "path": "schemas/evaluation-selection-v0_5.schema.json",
+      "byteLength": 2857,
+      "rawSha256": "3928be7c89dc3a4547415b21938f6f79256627171508384270beb968118942b5",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/schemas/evaluation-selection-v0_5.schema.json"
+    },
+    {
+      "path": "schemas/evaluation-selection.schema.json",
+      "byteLength": 2260,
+      "rawSha256": "b0f5ffdc4e97ab745c6e666dcbbeef8ee4485efdb265251904f5447e966b03d9",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/schemas/evaluation-selection.schema.json"
+    },
+    {
+      "path": "schemas/immutable-input-closure.schema.json",
+      "byteLength": 46666,
+      "rawSha256": "133af8f25a06f7eea180875cc33bd20f357f832ecd506de5dbbafb3a549d0b85",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_record_submission/complete_typed/immutable-input-closure.schema.json"
+    },
+    {
+      "path": "schemas/payload.schema.json",
+      "byteLength": 42546,
+      "rawSha256": "674c84e2c8fe56da2c10e95dd25957d323f911f5771ff86bf04ba5381e278557",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/drafts_non_default/assertion_record_submission/complete_typed/payload.schema.json"
+    },
+    {
+      "path": "si-c17/EvidenceRecord.schema.json",
+      "byteLength": 3193,
+      "rawSha256": "ee68822ae45e6a013412ef5173810747340c14671f44b593ee6f35ee113f2be6",
+      "revision": "c2ead67d8ce2be2c301beb46202d2edebd38e2a3",
+      "sourcePath": "04_implementation_and_conformance/ofarm2_implementation_package/contracts/kernel/OFARM_EvidenceRecord_schema_v0_1.json"
+    },
+    {
+      "path": "si_c17_sources.py",
+      "byteLength": 55162,
+      "rawSha256": "e9e2c15274c7bb483e35316e85eb959c1d483c15afb7466ad27de0ca366f96fa",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/si_c17_sources.py"
+    },
+    {
+      "path": "source-contracts/AuthorizationDecisionResult.schema.json",
+      "byteLength": 5538,
+      "rawSha256": "f6d0de06e1bc6b8fc7a3f991abf28f2a3242942b50834b97292fa8e00fdd0127",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/schemas/authority/OFARM_AuthorizationDecisionResult_schema_v0_1.json"
+    },
+    {
+      "path": "source-contracts/IdentityRecord.schema.json",
+      "byteLength": 3266,
+      "rawSha256": "0a7e30f7b6cd6d04fa4da3ac7b1127ff162dd1ebe578406cee5a743df4af7a2f",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/source-contracts/IdentityRecord.schema.json"
+    },
+    {
+      "path": "source-contracts/Party.schema.json",
+      "byteLength": 1920,
+      "rawSha256": "3eebc6af3ff790fd0e5df8af310f3d91c55c0c365bb4571ae33fcaa88b535a0f",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/source-contracts/Party.schema.json"
+    },
+    {
+      "path": "source-contracts/ProtectedEffectValidationTrace.schema.json",
+      "byteLength": 11193,
+      "rawSha256": "a5150119555a2faaa0531ae96e650dcefd5cb491fa30fd8ffe337c873f6cdae3",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "03_machine_contracts/drafts_non_default/authorization_finalization_evidence/protected_effect_validation/OFARM_ProtectedEffectValidationTrace_envelope_schema_v0_1.json"
+    },
+    {
+      "path": "source_derivation.py",
+      "byteLength": 33871,
+      "rawSha256": "7984b1c8e0008efbae17c7f6db153ee9e2f27e036d726e3af0fc4845b1ef9219",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/source_derivation.py"
+    },
+    {
+      "path": "source_selector.py",
+      "byteLength": 7969,
+      "rawSha256": "6f6ab6a2c9801ba6d21042e5d874cecd314a8753d488d04164a1b3c5c4d07e83",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/source_selector.py"
+    },
+    {
+      "path": "source_trace.py",
+      "byteLength": 3595,
+      "rawSha256": "a568a9e1a374cb840ac5e2a1b57d7315d6553c33e2315d1c839ffcc8236f76cf",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/source_trace.py"
+    },
+    {
+      "path": "sources/PHASE_A.md",
+      "byteLength": 33778,
+      "rawSha256": "73ee5c3b000f4ef3c82dacc47175407d0fb01932051c523f0d4c29172d14fca1",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/PHASE_A.md"
+    },
+    {
+      "path": "strict_inputs.py",
+      "byteLength": 4407,
+      "rawSha256": "16b15acefb52df11ff3c539017d8a794bf0280bc81c48a2cd526dd26668025b6",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/strict_inputs.py"
+    },
+    {
+      "path": "sufficiency_sources.py",
+      "byteLength": 17734,
+      "rawSha256": "19924333ed4ee037e7d7d5118f3c0b46a4c05128e4484cdd18a710f883e8e2c5",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/sufficiency_sources.py"
+    },
+    {
+      "path": "temporal_sources.py",
+      "byteLength": 11448,
+      "rawSha256": "60a3f017a71f223994a6dad871ea8a7f6bdca6e34599c3d6dea4a36fed6819ec",
+      "revision": "180190af1f3c6cf866bbac3037df6ba1ebfbb1cf",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/temporal_sources.py"
+    },
+    {
+      "path": "work_definition_inputs.py",
+      "byteLength": 4867,
+      "rawSha256": "03376c9182e4d93166988f70459e4a74f0b78c2e9de8759fc0d060a3059251cd",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/work_definition_inputs.py"
+    },
+    {
+      "path": "work_sources.py",
+      "byteLength": 16506,
+      "rawSha256": "73b4191bef1b335e06dad06d3610b20249885bf5a871c4e4ed1cf9df837fca61",
+      "revision": "a343920df53a7a85aecd6ec910c644fe245f5dc6",
+      "sourcePath": "04_implementation_and_conformance/conformance_runners/complete_typed_assertion/implementation/work_sources.py"
+    }
+  ],
+  "project": [
+    {
+      "path": "condition-property-source/CONTRACT.md",
+      "byteLength": 6357,
+      "rawSha256": "dab7ea4afc73f2e4ade1f5b8f31310df88b204fbc047b22a65addb7a4947a0c6"
+    },
+    {
+      "path": "condition-property-source/core-manifest.json",
+      "byteLength": 1148,
+      "rawSha256": "701df5c64f306bde008a56f39f5b0148f11c6f9c64a99a7e626c635939fb1376"
+    },
+    {
+      "path": "condition-property-source/mapping.schema.json",
+      "byteLength": 2080,
+      "rawSha256": "17841222b74651d9ee906d57fb069888a764fa47265d5bb32d9b6e04bf0e49bf"
+    },
+    {
+      "path": "condition-property-source/resolve_property.py",
+      "byteLength": 7612,
+      "rawSha256": "2880c2180ade02f84b2917414e109faa89d18ee831b1a191da4b7ad9be16494b"
+    },
+    {
+      "path": "condition-property-source/rules.v0_1.json",
+      "byteLength": 1192,
+      "rawSha256": "34cdf687821d4a16f3f9c77fdc81379001bae09f6df9b087b8bd8ed7b6bffeda"
+    },
+    {
+      "path": "domain-contract.json",
+      "byteLength": 6331,
+      "rawSha256": "68d127fb5f51759d291e80d33583f46177a18a38ac1d0dc124469c52a8de8fb9"
+    },
+    {
+      "path": "si-c17/address-interpretation.schema.json",
+      "byteLength": 7910,
+      "rawSha256": "8b2640c3d2197b50bfc8b19944934bba9b9fd42495160414aa8febac6450355e"
+    },
+    {
+      "path": "si-c17/per-use-source-interpretation.schema.json",
+      "byteLength": 26731,
+      "rawSha256": "1b26cf8f62e8fe121e76a7edac3cd662f994a579f6cced87ad314d8262b1f78f"
+    },
+    {
+      "path": "si-c17/rules.v0_1.json",
+      "byteLength": 40827,
+      "rawSha256": "d9302cbff0e27bc325e5b9748016aa59784c609cf0e8c86af199aa3fc2df8773"
+    },
+    {
+      "path": "si-c17/source-meaning.schema.json",
+      "byteLength": 28224,
+      "rawSha256": "863567417e0340a584cac1eafbab27b05a9030cd847b3def8bf2e5524be1d0ad"
+    },
+    {
+      "path": "verify_domain.py",
+      "byteLength": 92438,
+      "rawSha256": "c563265befb43522a120995413c6f0b9e684153d151ab6dd14f11e2892cf7700"
+    }
+  ],
+  "metadata": {
+    "status": "PARTIAL_CONSTRUCTION_INTEGRATION_NOT_ACCEPTED",
+    "implementationCompleteness": "INCOMPLETE",
+    "primaryTrustBoundary": "AssertionRecord domain meaning and validation integrity",
+    "scopeStayedInsideBoundary": true,
+    "frozenManifestRawSha256": "ca5e4540781a1fe069b7d24a079716f85db5115716f93165301e5074a5e6ff26",
+    "frozenMembersVerified": 342,
+    "memberCount": 283
+  }
+}

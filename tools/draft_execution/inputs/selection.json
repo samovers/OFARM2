@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "fixture.consumerDependencySelection.v0.2",
+  "status": "EXACT_PORTABLE_LOCAL_CONSTRUCTION_SELECTION_NOT_OWNER_ADMISSION",
+  "primaryTrustBoundary": "Execution dependency verification",
+  "interpreter": {
+    "path": "python/bin/python3.12",
+    "rawSha256": "811e2679c20fd2c7413f7c5ca28ce903065eea8dadb8660f1b9379a28959a480",
+    "version": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+    "stdlibRoot": "python/lib/python3.12",
+    "implementation": "cpython",
+    "cacheTag": "cpython-312",
+    "platform": "Darwin",
+    "machine": "arm64",
+    "stdlibManifestPath": "manifests/stdlib.json",
+    "stdlibManifestRawSha256": "5f7209ce7498486bd6e7f8e00c676983be309e351dc3e8701f2ef43b952e6f69",
+    "stdlibFileCount": 935,
+    "extensionRoot": "python/lib/python3.12/lib-dynload",
+    "flags": [
+      "-I",
+      "-S",
+      "-B"
+    ],
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    }
+  },
+  "owners": {
+    "act": {
+      "root": "owners/act",
+      "checkerRoot": "owners/act",
+      "contractRoot": "owners/act",
+      "sourceRoot": "owners/act",
+      "manifestPath": "manifests/act.json",
+      "manifestRawSha256": "0acaa46300a86a55317f52255ae735a04fc11c642f3f7c34bb6a6acf3fad1336",
+      "fileCount": 26,
+      "module": "verify_assertion_act",
+      "function": "verify",
+      "executableFiles": [
+        "act_common.py",
+        "act_report_contract.py",
+        "verify_assertion_act.py"
+      ],
+      "selection": "PORTABLE_26_FILE_RUNTIME_SUBSET"
+    },
+    "event": {
+      "root": "owners/event",
+      "checkerRoot": "owners/event",
+      "contractRoot": "owners/event",
+      "sourceRoot": "owners/event",
+      "manifestPath": "manifests/event.json",
+      "manifestRawSha256": "8bc8abbf5d623350b749c8cde96b1f449245a7055cbabc2d619d66f96e6ed355",
+      "fileCount": 15,
+      "module": "verify_event_proof",
+      "function": "verify",
+      "executableFiles": [
+        "report_contract.py",
+        "verify_event_proof.py"
+      ],
+      "selection": "UNCHANGED_FROZEN_EXTERNAL_SUBSET"
+    },
+    "authorization": {
+      "root": "owners/authorization",
+      "checkerRoot": "owners/authorization",
+      "contractRoot": "owners/authorization",
+      "sourceRoot": "owners/authorization",
+      "manifestPath": "manifests/authorization.json",
+      "manifestRawSha256": "85e8b8a00c04ebc6524066e1e4e4ac6d2b37692c2dd428e93efa31f311f24a23",
+      "fileCount": 14,
+      "module": "verify_success_path",
+      "function": "verify",
+      "executableFiles": [
+        "path_common.py",
+        "verify_success_path.py"
+      ],
+      "selection": "UNCHANGED_FROZEN_EXTERNAL_SUBSET"
+    },
+    "occupancy": {
+      "root": "owners/occupancy",
+      "checkerRoot": "owners/occupancy",
+      "contractRoot": "owners/occupancy",
+      "sourceRoot": "owners/occupancy",
+      "manifestPath": "manifests/occupancy.json",
+      "manifestRawSha256": "e5266554f593439f73c98dc111db27add698ec0769cac0c8fdf31104522e6cef",
+      "fileCount": 12,
+      "module": "verify_occupancy",
+      "function": "verify",
+      "executableFiles": [
+        "verify_occupancy.py"
+      ],
+      "selection": "UNCHANGED_FROZEN_EXTERNAL_SUBSET"
+    },
+    "state": {
+      "root": "owners/state",
+      "contractRoot": "owners/state/03_machine_contracts/drafts_non_default/authorization_finalization_evidence/protected_state_evidence",
+      "checkerRoot": "owners/state/04_implementation_and_conformance/conformance_runners/preverdict_protected_state_evidence",
+      "sourceRoot": "owners/state/04_implementation_and_conformance/examples_and_fixtures/fixtures/preverdict_protected_state_evidence",
+      "manifestPath": "manifests/state.json",
+      "manifestRawSha256": "f2f1d18fa722c2b25e338acec9fba8b61578593abb2311b50be4b0c78b29e8d1",
+      "fileCount": 259,
+      "module": "verify_state",
+      "function": "verify_state",
+      "executableFiles": [
+        "04_implementation_and_conformance/conformance_runners/preverdict_protected_state_evidence/verify_state.py",
+        "04_implementation_and_conformance/conformance_runners/preverdict_protected_state_evidence/package_contract.py"
+      ],
+      "archivalRunnerFilesNeverImported": [
+        "04_implementation_and_conformance/conformance_runners/ofarm_preverdict_protected_state_v0_1.py",
+        "04_implementation_and_conformance/conformance_runners/preverdict_protected_state_evidence/run_conformance.py",
+        "04_implementation_and_conformance/conformance_runners/preverdict_protected_state_evidence/run_independent_review_02.py",
+        "04_implementation_and_conformance/conformance_runners/preverdict_protected_state_evidence/run_review_repair_02.py"
+      ],
+      "head": "538d04075881b885ed370d14326acfab7aaf429e",
+      "selection": "EXACT_OFFLINE_GIT_OBJECTS",
+      "contractRawSha256": "4f7cabc08dfc18401d0b8a753f42ef11849b626c6c690dba381e74f6513db4c2"
+    }
+  },
+  "libraries": {
+    "root": "libraries",
+    "manifestPath": "manifests/libraries.json",
+    "manifestRawSha256": "59574554539f3dc1337eea6d754b404cb4243560c5e65f0ab7c98130e3aeafb5",
+    "distributions": {
+      "rfc8785": "0.1.4",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "referencing": "0.37.0",
+      "attrs": "26.1.0",
+      "rpds-py": "2026.5.1",
+      "typing-extensions": "4.15.0"
+    }
+  },
+  "workerPolicy": {
+    "timeoutSeconds": 30,
+    "clearEnvironment": true,
+    "isolatedMode": true,
+    "disableSiteStartup": true,
+    "disableBytecodeWrites": true,
+    "moduleOrigins": "Use only verified sources, extensions and the 188 selected standard-library caches. No ambient bytecode or fallback for selected caches.",
+    "preflight": "Verify all five owner closures, interpreter, standard library and all library files before launching; audit loaded origins and hashes before any checker invocation.",
+    "timeoutResult": "OWNER_EXECUTION_TIMEOUT with captured partial streams; never an owner verdict.",
+    "externalEffects": "No network operations or runtime writes are implemented. This worker is an integrity boundary, not an OS security sandbox."
+  },
+  "pathResolution": {
+    "mode": "BUNDLE_RELATIVE",
+    "base": "PARENT_OF_VERIFIER"
+  },
+  "nativeRuntime": {
+    "root": "python/lib",
+    "manifestPath": "manifests/native-runtime.json",
+    "manifestRawSha256": "068cad45314287a0760459880de6c8c9e5d95678fa22003432577267810cb007",
+    "fileCount": 2
+  }
+}

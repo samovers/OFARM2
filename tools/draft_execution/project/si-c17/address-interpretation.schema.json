@@ -1,0 +1,289 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ofarm:candidate:si-c17-professional-user-address-interpretation:v0.1",
+  "title": "Proposed SI C17 professional-user address interpretation v0.1",
+  "$comment": "Non-default proposed evidence interpretation only. No selected source, correct transcription, person identity, residence, temporal applicability, eligible use or admission follows from schema validity. EvidenceRecord structuredRef must match interpretationId; exact interpretation revision and bytes must be selected independently outside this object.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "interpretationId",
+    "professionalUser",
+    "sourceEvidence",
+    "rawAsset",
+    "sourcePersonRole",
+    "sourcePersonText",
+    "personLocator",
+    "addressText",
+    "addressLocator",
+    "subjectJoinEvidence",
+    "sourceTemporalBasis",
+    "extractionProvenance"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "candidate.si-c17-address-interpretation.v0.1"
+    },
+    "interpretationId": {
+      "$ref": "#/$defs/ref"
+    },
+    "professionalUser": {
+      "$ref": "#/$defs/exactPin",
+      "description": "Independently selected Party original. This pin is not person resolution or an accepted identity."
+    },
+    "sourceEvidence": {
+      "$ref": "#/$defs/exactPin",
+      "description": "Exact EvidenceRecord original; not its raw asset."
+    },
+    "rawAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "rawSha256"
+      ],
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "rawSha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "description": "Exact original asset. Compare to independently read bytes and EvidenceRecord rawAssetRef/rawAssetDigest; no JSON wrapper substitution."
+    },
+    "sourcePersonRole": {
+      "enum": [
+        "PROFESSIONAL_USER",
+        "HOLDER",
+        "OTHER_PERSON",
+        "UNDETERMINED"
+      ],
+      "description": "Role stated in the source. HOLDER is never automatically the selected professional user. This is recorded interpretation, not an authorized role."
+    },
+    "sourcePersonText": {
+      "$ref": "#/$defs/extractedText"
+    },
+    "personLocator": {
+      "$ref": "#/$defs/locator"
+    },
+    "addressText": {
+      "$ref": "#/$defs/extractedText"
+    },
+    "addressLocator": {
+      "$ref": "#/$defs/locator"
+    },
+    "subjectJoinEvidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/exactPin"
+      },
+      "description": "Separately selected original evidence supporting the source-person/professional-user join. Pin presence does not establish the join; its interpretation and applicability remain separate."
+    },
+    "sourceTemporalBasis": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "posture",
+            "dateText",
+            "locator"
+          ],
+          "properties": {
+            "posture": {
+              "const": "SOURCE_DATE_STATED"
+            },
+            "dateText": {
+              "$ref": "#/$defs/extractedText"
+            },
+            "locator": {
+              "$ref": "#/$defs/locator"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "posture"
+          ],
+          "properties": {
+            "posture": {
+              "const": "SOURCE_DATE_NOT_STATED"
+            }
+          }
+        }
+      ],
+      "description": "Retains whether the original states a date. Does not establish address validity at use time or silently substitute capture/extraction time."
+    },
+    "extractionProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "methodRevision",
+        "extractorPartyRef",
+        "extractedAt"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "HUMAN_TRANSCRIPTION",
+            "STRUCTURED_FIELD_COPY"
+          ]
+        },
+        "methodRevision": {
+          "$ref": "#/$defs/exactPin"
+        },
+        "extractorPartyRef": {
+          "$ref": "#/$defs/ref"
+        },
+        "extractedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "description": "Recorded method/extractor provenance. Not evidence of authority, correct extraction, or eligibility for C17."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "extractionProvenance": {
+            "properties": {
+              "method": {
+                "const": "STRUCTURED_FIELD_COPY"
+              }
+            },
+            "required": [
+              "method"
+            ]
+          }
+        },
+        "required": [
+          "extractionProvenance"
+        ]
+      },
+      "then": {
+        "properties": {
+          "personLocator": {
+            "properties": {
+              "kind": {
+                "const": "ORIGINAL_JSON_POINTER"
+              }
+            }
+          },
+          "addressLocator": {
+            "properties": {
+              "kind": {
+                "const": "ORIGINAL_JSON_POINTER"
+              }
+            }
+          },
+          "sourceTemporalBasis": {
+            "if": {
+              "properties": {
+                "posture": {
+                  "const": "SOURCE_DATE_STATED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "locator": {
+                  "properties": {
+                    "kind": {
+                      "const": "ORIGINAL_JSON_POINTER"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]+(?![\\s\\S])",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "exactPin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "revisionRef",
+        "rawSha256"
+      ],
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "revisionRef": {
+          "$ref": "#/$defs/ref"
+        },
+        "rawSha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "extractedText": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Exact interpreted text, including lexical spacing and line breaks; no normalization is authorized."
+    },
+    "locator": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "pointer"
+          ],
+          "properties": {
+            "kind": {
+              "const": "ORIGINAL_JSON_POINTER"
+            },
+            "pointer": {
+              "type": "string",
+              "pattern": "^(?:/(?:[^~/]|~[01])*)*$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "description"
+          ],
+          "properties": {
+            "kind": {
+              "const": "DOCUMENT_LOCATION"
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        }
+      ],
+      "description": "JSON pointer refers to the original JSON asset, not a parsed surrogate for non-JSON bytes. A document location is a transcription aid, not a machine-verifiable field or extraction proof."
+    }
+  }
+}

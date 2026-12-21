@@ -1,0 +1,1238 @@
+{
+  "schemaVersion": "ofarm.domainConstructionEvaluation.v0.1",
+  "status": "FAIL",
+  "implementationCompleteness": "INCOMPLETE",
+  "runtimeAdmission": "NOT_ESTABLISHED",
+  "atomicCommit": "NOT_EVALUATED",
+  "primaryTrustBoundary": "AssertionRecord domain meaning and validation integrity",
+  "scopeStayedInsideBoundary": true,
+  "inputBindings": {
+    "effectIntent": {
+      "rawSha256": "ca416b430139f35fd568f111bcc98d796f4033f8ea33fad0ae2837f703b9821f",
+      "valueDigest": "sha256:5c435ea7f0fca4856f76bb677fab2222d353cd14d739656e7b00859f7e5907f9"
+    },
+    "proposedResult": {
+      "rawSha256": "ec1860157bb3f9f3e06d8c9c1a1c87ac234758c8bc0853ab7828c340122fc166",
+      "valueDigest": "sha256:5eb9deec4fa3d1b8c1c7b675831cb6f576561e8262bec01b295660aeef8ae302"
+    }
+  },
+  "errors": [],
+  "ownerReports": {},
+  "ownerInvocations": {},
+  "componentReports": [],
+  "dependencyFindings": [
+    {
+      "id": "SELECTED_AUTHORIZATION_PATH",
+      "disposition": "NOT_EVALUATED",
+      "reason": "Required concrete owner input was not supplied.",
+      "diagnostics": []
+    },
+    {
+      "id": "SUBJECT_SCOPE_RELATION",
+      "disposition": "NOT_EVALUATED",
+      "reason": "Typed immutable subject/anchor resolution and any required directed relation at the selected time and extent.",
+      "diagnostics": []
+    },
+    {
+      "id": "ASSERTION_ACT",
+      "disposition": "NOT_EVALUATED",
+      "reason": "Required concrete owner input was not supplied.",
+      "diagnostics": []
+    },
+    {
+      "id": "DOMAIN_MEANING",
+      "disposition": "NOT_EVALUATED",
+      "reason": "All source predicates and returned source roles for every recursive atom, not only intrinsic or selected-meaning equality.",
+      "diagnostics": []
+    },
+    {
+      "id": "CONTEXT_IDENTITIES_AND_RELATIONS",
+      "disposition": "NOT_EVALUATED",
+      "reason": "Every typed body context resolves at its exact selected identity and directed relation use time, without widening the sole authority anchor.",
+      "diagnostics": []
+    },
+    {
+      "id": "EVIDENCE_USE_AND_CITATION_CLOSURE",
+      "disposition": "NOT_EVALUATED",
+      "reason": "Typed role table, every selected original evidence record and its existing use/admission mechanism.",
+      "diagnostics": []
+    },
+    {
+      "id": "EVENT_OWNER",
+      "disposition": "NOT_APPLICABLE",
+      "reason": "No associatedSemanticEventBinding is declared.",
+      "diagnostics": []
+    },
+    {
+      "id": "EVENT_DOMAIN",
+      "disposition": "NOT_APPLICABLE",
+      "reason": "No associatedSemanticEventBinding is declared.",
+      "diagnostics": []
+    },
+    {
+      "id": "PERFORMER_IDENTITY",
+      "disposition": "NOT_EVALUATED",
+      "reason": "Selected performer identity and source linkage, distinct from reporter and authority subject.",
+      "diagnostics": []
+    },
+    {
+      "id": "AGENT_ACTORSHIP",
+      "disposition": "NOT_APPLICABLE",
+      "reason": "Performed software-agent allegation is absent.",
+      "diagnostics": []
+    },
+    {
+      "id": "PERFORMER_AUTHORITY_EVIDENCE",
+      "disposition": "NOT_APPLICABLE",
+      "reason": "Optional performer-authority evidence is absent.",
+      "diagnostics": []
+    },
+    {
+      "id": "OPERATION_SOURCES",
+      "disposition": "NOT_EVALUATED",
+      "reason": "Actual intent/execution sources plus every row-required source role.",
+      "diagnostics": []
+    },
+    {
+      "id": "COMPLIANCE_RULE_SELECTION",
+      "disposition": "NOT_EVALUATED",
+      "reason": "Exact selected governing rule revisions and their applicability predicates.",
+      "diagnostics": []
+    },
+    {
+      "id": "EVIDENCE_POLICY_SELECTION",
+      "disposition": "NOT_EVALUATED",
+      "reason": "Exact selected evidence-policy revisions and eligible-use predicates.",
+      "diagnostics": []
+    },
+    {
+      "id": "PRIOR_ASSERTION_CONTEXT",
+      "disposition": "NOT_APPLICABLE",
+      "reason": "Initial assertion has no prior correction target.",
+      "diagnostics": []
+    },
+    {
+      "id": "PROTECTED_PROPOSED_STATE",
+      "disposition": "NOT_EVALUATED",
+      "reason": "Required concrete owner input was not supplied.",
+      "diagnostics": []
+    },
+    {
+      "id": "TRANSACTION_GATE_SELECTION",
+      "disposition": "NOT_EVALUATED",
+      "reason": "Reviewed owner selection of the applicable later atomic gate and pre-verdict handoff predicate. This is not a receipt or proof of an already completed atomic commit.",
+      "diagnostics": []
+    },
+    {
+      "id": "RESOLVED_INPUT_CLOSURE",
+      "disposition": "NOT_EVALUATED",
+      "reason": "Every selected immutable input and original raw byte hash appears in the protected read set.",
+      "diagnostics": []
+    },
+    {
+      "id": "SUBJECT_TIME_SOURCES",
+      "disposition": "NOT_EVALUATED",
+      "reason": "Exact profile-specific source selectors, including independent measurement for PERFORMED_INSTANT.",
+      "diagnostics": []
+    }
+  ],
+  "mappingFindings": [
+    {
+      "id": "AR_SCHEMA",
+      "comparisons": [
+        {
+          "predicateId": "result.schemaVersion",
+          "sourcePointer": "/selectedConstant",
+          "destinationPointer": "/schemaVersion",
+          "sourcePresent": true,
+          "destinationPresent": true,
+          "equal": true,
+          "sourceValueDigest": "sha256:9b1d696b432f7da514c8d1b0240c56009aa63f766b6b77927d9d091a7f3f4590",
+          "destinationValueDigest": "sha256:9b1d696b432f7da514c8d1b0240c56009aa63f766b6b77927d9d091a7f3f4590"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "SCHEMA_SHAPE",
+          "pointer": "/anchorScopes/0",
+          "keyword": "oneOf",
+          "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/result/v0.1"
+        },
+        {
+          "code": "SCHEMA_SHAPE",
+          "pointer": "/assertionBody/proposition",
+          "keyword": "oneOf",
+          "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/result/v0.1"
+        },
+        {
+          "code": "SCHEMA_SHAPE",
+          "pointer": "/assertionBody",
+          "keyword": "oneOf",
+          "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/result/v0.1"
+        },
+        {
+          "code": "SCHEMA_SHAPE",
+          "pointer": "/assertionBody",
+          "keyword": "required",
+          "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/result/v0.1"
+        },
+        {
+          "code": "SCHEMA_SHAPE",
+          "pointer": "/assertionBody",
+          "keyword": "required",
+          "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/result/v0.1"
+        },
+        {
+          "code": "SCHEMA_SHAPE",
+          "pointer": "/assertionBody",
+          "keyword": "required",
+          "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/result/v0.1"
+        },
+        {
+          "code": "SCHEMA_SHAPE",
+          "pointer": "/operationClaimContext",
+          "keyword": "required",
+          "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/result/v0.1"
+        },
+        {
+          "code": "SCHEMA_SHAPE",
+          "pointer": "/operationClaimContext",
+          "keyword": "required",
+          "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/result/v0.1"
+        },
+        {
+          "code": "SCHEMA_SHAPE",
+          "pointer": "/subject",
+          "keyword": "oneOf",
+          "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/result/v0.1"
+        },
+        {
+          "code": "SCHEMA_SHAPE",
+          "pointer": "/",
+          "keyword": "required",
+          "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/result/v0.1"
+        },
+        {
+          "code": "SCHEMA_SHAPE",
+          "pointer": "/",
+          "keyword": "required",
+          "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/result/v0.1"
+        },
+        {
+          "code": "SCHEMA_SHAPE",
+          "pointer": "/",
+          "keyword": "required",
+          "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/result/v0.1"
+        },
+        {
+          "code": "SCHEMA_SHAPE",
+          "pointer": "/",
+          "keyword": "required",
+          "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/result/v0.1"
+        }
+      ],
+      "disposition": "FAIL"
+    },
+    {
+      "id": "AR_ACTION_PROFILE",
+      "comparisons": [
+        {
+          "predicateId": "intent.schemaVersion",
+          "sourcePointer": "/selectedConstant",
+          "destinationPointer": "/schemaVersion",
+          "sourcePresent": true,
+          "destinationPresent": true,
+          "equal": true,
+          "sourceValueDigest": "sha256:1997bc3dee8363974979bb65a8a27270cc5d00cb8faeb83386faea403310d68b",
+          "destinationValueDigest": "sha256:1997bc3dee8363974979bb65a8a27270cc5d00cb8faeb83386faea403310d68b"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "SCHEMA_SHAPE",
+          "pointer": "/assertionBody/proposition",
+          "keyword": "oneOf",
+          "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/operation-intent/v0.1"
+        },
+        {
+          "code": "SCHEMA_SHAPE",
+          "pointer": "/assertionBody",
+          "keyword": "required",
+          "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/operation-intent/v0.1"
+        },
+        {
+          "code": "SCHEMA_SHAPE",
+          "pointer": "/assertionBody",
+          "keyword": "required",
+          "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/operation-intent/v0.1"
+        },
+        {
+          "code": "SCHEMA_SHAPE",
+          "pointer": "/assertionBody",
+          "keyword": "required",
+          "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/operation-intent/v0.1"
+        },
+        {
+          "code": "SCHEMA_SHAPE",
+          "pointer": "/effectSubject",
+          "keyword": "required",
+          "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/operation-intent/v0.1"
+        },
+        {
+          "code": "SCHEMA_SHAPE",
+          "pointer": "/resources/0/scope",
+          "keyword": "oneOf",
+          "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/operation-intent/v0.1"
+        },
+        {
+          "code": "SCHEMA_SHAPE",
+          "pointer": "/resources/0",
+          "keyword": "required",
+          "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/operation-intent/v0.1"
+        },
+        {
+          "code": "SCHEMA_SHAPE",
+          "pointer": "/resources/0",
+          "keyword": "required",
+          "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/operation-intent/v0.1"
+        },
+        {
+          "code": "SCHEMA_SHAPE",
+          "pointer": "/subject",
+          "keyword": "oneOf",
+          "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/operation-intent/v0.1"
+        },
+        {
+          "code": "SCHEMA_SHAPE",
+          "pointer": "/",
+          "keyword": "required",
+          "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/operation-intent/v0.1"
+        },
+        {
+          "code": "SCHEMA_SHAPE",
+          "pointer": "/",
+          "keyword": "required",
+          "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/operation-intent/v0.1"
+        },
+        {
+          "code": "SCHEMA_SHAPE",
+          "pointer": "/",
+          "keyword": "required",
+          "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/operation-intent/v0.1"
+        }
+      ],
+      "disposition": "FAIL"
+    },
+    {
+      "id": "AR_EFFECT_SUBJECT",
+      "comparisons": [
+        {
+          "predicateId": "intent.effectKind",
+          "sourcePointer": "/selectedConstant",
+          "destinationPointer": "/effectSubject/subjectKind",
+          "sourcePresent": true,
+          "destinationPresent": true,
+          "equal": true,
+          "sourceValueDigest": "sha256:39c4b14352548901cd4889354783b95be0c8f60dd4241b33beab70a49a0629af",
+          "destinationValueDigest": "sha256:39c4b14352548901cd4889354783b95be0c8f60dd4241b33beab70a49a0629af"
+        },
+        {
+          "predicateId": "intent.effectPosture",
+          "sourcePointer": "/selectedConstant",
+          "destinationPointer": "/effectSubject/existencePosture",
+          "sourcePresent": true,
+          "destinationPresent": true,
+          "equal": true,
+          "sourceValueDigest": "sha256:18e7cbea9cca73b76cd7d30c226c3c665fab26da320d6444a6ee0217d38246bd",
+          "destinationValueDigest": "sha256:18e7cbea9cca73b76cd7d30c226c3c665fab26da320d6444a6ee0217d38246bd"
+        },
+        {
+          "predicateId": "mapping.id",
+          "sourcePointer": "/effectSubject/subjectRef",
+          "destinationPointer": "/assertionRecordId",
+          "sourcePresent": true,
+          "destinationPresent": true,
+          "equal": true,
+          "sourceValueDigest": "sha256:84ef43e3514cbc3973bf4d66c035b65708a6e0ee8d2930a7e93b14ce3f3d0ff3",
+          "destinationValueDigest": "sha256:84ef43e3514cbc3973bf4d66c035b65708a6e0ee8d2930a7e93b14ce3f3d0ff3"
+        }
+      ],
+      "diagnostics": [],
+      "disposition": "PASS"
+    },
+    {
+      "id": "AR_ID",
+      "comparisons": [
+        {
+          "predicateId": "mapping.id",
+          "sourcePointer": "/effectSubject/subjectRef",
+          "destinationPointer": "/assertionRecordId",
+          "sourcePresent": true,
+          "destinationPresent": true,
+          "equal": true,
+          "sourceValueDigest": "sha256:84ef43e3514cbc3973bf4d66c035b65708a6e0ee8d2930a7e93b14ce3f3d0ff3",
+          "destinationValueDigest": "sha256:84ef43e3514cbc3973bf4d66c035b65708a6e0ee8d2930a7e93b14ce3f3d0ff3"
+        }
+      ],
+      "diagnostics": [],
+      "disposition": "PASS"
+    },
+    {
+      "id": "AR_TYPE",
+      "comparisons": [
+        {
+          "predicateId": "result.assertionType",
+          "sourcePointer": "/selectedConstant",
+          "destinationPointer": "/assertionType",
+          "sourcePresent": true,
+          "destinationPresent": true,
+          "equal": true,
+          "sourceValueDigest": "sha256:471b135cd35b00aed7a5c213464f1d96d0fd7f7a4b0894136ad8d295bcbcdc0d",
+          "destinationValueDigest": "sha256:471b135cd35b00aed7a5c213464f1d96d0fd7f7a4b0894136ad8d295bcbcdc0d"
+        }
+      ],
+      "diagnostics": [],
+      "disposition": "PASS"
+    },
+    {
+      "id": "AR_SUBJECT",
+      "comparisons": [
+        {
+          "predicateId": "mapping.subject",
+          "sourcePointer": "/subject",
+          "destinationPointer": "/subject",
+          "sourcePresent": true,
+          "destinationPresent": true,
+          "equal": true,
+          "sourceValueDigest": "sha256:830eedb2ea06d3d90a3d16b567d2622107077b11e8b854065b5989cd4df94163",
+          "destinationValueDigest": "sha256:830eedb2ea06d3d90a3d16b567d2622107077b11e8b854065b5989cd4df94163"
+        }
+      ],
+      "diagnostics": [],
+      "disposition": "PASS"
+    },
+    {
+      "id": "AR_SCOPE",
+      "comparisons": [
+        {
+          "predicateId": "mapping.scope",
+          "sourcePointer": "/resources/0/scope",
+          "destinationPointer": "/anchorScopes/0",
+          "sourcePresent": true,
+          "destinationPresent": true,
+          "equal": true,
+          "sourceValueDigest": "sha256:20dec6870b21fdfafc76c9f9283d8db412176bae2deb0835bf29fdba09c6d8f9",
+          "destinationValueDigest": "sha256:20dec6870b21fdfafc76c9f9283d8db412176bae2deb0835bf29fdba09c6d8f9"
+        }
+      ],
+      "diagnostics": [],
+      "disposition": "NOT_EVALUATED",
+      "failedPrerequisites": [
+        "SELECTED_AUTHORIZATION_PATH"
+      ]
+    },
+    {
+      "id": "AR_SUBJECT_SCOPE_PROOF",
+      "comparisons": [
+        {
+          "predicateId": "mapping.subjectScopeProofBindings",
+          "sourcePointer": "/subjectScopeProofBindings",
+          "destinationPointer": "/subjectScopeProofBindings",
+          "sourcePresent": false,
+          "destinationPresent": false,
+          "equal": true
+        }
+      ],
+      "diagnostics": [],
+      "disposition": "NOT_EVALUATED",
+      "failedPrerequisites": [
+        "SUBJECT_SCOPE_RELATION"
+      ]
+    },
+    {
+      "id": "AR_ASSERTOR",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "NOT_EVALUATED",
+      "failedPrerequisites": [
+        "SELECTED_AUTHORIZATION_PATH"
+      ]
+    },
+    {
+      "id": "AR_ASSERTED_AT",
+      "comparisons": [
+        {
+          "predicateId": "mapping.assertedAt",
+          "sourcePointer": "/assertedAt",
+          "destinationPointer": "/assertedAt",
+          "sourcePresent": false,
+          "destinationPresent": false,
+          "equal": false
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "COPY_MISMATCH",
+          "pointer": "/assertedAt",
+          "detail": "mapping.assertedAt"
+        }
+      ],
+      "disposition": "FAIL"
+    },
+    {
+      "id": "AR_ASSERTION_ACT_POSTURE",
+      "comparisons": [
+        {
+          "predicateId": "mapping.assertionActPosture",
+          "sourcePointer": "/assertionActPosture",
+          "destinationPointer": "/assertionActPosture",
+          "sourcePresent": false,
+          "destinationPresent": false,
+          "equal": false
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "COPY_MISMATCH",
+          "pointer": "/assertionActPosture",
+          "detail": "mapping.assertionActPosture"
+        },
+        {
+          "code": "ACT_POSTURE",
+          "pointer": "",
+          "detail": "ACT_POSTURE"
+        }
+      ],
+      "disposition": "FAIL"
+    },
+    {
+      "id": "AR_ASSERTION_ACT_EVIDENCE",
+      "comparisons": [
+        {
+          "predicateId": "mapping.assertionActEvidenceBinding",
+          "sourcePointer": "/assertionActEvidenceBinding",
+          "destinationPointer": "/assertionActEvidenceBinding",
+          "sourcePresent": false,
+          "destinationPresent": false,
+          "equal": true
+        }
+      ],
+      "diagnostics": [],
+      "disposition": "NOT_EVALUATED",
+      "failedPrerequisites": [
+        "ASSERTION_ACT"
+      ]
+    },
+    {
+      "id": "AR_SUBJECT_TIME",
+      "comparisons": [
+        {
+          "predicateId": "mapping.subjectTime",
+          "sourcePointer": "/subjectTime",
+          "destinationPointer": "/subjectTime",
+          "sourcePresent": true,
+          "destinationPresent": true,
+          "equal": true,
+          "sourceValueDigest": "sha256:f7e551e8a78ff5b6319f9fe3f4b9ccdf00c455b38098c890eeba9695e3584352",
+          "destinationValueDigest": "sha256:f7e551e8a78ff5b6319f9fe3f4b9ccdf00c455b38098c890eeba9695e3584352"
+        }
+      ],
+      "diagnostics": [],
+      "disposition": "PASS"
+    },
+    {
+      "id": "AR_BODY",
+      "comparisons": [
+        {
+          "predicateId": "mapping.assertionBody",
+          "sourcePointer": "/assertionBody",
+          "destinationPointer": "/assertionBody",
+          "sourcePresent": true,
+          "destinationPresent": true,
+          "equal": true,
+          "sourceValueDigest": "sha256:376dc1a7f0555ef6d6e0eefd582a0a15b119cc7014cd0614a3da6895b836693b",
+          "destinationValueDigest": "sha256:376dc1a7f0555ef6d6e0eefd582a0a15b119cc7014cd0614a3da6895b836693b"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "EXACT_RENDERED_TEXT",
+          "pointer": "/assertionBody/claimText",
+          "detail": "REQUIRED_PROJECTION_INPUT_MISSING"
+        },
+        {
+          "code": "SCHEMA_SHAPE",
+          "pointer": "/",
+          "keyword": "oneOf",
+          "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-domain/proposition/v0.1"
+        }
+      ],
+      "disposition": "FAIL"
+    },
+    {
+      "id": "AR_EVIDENCE",
+      "comparisons": [
+        {
+          "predicateId": "mapping.evidenceBindings",
+          "sourcePointer": "/evidenceBindings",
+          "destinationPointer": "/evidenceBindings",
+          "sourcePresent": true,
+          "destinationPresent": true,
+          "equal": true,
+          "sourceValueDigest": "sha256:564fa6697eb9b5d25b06c4a6f871d7c212da301a2d1a10aea8a60f25c1306d49",
+          "destinationValueDigest": "sha256:564fa6697eb9b5d25b06c4a6f871d7c212da301a2d1a10aea8a60f25c1306d49"
+        }
+      ],
+      "diagnostics": [],
+      "disposition": "NOT_EVALUATED",
+      "failedPrerequisites": [
+        "EVIDENCE_USE_AND_CITATION_CLOSURE"
+      ]
+    },
+    {
+      "id": "AR_CLAIM_STATE",
+      "comparisons": [
+        {
+          "predicateId": "result.pending",
+          "sourcePointer": "/selectedConstant",
+          "destinationPointer": "/claimState",
+          "sourcePresent": true,
+          "destinationPresent": true,
+          "equal": true,
+          "sourceValueDigest": "sha256:0e51e60ccdd346ab6ece205d13bcfb0af33b6c019236ea9d08ba73666229c4f9",
+          "destinationValueDigest": "sha256:0e51e60ccdd346ab6ece205d13bcfb0af33b6c019236ea9d08ba73666229c4f9"
+        }
+      ],
+      "diagnostics": [],
+      "disposition": "PASS"
+    },
+    {
+      "id": "AR_EVENT_ASSOCIATION",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "NOT_APPLICABLE",
+      "branchReason": "No event association is declared."
+    },
+    {
+      "id": "AR_OPERATION_POSTURE",
+      "comparisons": [
+        {
+          "predicateId": "mapping.claimPosture",
+          "sourcePointer": "/claimPosture",
+          "destinationPointer": "/operationClaimContext/claimPosture",
+          "sourcePresent": true,
+          "destinationPresent": true,
+          "equal": true,
+          "sourceValueDigest": "sha256:eeaf30167f2caf0d96bf1bb1ca928cc856436f5f26980637bda15e33af01a9f2",
+          "destinationValueDigest": "sha256:eeaf30167f2caf0d96bf1bb1ca928cc856436f5f26980637bda15e33af01a9f2"
+        }
+      ],
+      "diagnostics": [],
+      "disposition": "PASS"
+    },
+    {
+      "id": "AR_OPERATION_PERFORMER",
+      "comparisons": [
+        {
+          "predicateId": "mapping.performedByPartyRef",
+          "sourcePointer": "/performedByPartyRef",
+          "destinationPointer": "/operationClaimContext/performedByPartyRef",
+          "sourcePresent": false,
+          "destinationPresent": false,
+          "equal": false
+        },
+        {
+          "predicateId": "body.performerRef",
+          "sourcePointer": "/performedByPartyRef",
+          "destinationPointer": "/assertionBody/performedByBinding/ref",
+          "sourcePresent": false,
+          "destinationPresent": false,
+          "equal": false
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "COPY_MISMATCH",
+          "pointer": "/operationClaimContext/performedByPartyRef",
+          "detail": "mapping.performedByPartyRef"
+        },
+        {
+          "code": "COPY_MISMATCH",
+          "pointer": "/assertionBody/performedByBinding/ref",
+          "detail": "body.performerRef"
+        }
+      ],
+      "disposition": "FAIL"
+    },
+    {
+      "id": "AR_OPERATION_AGENT_ACTORSHIP",
+      "comparisons": [
+        {
+          "predicateId": "mapping.softwareAgentActorshipBindings",
+          "sourcePointer": "/softwareAgentActorshipBindings",
+          "destinationPointer": "/operationClaimContext/softwareAgentActorshipBindings",
+          "sourcePresent": false,
+          "destinationPresent": false,
+          "equal": true
+        }
+      ],
+      "diagnostics": [],
+      "disposition": "PASS"
+    },
+    {
+      "id": "AR_OPERATION_PERFORMER_AUTHORITY",
+      "comparisons": [
+        {
+          "predicateId": "mapping.performerAuthorityEvidenceBindings",
+          "sourcePointer": "/performerAuthorityEvidenceBindings",
+          "destinationPointer": "/operationClaimContext/performerAuthorityEvidenceBindings",
+          "sourcePresent": false,
+          "destinationPresent": false,
+          "equal": true
+        }
+      ],
+      "diagnostics": [],
+      "disposition": "PASS"
+    },
+    {
+      "id": "AR_OPERATION_PAYLOADS",
+      "comparisons": [
+        {
+          "predicateId": "body.interventionIntentPayloadBindings",
+          "sourcePointer": "/assertionBody/interventionIntentPayloadBindings",
+          "destinationPointer": "/assertionBody/interventionIntentPayloadBindings",
+          "sourcePresent": false,
+          "destinationPresent": false,
+          "equal": true
+        },
+        {
+          "predicateId": "body.executionRecordPayloadBindings",
+          "sourcePointer": "/assertionBody/executionRecordPayloadBindings",
+          "destinationPointer": "/assertionBody/executionRecordPayloadBindings",
+          "sourcePresent": true,
+          "destinationPresent": true,
+          "equal": true,
+          "sourceValueDigest": "sha256:de100b8814adac9e48061c1a101ac13381343cd9c2fb9335c811a1604d3bcb3f",
+          "destinationValueDigest": "sha256:de100b8814adac9e48061c1a101ac13381343cd9c2fb9335c811a1604d3bcb3f"
+        }
+      ],
+      "diagnostics": [],
+      "disposition": "NOT_EVALUATED",
+      "failedPrerequisites": [
+        "OPERATION_SOURCES"
+      ]
+    },
+    {
+      "id": "AR_COMPLIANCE_RULES",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "NOT_APPLICABLE",
+      "branchReason": "Selected action is ASSERT_OPERATION_CLAIM."
+    },
+    {
+      "id": "AR_COMPLIANCE_EVIDENCE_POLICY",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "NOT_APPLICABLE",
+      "branchReason": "Selected action is ASSERT_OPERATION_CLAIM."
+    },
+    {
+      "id": "AR_CORRECTION_LINEAGE",
+      "comparisons": [
+        {
+          "predicateId": "mapping.supersedesAssertionRecordBinding",
+          "sourcePointer": "/supersedesAssertionRecordBinding",
+          "destinationPointer": "/supersedesAssertionRecordBinding",
+          "sourcePresent": false,
+          "destinationPresent": false,
+          "equal": true
+        }
+      ],
+      "diagnostics": [],
+      "disposition": "PASS"
+    },
+    {
+      "id": "AR_STRUCTURE_BRANCH_ABSENCE",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "NOT_APPLICABLE",
+      "branchReason": "Selected action is ASSERT_OPERATION_CLAIM."
+    },
+    {
+      "id": "AR_OPERATION_BRANCH_ABSENCE",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "PASS"
+    },
+    {
+      "id": "AR_COMPLIANCE_BRANCH_ABSENCE",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "NOT_APPLICABLE",
+      "branchReason": "Selected action is ASSERT_OPERATION_CLAIM."
+    },
+    {
+      "id": "AR_LEGACY_ABSENCE",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "PASS"
+    }
+  ],
+  "postconditionFindings": [
+    {
+      "id": "PC_ONE_ASSERTION",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "NOT_EVALUATED",
+      "failedPrerequisites": [
+        "AR_SCHEMA",
+        "PROTECTED_PROPOSED_STATE"
+      ]
+    },
+    {
+      "id": "PC_VALIDATED_BYTES",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "NOT_EVALUATED",
+      "failedPrerequisites": [
+        "PROTECTED_PROPOSED_STATE",
+        "TRANSACTION_GATE_SELECTION"
+      ]
+    },
+    {
+      "id": "PC_INPUTS_IMMUTABLE",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "NOT_EVALUATED",
+      "failedPrerequisites": [
+        "PROTECTED_PROPOSED_STATE",
+        "RESOLVED_INPUT_CLOSURE"
+      ]
+    },
+    {
+      "id": "PC_ACTION_TYPE",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "NOT_EVALUATED",
+      "failedPrerequisites": [
+        "AR_ACTION_PROFILE"
+      ]
+    },
+    {
+      "id": "PC_PENDING_REVIEW",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "PASS"
+    },
+    {
+      "id": "PC_SUBJECT_SCOPE",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "NOT_EVALUATED",
+      "failedPrerequisites": [
+        "AR_SCOPE",
+        "AR_SUBJECT_SCOPE_PROOF"
+      ]
+    },
+    {
+      "id": "PC_ASSERTOR",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "NOT_EVALUATED",
+      "failedPrerequisites": [
+        "AR_ASSERTOR"
+      ]
+    },
+    {
+      "id": "PC_ASSERTION_ACT",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "NOT_EVALUATED",
+      "failedPrerequisites": [
+        "AR_ASSERTOR",
+        "AR_ASSERTED_AT",
+        "AR_ASSERTION_ACT_POSTURE",
+        "AR_ASSERTION_ACT_EVIDENCE"
+      ]
+    },
+    {
+      "id": "PC_SUBJECT_TIME",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "NOT_EVALUATED",
+      "failedPrerequisites": [
+        "SUBJECT_TIME_SOURCES"
+      ]
+    },
+    {
+      "id": "PC_TEMPORAL_SEPARATION",
+      "comparisons": [
+        {
+          "predicateId": "temporal.assertedAt",
+          "sourcePointer": "/assertedAt",
+          "destinationPointer": "/assertedAt",
+          "sourcePresent": false,
+          "destinationPresent": false,
+          "equal": false
+        },
+        {
+          "predicateId": "temporal.subjectTime",
+          "sourcePointer": "/subjectTime",
+          "destinationPointer": "/subjectTime",
+          "sourcePresent": true,
+          "destinationPresent": true,
+          "equal": true,
+          "sourceValueDigest": "sha256:f7e551e8a78ff5b6319f9fe3f4b9ccdf00c455b38098c890eeba9695e3584352",
+          "destinationValueDigest": "sha256:f7e551e8a78ff5b6319f9fe3f4b9ccdf00c455b38098c890eeba9695e3584352"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "temporal.assertedAt",
+          "pointer": "/assertedAt",
+          "detail": "temporal.assertedAt"
+        }
+      ],
+      "disposition": "FAIL"
+    },
+    {
+      "id": "PC_EVENT_ASSOCIATION",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "NOT_APPLICABLE",
+      "branchReason": "No event association is declared."
+    },
+    {
+      "id": "PC_CORRECTION_LINEAGE",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "PASS"
+    },
+    {
+      "id": "PC_NO_UNBOUND_EFFECT",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "NOT_EVALUATED",
+      "failedPrerequisites": [
+        "PROTECTED_PROPOSED_STATE"
+      ]
+    },
+    {
+      "id": "PC_NO_CURRENT_STATE",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "NOT_EVALUATED",
+      "failedPrerequisites": [
+        "PROTECTED_PROPOSED_STATE"
+      ]
+    },
+    {
+      "id": "PC_TRANSACTION_HANDOFF",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "NOT_EVALUATED",
+      "failedPrerequisites": [
+        "TRANSACTION_GATE_SELECTION"
+      ]
+    },
+    {
+      "id": "PC_UNIQUE_ID",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "NOT_EVALUATED",
+      "failedPrerequisites": [
+        "PROTECTED_PROPOSED_STATE"
+      ]
+    },
+    {
+      "id": "PC_STRUCTURE",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "NOT_APPLICABLE",
+      "branchReason": "Selected action is ASSERT_OPERATION_CLAIM."
+    },
+    {
+      "id": "PC_OPERATION",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "NOT_EVALUATED",
+      "failedPrerequisites": [
+        "AR_OPERATION_PERFORMER",
+        "AR_OPERATION_PAYLOADS",
+        "PC_SUBJECT_TIME",
+        "AR_BODY",
+        "PC_NO_UNBOUND_EFFECT"
+      ]
+    },
+    {
+      "id": "PC_COMPLIANCE",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "NOT_APPLICABLE",
+      "branchReason": "Selected action is ASSERT_OPERATION_CLAIM."
+    },
+    {
+      "id": "PC_BRANCH_ABSENCE",
+      "comparisons": [],
+      "diagnostics": [],
+      "disposition": "PASS"
+    }
+  ],
+  "payload": null,
+  "packageManifestRawSha256": "496f54a246e5704a2914d7d9ca3cd6a2f96805c3ef06dcee21285e4ea0e00a4d",
+  "intrinsicFinding": {
+    "scope": "INTRINSIC_CLAIM_CONSISTENCY_ONLY",
+    "disposition": "INCONSISTENT",
+    "errors": [
+      {
+        "code": "SCHEMA_SHAPE",
+        "pointer": "/",
+        "keyword": "oneOf",
+        "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-domain/proposition/v0.1"
+      }
+    ],
+    "rowsChecked": [],
+    "nextRequiredComparisons": [
+      "EXACT_SELECTED_DEFINITION_AND_SOURCE_ROLES",
+      "SOURCE_RESOLUTION_AND_ELIGIBLE_USE",
+      "OUTER_CARRIER_MANDATORY_GATES"
+    ]
+  },
+  "schemaFindings": {
+    "intent": [
+      {
+        "code": "SCHEMA_SHAPE",
+        "pointer": "/assertionBody/proposition",
+        "keyword": "oneOf",
+        "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/operation-intent/v0.1"
+      },
+      {
+        "code": "SCHEMA_SHAPE",
+        "pointer": "/assertionBody",
+        "keyword": "required",
+        "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/operation-intent/v0.1"
+      },
+      {
+        "code": "SCHEMA_SHAPE",
+        "pointer": "/assertionBody",
+        "keyword": "required",
+        "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/operation-intent/v0.1"
+      },
+      {
+        "code": "SCHEMA_SHAPE",
+        "pointer": "/assertionBody",
+        "keyword": "required",
+        "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/operation-intent/v0.1"
+      },
+      {
+        "code": "SCHEMA_SHAPE",
+        "pointer": "/effectSubject",
+        "keyword": "required",
+        "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/operation-intent/v0.1"
+      },
+      {
+        "code": "SCHEMA_SHAPE",
+        "pointer": "/resources/0/scope",
+        "keyword": "oneOf",
+        "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/operation-intent/v0.1"
+      },
+      {
+        "code": "SCHEMA_SHAPE",
+        "pointer": "/resources/0",
+        "keyword": "required",
+        "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/operation-intent/v0.1"
+      },
+      {
+        "code": "SCHEMA_SHAPE",
+        "pointer": "/resources/0",
+        "keyword": "required",
+        "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/operation-intent/v0.1"
+      },
+      {
+        "code": "SCHEMA_SHAPE",
+        "pointer": "/subject",
+        "keyword": "oneOf",
+        "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/operation-intent/v0.1"
+      },
+      {
+        "code": "SCHEMA_SHAPE",
+        "pointer": "/",
+        "keyword": "required",
+        "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/operation-intent/v0.1"
+      },
+      {
+        "code": "SCHEMA_SHAPE",
+        "pointer": "/",
+        "keyword": "required",
+        "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/operation-intent/v0.1"
+      },
+      {
+        "code": "SCHEMA_SHAPE",
+        "pointer": "/",
+        "keyword": "required",
+        "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/operation-intent/v0.1"
+      }
+    ],
+    "result": [
+      {
+        "code": "SCHEMA_SHAPE",
+        "pointer": "/anchorScopes/0",
+        "keyword": "oneOf",
+        "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/result/v0.1"
+      },
+      {
+        "code": "SCHEMA_SHAPE",
+        "pointer": "/assertionBody/proposition",
+        "keyword": "oneOf",
+        "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/result/v0.1"
+      },
+      {
+        "code": "SCHEMA_SHAPE",
+        "pointer": "/assertionBody",
+        "keyword": "oneOf",
+        "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/result/v0.1"
+      },
+      {
+        "code": "SCHEMA_SHAPE",
+        "pointer": "/assertionBody",
+        "keyword": "required",
+        "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/result/v0.1"
+      },
+      {
+        "code": "SCHEMA_SHAPE",
+        "pointer": "/assertionBody",
+        "keyword": "required",
+        "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/result/v0.1"
+      },
+      {
+        "code": "SCHEMA_SHAPE",
+        "pointer": "/assertionBody",
+        "keyword": "required",
+        "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/result/v0.1"
+      },
+      {
+        "code": "SCHEMA_SHAPE",
+        "pointer": "/operationClaimContext",
+        "keyword": "required",
+        "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/result/v0.1"
+      },
+      {
+        "code": "SCHEMA_SHAPE",
+        "pointer": "/operationClaimContext",
+        "keyword": "required",
+        "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/result/v0.1"
+      },
+      {
+        "code": "SCHEMA_SHAPE",
+        "pointer": "/subject",
+        "keyword": "oneOf",
+        "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/result/v0.1"
+      },
+      {
+        "code": "SCHEMA_SHAPE",
+        "pointer": "/",
+        "keyword": "required",
+        "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/result/v0.1"
+      },
+      {
+        "code": "SCHEMA_SHAPE",
+        "pointer": "/",
+        "keyword": "required",
+        "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/result/v0.1"
+      },
+      {
+        "code": "SCHEMA_SHAPE",
+        "pointer": "/",
+        "keyword": "required",
+        "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/result/v0.1"
+      },
+      {
+        "code": "SCHEMA_SHAPE",
+        "pointer": "/",
+        "keyword": "required",
+        "schema": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/result/v0.1"
+      }
+    ]
+  },
+  "protectedIdentityProvenance": {
+    "schemaVersion": "candidate.partialProtectedIdentityProvenance.v0.1",
+    "scope": "ASSERTION_RECORD_DOMAIN_IDENTITY_ONLY",
+    "status": "PARTIAL",
+    "localDisposition": "NOT_EVALUATED",
+    "fields": {
+      "actionClass": {
+        "disposition": "PASS",
+        "value": "ASSERT_OPERATION_CLAIM",
+        "source": {
+          "role": "INDEPENDENT_DOMAIN_ACTION",
+          "pointer": "/package/selectedAction"
+        },
+        "diagnostics": []
+      },
+      "storageOwnerRef": {
+        "disposition": "NOT_EVALUATED",
+        "diagnostics": [
+          {
+            "code": "TRUSTED_STORAGE_OWNER_SOURCE_UNAVAILABLE"
+          }
+        ]
+      },
+      "transactionAttemptId": {
+        "disposition": "NOT_EVALUATED",
+        "diagnostics": [
+          {
+            "code": "TRUSTED_TRANSACTION_ATTEMPT_SOURCE_UNAVAILABLE"
+          }
+        ]
+      },
+      "atomicPersistenceBoundaryRef": {
+        "disposition": "NOT_EVALUATED",
+        "diagnostics": [
+          {
+            "code": "TRUSTED_ATOMIC_BOUNDARY_SOURCE_UNAVAILABLE"
+          }
+        ]
+      },
+      "proposedAssertionId": {
+        "disposition": "NOT_EVALUATED",
+        "diagnostics": [
+          {
+            "code": "GUARDED_PROPOSED_ORIGINAL_UNAVAILABLE"
+          }
+        ]
+      }
+    },
+    "sourceAdmission": "NOT_ESTABLISHED",
+    "runtimeProtection": "NOT_ESTABLISHED",
+    "qualification": "Known identity members only; no full expected vector or C4 PASS."
+  },
+  "immutableInputManifest": {
+    "originalInputs": [
+      {
+        "id": "domain:intent",
+        "role": "DOMAIN_INTENT",
+        "rawSha256": "ca416b430139f35fd568f111bcc98d796f4033f8ea33fad0ae2837f703b9821f",
+        "valueDigest": "sha256:5c435ea7f0fca4856f76bb677fab2222d353cd14d739656e7b00859f7e5907f9"
+      },
+      {
+        "id": "domain:proposedResult",
+        "role": "DOMAIN_PROPOSEDRESULT",
+        "rawSha256": "ec1860157bb3f9f3e06d8c9c1a1c87ac234758c8bc0853ab7828c340122fc166",
+        "valueDigest": "sha256:5eb9deec4fa3d1b8c1c7b675831cb6f576561e8262bec01b295660aeef8ae302"
+      }
+    ],
+    "protectedSources": [],
+    "errors": [],
+    "resolutionAvailable": false
+  },
+  "operationPerformerAuthorityDisposition": "NOT_EVALUATED_BY_AUTHORIZATION",
+  "resolvedOwnerInputs": [],
+  "sourceTrace": {
+    "resolvedInputs": [],
+    "unresolvedInputs": []
+  },
+  "resolvedDomainInputs": [],
+  "failedDependencyIds": [],
+  "payloadUnavailableReason": "Full payload identity bindings require the original independently pinned evaluation selection; no foreign binding is invented.",
+  "next": "Close the named owner interfaces in separate prerequisites and finish remaining domain source-role predicates; then review and verify the complete public payload."
+}

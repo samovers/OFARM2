@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "ofarm.genericConditionPropertySourceCore.v0.1",
+  "scope": "GENERIC_CONSTRUCTION_ONLY",
+  "primaryTrustBoundary": "Source identity and version resolution for generic condition properties",
+  "intendedPRBoundary": "Separate non-default prerequisite; later #47 consumer integration separate",
+  "memberCount": 5,
+  "members": [
+    {
+      "path": "CONTRACT.md",
+      "rawSha256": "dab7ea4afc73f2e4ade1f5b8f31310df88b204fbc047b22a65addb7a4947a0c6",
+      "byteLength": 6357
+    },
+    {
+      "path": "rules.v0_1.json",
+      "rawSha256": "34cdf687821d4a16f3f9c77fdc81379001bae09f6df9b087b8bd8ed7b6bffeda",
+      "byteLength": 1192
+    },
+    {
+      "path": "mapping.schema.json",
+      "rawSha256": "17841222b74651d9ee906d57fb069888a764fa47265d5bb32d9b6e04bf0e49bf",
+      "byteLength": 2080
+    },
+    {
+      "path": "resolve_property.py",
+      "rawSha256": "2880c2180ade02f84b2917414e109faa89d18ee831b1a191da4b7ad9be16494b",
+      "byteLength": 7612
+    },
+    {
+      "path": "strict_inputs.py",
+      "rawSha256": "16b15acefb52df11ff3c539017d8a794bf0280bc81c48a2cd526dd26668025b6",
+      "byteLength": 4407
+    }
+  ]
+}

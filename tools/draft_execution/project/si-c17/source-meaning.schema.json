@@ -1,0 +1,1039 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ofarm:si-c17-source-meaning:v0.1",
+  "$comment": "Fixed independently selected source-interpretation originals for generic construction. These software meanings are not evidence that any production source is authoritative or factually true. Unknown shapes remain unresolved; no arbitrary expression evaluator. PersonSection is a supported JSON fragment, not a new Party contract.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/useClassification"
+    },
+    {
+      "$ref": "#/$defs/fieldApplicability"
+    },
+    {
+      "$ref": "#/$defs/iacsAvailability"
+    },
+    {
+      "$ref": "#/$defs/unitMeaning"
+    },
+    {
+      "$ref": "#/$defs/identifierScheme"
+    },
+    {
+      "$ref": "#/$defs/personUseLink"
+    },
+    {
+      "$ref": "#/$defs/productDecision"
+    },
+    {
+      "$ref": "#/$defs/locationIdentification"
+    },
+    {
+      "$ref": "#/$defs/holdingLink"
+    },
+    {
+      "$ref": "#/$defs/equipmentEvidence"
+    }
+  ],
+  "$defs": {
+    "useClassification": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": "ofarm.siC17SourceMeaning.v0.1"
+        },
+        "sourceMeaningId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interpretationScope": {
+          "const": "GENERIC_CONSTRUCTION_ONLY"
+        },
+        "kind": {
+          "const": "USE_CLASSIFICATION"
+        },
+        "recordBinding": {
+          "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+        },
+        "scope": {
+          "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-domain/proposition/v0.1#/$defs/C17/properties/scope"
+        },
+        "useInterval": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "end": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "timeBasis": {
+              "enum": [
+                "EXECUTION_INTERVAL",
+                "OBSERVED_INTERVAL"
+              ]
+            }
+          },
+          "required": [
+            "start",
+            "end",
+            "timeBasis"
+          ]
+        },
+        "classification": {
+          "enum": [
+            "SURFACE_AREA",
+            "CLOSED_SPACE",
+            "SEED_TREATMENT",
+            "UNKNOWN"
+          ]
+        },
+        "basisBindings": {
+          "type": "array",
+          "items": {
+            "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "sourceMeaningId",
+        "interpretationScope",
+        "kind",
+        "recordBinding",
+        "scope",
+        "useInterval",
+        "classification",
+        "basisBindings"
+      ]
+    },
+    "fieldApplicability": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": "ofarm.siC17SourceMeaning.v0.1"
+        },
+        "sourceMeaningId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interpretationScope": {
+          "const": "GENERIC_CONSTRUCTION_ONLY"
+        },
+        "kind": {
+          "const": "FIELD_APPLICABILITY"
+        },
+        "recordBinding": {
+          "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+        },
+        "scope": {
+          "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-domain/proposition/v0.1#/$defs/C17/properties/scope"
+        },
+        "useInterval": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "end": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "timeBasis": {
+              "enum": [
+                "EXECUTION_INTERVAL",
+                "OBSERVED_INTERVAL"
+              ]
+            }
+          },
+          "required": [
+            "start",
+            "end",
+            "timeBasis"
+          ]
+        },
+        "field": {
+          "enum": [
+            "startHour",
+            "growthStage",
+            "eppoCode",
+            "treatedFraction",
+            "equipment"
+          ]
+        },
+        "productBinding": {
+          "oneOf": [
+            {
+              "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contextBindings": {
+          "type": "array",
+          "items": {
+            "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+          },
+          "minItems": 1
+        },
+        "restrictionAssessment": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "conclusion": {
+              "enum": [
+                "REQUIRES_FIELD",
+                "DOES_NOT_REQUIRE_FIELD",
+                "UNKNOWN",
+                "REVIEW_REQUIRED",
+                "CONFLICTED"
+              ]
+            },
+            "basisBindings": {
+              "type": "array",
+              "items": {
+                "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "conclusion",
+            "basisBindings"
+          ]
+        },
+        "contextAssessment": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "conclusion": {
+              "enum": [
+                "REQUIRES_FIELD",
+                "DOES_NOT_REQUIRE_FIELD",
+                "UNKNOWN",
+                "REVIEW_REQUIRED",
+                "CONFLICTED"
+              ]
+            },
+            "basisBindings": {
+              "type": "array",
+              "items": {
+                "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "conclusion",
+            "basisBindings"
+          ]
+        },
+        "contextCoverage": {
+          "enum": [
+            "COMPLETE_FOR_SELECTED_USE",
+            "PARTIAL",
+            "UNKNOWN"
+          ]
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "sourceMeaningId",
+        "interpretationScope",
+        "kind",
+        "recordBinding",
+        "scope",
+        "useInterval",
+        "field",
+        "productBinding",
+        "contextBindings",
+        "restrictionAssessment",
+        "contextAssessment",
+        "contextCoverage"
+      ]
+    },
+    "iacsAvailability": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": "ofarm.siC17SourceMeaning.v0.1"
+        },
+        "sourceMeaningId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interpretationScope": {
+          "const": "GENERIC_CONSTRUCTION_ONLY"
+        },
+        "kind": {
+          "const": "IACS_AVAILABILITY"
+        },
+        "recordBinding": {
+          "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+        },
+        "scope": {
+          "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-domain/proposition/v0.1#/$defs/C17/properties/scope"
+        },
+        "useInterval": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "end": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "timeBasis": {
+              "enum": [
+                "EXECUTION_INTERVAL",
+                "OBSERVED_INTERVAL"
+              ]
+            }
+          },
+          "required": [
+            "start",
+            "end",
+            "timeBasis"
+          ]
+        },
+        "targetScope": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "scopeType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scopeRef": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "scopeType",
+            "scopeRef"
+          ]
+        },
+        "availability": {
+          "enum": [
+            "AVAILABLE",
+            "UNAVAILABLE",
+            "UNKNOWN",
+            "REVIEW_REQUIRED",
+            "SOURCE_UNAVAILABLE",
+            "CONFLICTED"
+          ]
+        },
+        "basisBindings": {
+          "type": "array",
+          "items": {
+            "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "sourceMeaningId",
+        "interpretationScope",
+        "kind",
+        "recordBinding",
+        "scope",
+        "useInterval",
+        "targetScope",
+        "availability",
+        "basisBindings"
+      ]
+    },
+    "unitMeaning": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": "ofarm.siC17SourceMeaning.v0.1"
+        },
+        "sourceMeaningId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interpretationScope": {
+          "const": "GENERIC_CONSTRUCTION_ONLY"
+        },
+        "kind": {
+          "const": "UNIT_MEANING"
+        },
+        "unitRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quantityKindRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schemeRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schemeVersionRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unitMeaning": {
+          "enum": [
+            "KILOGRAM",
+            "LITRE",
+            "HECTARE",
+            "KILOGRAM_PER_HECTARE",
+            "LITRE_PER_HECTARE"
+          ]
+        },
+        "comparisonRule": {
+          "const": "EXACT_SELECTED_REF_NO_CONVERSION"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "sourceMeaningId",
+        "interpretationScope",
+        "kind",
+        "unitRef",
+        "quantityKindRef",
+        "schemeRef",
+        "schemeVersionRef",
+        "unitMeaning",
+        "comparisonRule"
+      ]
+    },
+    "identifierScheme": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": "ofarm.siC17SourceMeaning.v0.1"
+        },
+        "sourceMeaningId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interpretationScope": {
+          "const": "GENERIC_CONSTRUCTION_ONLY"
+        },
+        "kind": {
+          "const": "IDENTIFIER_SCHEME_MEANING"
+        },
+        "scheme": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schemeVersionRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "issuerRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identifierKind": {
+          "enum": [
+            "PERSON_IDENTIFIER",
+            "HOLDING_IDENTIFIER",
+            "LEGAL_PERSON_TAX_IDENTIFIER",
+            "PROFESSIONAL_USER_TRAINING_CARD"
+          ]
+        },
+        "identityScope": {
+          "enum": [
+            "SINGLE_PERSON_IN_ISSUER_NAMESPACE",
+            "SINGLE_HOLDING_IN_ISSUER_NAMESPACE",
+            "SINGLE_LEGAL_PERSON_IN_ISSUER_NAMESPACE"
+          ]
+        },
+        "comparisonRule": {
+          "const": "EXACT_SCHEME_VALUE_NO_NORMALIZATION"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "sourceMeaningId",
+        "interpretationScope",
+        "kind",
+        "scheme",
+        "schemeVersionRef",
+        "issuerRef",
+        "identifierKind",
+        "identityScope",
+        "comparisonRule"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "identifierKind": {
+                "enum": [
+                  "PERSON_IDENTIFIER",
+                  "PROFESSIONAL_USER_TRAINING_CARD"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "identityScope": {
+                "const": "SINGLE_PERSON_IN_ISSUER_NAMESPACE"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "identifierKind": {
+                "const": "HOLDING_IDENTIFIER"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "identityScope": {
+                "const": "SINGLE_HOLDING_IN_ISSUER_NAMESPACE"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "identifierKind": {
+                "const": "LEGAL_PERSON_TAX_IDENTIFIER"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "identityScope": {
+                "const": "SINGLE_LEGAL_PERSON_IN_ISSUER_NAMESPACE"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "personUseLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": "ofarm.siC17SourceMeaning.v0.1"
+        },
+        "sourceMeaningId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interpretationScope": {
+          "const": "GENERIC_CONSTRUCTION_ONLY"
+        },
+        "kind": {
+          "const": "PERSON_USE_LINK"
+        },
+        "recordBinding": {
+          "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+        },
+        "scope": {
+          "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-domain/proposition/v0.1#/$defs/C17/properties/scope"
+        },
+        "useInterval": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "end": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "timeBasis": {
+              "enum": [
+                "EXECUTION_INTERVAL",
+                "OBSERVED_INTERVAL"
+              ]
+            }
+          },
+          "required": [
+            "start",
+            "end",
+            "timeBasis"
+          ]
+        },
+        "professionalUserBinding": {
+          "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+        },
+        "sourceAssetBinding": {
+          "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+        },
+        "sourcePersonPointer": {
+          "type": "string",
+          "pattern": "^(?:/(?:[^~/]|~0|~1)*)*$"
+        },
+        "sourceIdentifierPointer": {
+          "type": "string",
+          "pattern": "^(?:/(?:[^~/]|~0|~1)*)*$"
+        },
+        "partyIdentifierPointer": {
+          "type": "string",
+          "pattern": "^(?:/(?:[^~/]|~0|~1)*)*$"
+        },
+        "identifierSchemeBinding": {
+          "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+        },
+        "addressInterpretationBinding": {
+          "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+        },
+        "executionPartyField": {
+          "enum": [
+            "/actor/actorPartyRef",
+            "/actor/operatorPartyRef"
+          ]
+        },
+        "addressUseApplicability": {
+          "enum": [
+            "APPLIES_TO_SELECTED_USE",
+            "DOES_NOT_APPLY_TO_SELECTED_USE",
+            "UNKNOWN"
+          ]
+        },
+        "basisBindings": {
+          "type": "array",
+          "items": {
+            "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "sourceMeaningId",
+        "interpretationScope",
+        "kind",
+        "recordBinding",
+        "scope",
+        "useInterval",
+        "professionalUserBinding",
+        "sourceAssetBinding",
+        "sourcePersonPointer",
+        "sourceIdentifierPointer",
+        "partyIdentifierPointer",
+        "identifierSchemeBinding",
+        "addressInterpretationBinding",
+        "executionPartyField",
+        "addressUseApplicability",
+        "basisBindings"
+      ]
+    },
+    "productDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": "ofarm.siC17SourceMeaning.v0.1"
+        },
+        "sourceMeaningId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interpretationScope": {
+          "const": "GENERIC_CONSTRUCTION_ONLY"
+        },
+        "kind": {
+          "const": "PRODUCT_DECISION_RECORD"
+        },
+        "productBinding": {
+          "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+        },
+        "decisionNumber": {
+          "type": "string",
+          "minLength": 1
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "issued": {
+          "type": "string",
+          "format": "date"
+        },
+        "validUntil": {
+          "type": "string",
+          "format": "date"
+        },
+        "schemeMeaning": {
+          "const": "SI:UVHVVR-FFS-REG"
+        },
+        "basisBindings": {
+          "type": "array",
+          "items": {
+            "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "sourceMeaningId",
+        "interpretationScope",
+        "kind",
+        "productBinding",
+        "decisionNumber",
+        "productName",
+        "issued",
+        "validUntil",
+        "schemeMeaning",
+        "basisBindings"
+      ]
+    },
+    "locationIdentification": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": "ofarm.siC17SourceMeaning.v0.1"
+        },
+        "sourceMeaningId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interpretationScope": {
+          "const": "GENERIC_CONSTRUCTION_ONLY"
+        },
+        "kind": {
+          "const": "LOCATION_IDENTIFICATION"
+        },
+        "recordBinding": {
+          "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+        },
+        "scope": {
+          "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-domain/proposition/v0.1#/$defs/C17/properties/scope"
+        },
+        "useInterval": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "end": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "timeBasis": {
+              "enum": [
+                "EXECUTION_INTERVAL",
+                "OBSERVED_INTERVAL"
+              ]
+            }
+          },
+          "required": [
+            "start",
+            "end",
+            "timeBasis"
+          ]
+        },
+        "targetScope": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "scopeType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scopeRef": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "scopeType",
+            "scopeRef"
+          ]
+        },
+        "method": {
+          "enum": [
+            "IACS_GERK",
+            "ARTICLE_1_2"
+          ]
+        },
+        "identifier": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scheme": {
+          "type": "string",
+          "minLength": 1
+        },
+        "basisBindings": {
+          "type": "array",
+          "items": {
+            "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "sourceMeaningId",
+        "interpretationScope",
+        "kind",
+        "recordBinding",
+        "scope",
+        "useInterval",
+        "targetScope",
+        "method",
+        "identifier",
+        "scheme",
+        "basisBindings"
+      ]
+    },
+    "holdingLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": "ofarm.siC17SourceMeaning.v0.1"
+        },
+        "sourceMeaningId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interpretationScope": {
+          "const": "GENERIC_CONSTRUCTION_ONLY"
+        },
+        "kind": {
+          "const": "HOLDING_LEGAL_PERSON_LINK"
+        },
+        "recordBinding": {
+          "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+        },
+        "scope": {
+          "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-domain/proposition/v0.1#/$defs/C17/properties/scope"
+        },
+        "useInterval": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "end": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "timeBasis": {
+              "enum": [
+                "EXECUTION_INTERVAL",
+                "OBSERVED_INTERVAL"
+              ]
+            }
+          },
+          "required": [
+            "start",
+            "end",
+            "timeBasis"
+          ]
+        },
+        "ownerBinding": {
+          "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+        },
+        "identifierPointer": {
+          "type": "string",
+          "pattern": "^(?:/(?:[^~/]|~0|~1)*)*$"
+        },
+        "identifierSchemeBinding": {
+          "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+        },
+        "recordAnchorScope": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "scopeType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scopeRef": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "scopeType",
+            "scopeRef"
+          ]
+        },
+        "basisBindings": {
+          "type": "array",
+          "items": {
+            "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "sourceMeaningId",
+        "interpretationScope",
+        "kind",
+        "recordBinding",
+        "scope",
+        "useInterval",
+        "ownerBinding",
+        "identifierPointer",
+        "identifierSchemeBinding",
+        "recordAnchorScope",
+        "basisBindings"
+      ]
+    },
+    "equipmentEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": "ofarm.siC17SourceMeaning.v0.1"
+        },
+        "sourceMeaningId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interpretationScope": {
+          "const": "GENERIC_CONSTRUCTION_ONLY"
+        },
+        "kind": {
+          "const": "EQUIPMENT_USE_EVIDENCE"
+        },
+        "recordBinding": {
+          "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+        },
+        "scope": {
+          "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-domain/proposition/v0.1#/$defs/C17/properties/scope"
+        },
+        "useInterval": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "end": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "timeBasis": {
+              "enum": [
+                "EXECUTION_INTERVAL",
+                "OBSERVED_INTERVAL"
+              ]
+            }
+          },
+          "required": [
+            "start",
+            "end",
+            "timeBasis"
+          ]
+        },
+        "equipmentRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inspectionStickerNumber": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inspectionValidUntil": {
+          "type": "string",
+          "format": "date"
+        },
+        "basisBindings": {
+          "type": "array",
+          "items": {
+            "$ref": "https://ofarm.dev/schema/drafts/non-default/assertion-record-domain-validation/payload/v0.1#/$defs/immutableBinding"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "sourceMeaningId",
+        "interpretationScope",
+        "kind",
+        "recordBinding",
+        "scope",
+        "useInterval",
+        "equipmentRef",
+        "inspectionStickerNumber",
+        "inspectionValidUntil",
+        "basisBindings"
+      ]
+    },
+    "personSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "personalName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "address": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identifier": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "scheme": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "scheme",
+            "value"
+          ]
+        }
+      },
+      "required": [
+        "personalName",
+        "address",
+        "identifier"
+      ]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "ofarm.siC17SourceMeaning.v0.1"
+    }
+  },
+  "required": [
+    "schemaVersion"
+  ]
+}

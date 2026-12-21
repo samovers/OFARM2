@@ -1,0 +1,703 @@
+{
+  "schemaVersion": "ofarm.siC17UseRules.v0.1",
+  "ruleId": "rule:si-c17:generic-construction:v0.1",
+  "revisionRef": "rule:si-c17:generic-construction:v0.1:r1",
+  "profile": "profile:si.ffs.recordkeeping.v0_1",
+  "adoption": {
+    "status": "ADOPTED_FOR_GENERIC_CONSTRUCTION_ONLY",
+    "authority": "Current user instruction to establish separate per-use/source rules, generic scope",
+    "date": "2026-10-28",
+    "productionPolicyAdopted": false,
+    "sourceProducerAppointed": false,
+    "liveClaimSelected": false
+  },
+  "primaryTrustBoundary": "SI profile source interpretation and evidence-use rules",
+  "intendedPRBoundary": "Separate SI source prerequisite; #47 source consumer follows only after independent review",
+  "sourcePins": {
+    "sourceMap": {
+      "workspacePath": "plans/domain-contract-verifier-20261021/construction-01/si-c17-source-mapping-prerequisite-20261028/source-map.v0_1.json",
+      "rawSha256": "1adc36cdad640e393ef8583569b06a1389a07e41685d7a345ec5ef06216a7db9"
+    },
+    "sourceRoutingAddendum": {
+      "workspacePath": "plans/domain-contract-verifier-20261021/construction-01/domain-owner/sample-support-routing-20261023/coordinator-followup/c17-projection-source-audit-20261028/source-routing-addendum.json",
+      "rawSha256": "41db880991c5ab5c7ff7cfcf85f8f80ce233c0d9bbe8a5004fa854618f39f570"
+    },
+    "frozenRequirements": {
+      "workspacePath": "plans/domain-contract-verifier-20261021/construction-01/domain-owner/consumer-implementation-01-20261025/candidate/components/revision-02/sources/OFARM/389a8f6b6bb2/package_meta/history/clean_baseline_migration/phase_reports/domain_contract_verifier_delivery_v0_1/reviewed-input/domain/requirements.json",
+      "rawSha256": "2f61281b5ede98a6774785f592e303a4237f49e7c318bffc44724f7a4850ec19"
+    },
+    "evidenceUseInterface": {
+      "workspacePath": "plans/domain-contract-verifier-20261021/construction-01/evidence-use-source-rule-prerequisite-20261025/generic-interface-v0_1/interface.schema.json",
+      "rawSha256": "9e9ff7cf01ff690838a0eea4c64b6230c152ea637e3e9e6cf34c5a53ed6ec01a"
+    },
+    "addressSchema": {
+      "workspacePath": "plans/domain-contract-verifier-20261021/construction-01/si-c17-source-mapping-prerequisite-20261028/address-interpretation.schema.json",
+      "rawSha256": "8b2640c3d2197b50bfc8b19944934bba9b9fd42495160414aa8febac6450355e"
+    }
+  },
+  "inheritedFrozenSourcePins": {
+    "fields": {
+      "repository": "samovers/OFARM2",
+      "path": "profile_si_ffs/SI_RECORD_FIELDS.md",
+      "inspectedHead": "ce4b186ba5ff443f98197e247f9491cdba1190c7",
+      "rawSha256": "a6a3c7b84c09fb189b77679e30c785c9c81eb371e314ae090812b316d0e1574f",
+      "byteLength": 5159,
+      "sameBytesAtFrozenProfileCommit": true,
+      "frozenProfileCommit": "92b3c462058a7d1d483225091a84326702d82c32",
+      "matchingCandidatePaths": [
+        "components/revision-02/sources/OFARM2/92b3c462058a/profile_si_ffs/SI_RECORD_FIELDS.md"
+      ],
+      "status": "EXPLANATORY_SOURCE_PIN_NOT_ADOPTION"
+    },
+    "profile": {
+      "repository": "samovers/OFARM2",
+      "path": "profile_si_ffs/PROFILE.md",
+      "inspectedHead": "ce4b186ba5ff443f98197e247f9491cdba1190c7",
+      "rawSha256": "e478186b29691259c37d194a90ce7790cb4a8d80d229869602ab4b1d7e991ffe",
+      "byteLength": 9919,
+      "sameBytesAtFrozenProfileCommit": true,
+      "frozenProfileCommit": "92b3c462058a7d1d483225091a84326702d82c32",
+      "matchingCandidatePaths": [
+        "components/revision-02/sources/OFARM2/92b3c462058a/profile_si_ffs/PROFILE.md"
+      ],
+      "status": "EXPLANATORY_SOURCE_PIN_NOT_ADOPTION"
+    },
+    "annex": {
+      "repository": "samovers/OFARM2",
+      "path": "profile_si_ffs/source_packet_extracts/eur_lex_2023_564_annex_table.md",
+      "inspectedHead": "ce4b186ba5ff443f98197e247f9491cdba1190c7",
+      "rawSha256": "887791320ccd19589589deaa9cd198b1ab8abc09015e640025dbad113df37df9",
+      "byteLength": 3375,
+      "sameBytesAtFrozenProfileCommit": true,
+      "frozenProfileCommit": "92b3c462058a7d1d483225091a84326702d82c32",
+      "matchingCandidatePaths": [],
+      "status": "EXPLANATORY_SOURCE_PIN_NOT_ADOPTION"
+    },
+    "binding_profile": {
+      "repository": "samovers/OFARM2",
+      "path": "profile_si_ffs/OFARM_AgronomicCodeBindingProfile_si_ffs_v0_1.json",
+      "inspectedHead": "ce4b186ba5ff443f98197e247f9491cdba1190c7",
+      "rawSha256": "024c6ecad5f136ae88c27b6c9a90817a23e92ebe37a866a27cf8350b6944ce2e",
+      "byteLength": 7590,
+      "sameBytesAtFrozenProfileCommit": true,
+      "frozenProfileCommit": "92b3c462058a7d1d483225091a84326702d82c32",
+      "matchingCandidatePaths": [],
+      "status": "EXPLANATORY_SOURCE_PIN_NOT_ADOPTION"
+    },
+    "operation_policy": {
+      "repository": "samovers/OFARM2",
+      "path": "profile_si_ffs/evidence_review_policy_v0_1.json",
+      "inspectedHead": "ce4b186ba5ff443f98197e247f9491cdba1190c7",
+      "rawSha256": "7f63bcf60056f82a2b29414472c0f6213b389bb96d63b0929fe50779a94a35a7",
+      "byteLength": 6051,
+      "sameBytesAtFrozenProfileCommit": true,
+      "frozenProfileCommit": "92b3c462058a7d1d483225091a84326702d82c32",
+      "matchingCandidatePaths": [],
+      "status": "EXPLANATORY_SOURCE_PIN_NOT_ADOPTION"
+    },
+    "regsr_parser": {
+      "repository": "samovers/OFARM2",
+      "path": "tooling/regsr_snapshot/parse_regsr.py",
+      "inspectedHead": "ce4b186ba5ff443f98197e247f9491cdba1190c7",
+      "rawSha256": "97a928d289dd57ef2500e3d469c0abaac50c5658384d9fe4de15434718d4c584",
+      "byteLength": 7709,
+      "sameBytesAtFrozenProfileCommit": true,
+      "frozenProfileCommit": "92b3c462058a7d1d483225091a84326702d82c32",
+      "matchingCandidatePaths": [],
+      "status": "EXPLANATORY_SOURCE_PIN_NOT_ADOPTION"
+    },
+    "regsr_adapter": {
+      "repository": "samovers/OFARM2",
+      "path": "kernel/profiles/si_ffs/regsr_adapter.py",
+      "inspectedHead": "ce4b186ba5ff443f98197e247f9491cdba1190c7",
+      "rawSha256": "f6fb2c5c99bd3b32e60f349dcd7a76711e90b092ac62cff8e665c13186284089",
+      "byteLength": 11757,
+      "sameBytesAtFrozenProfileCommit": true,
+      "frozenProfileCommit": "92b3c462058a7d1d483225091a84326702d82c32",
+      "matchingCandidatePaths": [],
+      "status": "EXPLANATORY_SOURCE_PIN_NOT_ADOPTION"
+    },
+    "onboarding": {
+      "repository": "samovers/OFARM2",
+      "path": "profile_si_ffs/ONBOARDING_RKG_IZPIS.md",
+      "inspectedHead": "ce4b186ba5ff443f98197e247f9491cdba1190c7",
+      "rawSha256": "9328de66b32b8cebf5d1a05c834ee217fc1bda31fff026e55d51351e8861b94b",
+      "byteLength": 4380,
+      "sameBytesAtFrozenProfileCommit": true,
+      "frozenProfileCommit": "92b3c462058a7d1d483225091a84326702d82c32",
+      "matchingCandidatePaths": [],
+      "status": "EXPLANATORY_SOURCE_PIN_NOT_ADOPTION"
+    },
+    "evidence_record": {
+      "repository": "samovers/OFARM2",
+      "path": "contracts/kernel/OFARM_EvidenceRecord_schema_v0_1.json",
+      "inspectedHead": "ce4b186ba5ff443f98197e247f9491cdba1190c7",
+      "rawSha256": "ee68822ae45e6a013412ef5173810747340c14671f44b593ee6f35ee113f2be6",
+      "byteLength": 3193,
+      "sameBytesAtFrozenProfileCommit": true,
+      "frozenProfileCommit": "92b3c462058a7d1d483225091a84326702d82c32",
+      "matchingCandidatePaths": [],
+      "status": "EXPLANATORY_SOURCE_PIN_NOT_ADOPTION"
+    },
+    "context_snapshot": {
+      "repository": "samovers/OFARM2",
+      "path": "contracts/kernel/OFARM_ContextSnapshot_schema_v0_1.json",
+      "inspectedHead": "ce4b186ba5ff443f98197e247f9491cdba1190c7",
+      "rawSha256": "6a7048fe5ded813a8e277516c2502984b8f2cf1f326e9883de77d191472715d0",
+      "byteLength": 4924,
+      "sameBytesAtFrozenProfileCommit": true,
+      "frozenProfileCommit": "92b3c462058a7d1d483225091a84326702d82c32",
+      "matchingCandidatePaths": [],
+      "status": "EXPLANATORY_SOURCE_PIN_NOT_ADOPTION"
+    },
+    "party": {
+      "repository": "samovers/OFARM2",
+      "path": "contracts/kernel/OFARM_Party_schema_v0_1.json",
+      "inspectedHead": "ce4b186ba5ff443f98197e247f9491cdba1190c7",
+      "rawSha256": "3eebc6af3ff790fd0e5df8af310f3d91c55c0c365bb4571ae33fcaa88b535a0f",
+      "byteLength": 1920,
+      "sameBytesAtFrozenProfileCommit": true,
+      "frozenProfileCommit": "92b3c462058a7d1d483225091a84326702d82c32",
+      "matchingCandidatePaths": [
+        "source-contracts/Party.schema.json"
+      ],
+      "status": "EXPLANATORY_SOURCE_PIN_NOT_ADOPTION"
+    },
+    "reference_snapshot": {
+      "repository": "samovers/OFARM2",
+      "path": "contracts/core/OFARM_ReferenceSnapshot_schema_v0_1.json",
+      "inspectedHead": "ce4b186ba5ff443f98197e247f9491cdba1190c7",
+      "rawSha256": "2598fc43d33aeddeb314f0e95acb73c00db5b59994f60dccba32f5a52236c0b1",
+      "byteLength": 1829,
+      "sameBytesAtFrozenProfileCommit": true,
+      "frozenProfileCommit": "92b3c462058a7d1d483225091a84326702d82c32",
+      "matchingCandidatePaths": [],
+      "status": "EXPLANATORY_SOURCE_PIN_NOT_ADOPTION"
+    },
+    "si_bindings": {
+      "repository": "samovers/OFARM2",
+      "path": "kernel/profiles/si_ffs/si_bindings.py",
+      "inspectedHead": "ce4b186ba5ff443f98197e247f9491cdba1190c7",
+      "rawSha256": "a3ca2983caaed886389f7a0ea34b484a0e7d80d3b591b2180a37c28bba371c0f",
+      "byteLength": 18911,
+      "sameBytesAtFrozenProfileCommit": true,
+      "frozenProfileCommit": "92b3c462058a7d1d483225091a84326702d82c32",
+      "matchingCandidatePaths": [],
+      "status": "EXPLANATORY_SOURCE_PIN_NOT_ADOPTION"
+    },
+    "query": {
+      "repository": "samovers/OFARM2",
+      "path": "profile_si_ffs/views/OFARM_QuerySpecification_si_ffs_spray_register_passportview_v0_1.json",
+      "inspectedHead": "ce4b186ba5ff443f98197e247f9491cdba1190c7",
+      "rawSha256": "319f2be094efd651e634ee831cc0638e19a73e8d7fbb39aeeddb3dcfa84e3b8b",
+      "byteLength": 4267,
+      "sameBytesAtFrozenProfileCommit": true,
+      "frozenProfileCommit": "92b3c462058a7d1d483225091a84326702d82c32",
+      "matchingCandidatePaths": [],
+      "status": "EXPLANATORY_SOURCE_PIN_NOT_ADOPTION"
+    },
+    "party_selected": {
+      "candidatePath": "source-contracts/Party.schema.json",
+      "schemaId": "https://ofarm.dev/schema/party/v0.1",
+      "rawSha256": "3eebc6af3ff790fd0e5df8af310f3d91c55c0c365bb4571ae33fcaa88b535a0f",
+      "selected": true,
+      "workspacePath": "plans/domain-contract-verifier-20261021/construction-01/domain-owner/consumer-implementation-01-20261025/candidate/source-contracts/Party.schema.json",
+      "status": "EXISTING_SELECTED_SCHEMA_NOT_C17_USE_ADOPTION"
+    },
+    "equipment": {
+      "candidatePath": "components/revision-02/sources/OFARM2/92b3c462058a/contracts/core/OFARM_EquipmentIdentityPayload_schema_v0_1.json",
+      "schemaId": "https://ofarm.dev/schema/equipmentidentitypayload/v0.1",
+      "rawSha256": "c65758044ee68b0559c0cc2c62c96a57491057874c39ff9471feda0f83f396d7",
+      "selected": true,
+      "workspacePath": "plans/domain-contract-verifier-20261021/construction-01/domain-owner/consumer-implementation-01-20261025/candidate/components/revision-02/sources/OFARM2/92b3c462058a/contracts/core/OFARM_EquipmentIdentityPayload_schema_v0_1.json",
+      "status": "EXISTING_SELECTED_SCHEMA_NOT_C17_USE_ADOPTION"
+    },
+    "execution": {
+      "candidatePath": "components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/agronomic/OFARM_ExecutionRecordPayload_schema_v0_1.json",
+      "schemaId": "https://ofarm.dev/schema/executionrecordpayload/v0.1",
+      "rawSha256": "ca62f01d056794ee588d55c3f5df652fc039124b76af5631d417714bc7059ff0",
+      "selected": true,
+      "workspacePath": "plans/domain-contract-verifier-20261021/construction-01/domain-owner/consumer-implementation-01-20261025/candidate/components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/agronomic/OFARM_ExecutionRecordPayload_schema_v0_1.json",
+      "status": "EXISTING_SELECTED_SCHEMA_NOT_C17_USE_ADOPTION"
+    },
+    "identity_binding": {
+      "candidatePath": "components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/agronomic/OFARM_AgronomicIdentityBinding_schema_v0_1.json",
+      "schemaId": "https://ofarm.dev/schema/agronomicidentitybinding/v0.1",
+      "rawSha256": "3bdbc7137df159e747f473cbf7472c53904b7534292929c9db2f74d0c91c0908",
+      "selected": true,
+      "workspacePath": "plans/domain-contract-verifier-20261021/construction-01/domain-owner/consumer-implementation-01-20261025/candidate/components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/agronomic/OFARM_AgronomicIdentityBinding_schema_v0_1.json",
+      "status": "EXISTING_SELECTED_SCHEMA_NOT_C17_USE_ADOPTION"
+    },
+    "observation_context": {
+      "candidatePath": "components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/agronomic/OFARM_AgronomicObservationContext_schema_v0_1.json",
+      "schemaId": "https://ofarm.dev/schema/agronomicobservationcontext/v0.1",
+      "rawSha256": "9b7919083305f7fa3739580f9a8cd2b63ec7938c4cf5a75249ea32f991556ebe",
+      "selected": true,
+      "workspacePath": "plans/domain-contract-verifier-20261021/construction-01/domain-owner/consumer-implementation-01-20261025/candidate/components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/agronomic/OFARM_AgronomicObservationContext_schema_v0_1.json",
+      "status": "EXISTING_SELECTED_SCHEMA_NOT_C17_USE_ADOPTION"
+    },
+    "partial_extent": {
+      "candidatePath": "components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/agronomic/OFARM_PartialExtent_schema_v0_1.json",
+      "schemaId": "https://ofarm.dev/schema/partialextent/v0.1",
+      "rawSha256": "ac0710a29c1b95656fcf7edd2f31fd77d01d288326245845400d1d8a713c16c7",
+      "selected": true,
+      "workspacePath": "plans/domain-contract-verifier-20261021/construction-01/domain-owner/consumer-implementation-01-20261025/candidate/components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/agronomic/OFARM_PartialExtent_schema_v0_1.json",
+      "status": "EXISTING_SELECTED_SCHEMA_NOT_C17_USE_ADOPTION"
+    },
+    "event": {
+      "candidatePath": "components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/event_ingress/OFARM_SemanticEventEnvelope_schema_v0_1.json",
+      "schemaId": "https://ofarm.dev/schema/semanticeventenvelope/v0.1",
+      "rawSha256": "75662a6c4952a62b7e8f8e9de99c23c98899c692914a98ba4b752873f48bd1a4",
+      "selected": true,
+      "workspacePath": "plans/domain-contract-verifier-20261021/construction-01/domain-owner/consumer-implementation-01-20261025/candidate/components/revision-02/sources/OFARM/389a8f6b6bb2/03_machine_contracts/schemas/event_ingress/OFARM_SemanticEventEnvelope_schema_v0_1.json",
+      "status": "EXISTING_SELECTED_SCHEMA_NOT_C17_USE_ADOPTION"
+    }
+  },
+  "supportedUseTypes": [
+    "SURFACE_AREA"
+  ],
+  "otherRepresentedUseTypes": "UNSUPPORTED_PROFILE_USE_REMAINS_INDETERMINATE",
+  "requiredClaimBodyFields": [
+    "form",
+    "profile",
+    "record",
+    "useType",
+    "requirementsRevision",
+    "allegedOutcome",
+    "lawfulUseAlleged"
+  ],
+  "claimConstants": {
+    "form": "RECORD_COMPLETENESS",
+    "profile": "profile:si.ffs.recordkeeping.v0_1",
+    "lawfulUseAlleged": false
+  },
+  "perUseInterpretationSchema": "per-use-source-interpretation.schema.json",
+  "sourceSelectionRule": [
+    "Independently select this exact rule and one exact per-use interpretation through the existing selectorMapping/catalog. Require recordBinding, requirementsBinding, scope and use-time links to match the selected originals and C17 allegation. No claim field supplies expected source facts.",
+    "Every read addresses an independently selected original JSON object using an immutable binding and RFC6901 pointer. Compare catalog raw hash/value digest and actual original IDs/refs/roles; aliases cannot manufacture revisionRef.",
+    "Empty reads means missing selection. Missing original bytes means unresolved source. Only an available selected original plus a checked exact pointer can establish field absence. Schema-valid wrong links or contradictory available originals are failures, never missing.",
+    "The existing evidence-use interface may pin rule/use/original evidence and compare required positions. Its conditional pass does not authenticate producer, eligibility or policy adoption. This local construction adoption establishes no external authority."
+  ],
+  "fieldRules": [
+    {
+      "field": "productName",
+      "requirement": "ALWAYS",
+      "sourceClauses": [
+        "annex:product",
+        "profile:REGSR"
+      ],
+      "originalRoutes": [
+        {
+          "role": "PRODUCT_BINDING",
+          "carrier": "AgronomicIdentityBinding",
+          "pointerPattern": "/bindingValue/capturedLabel"
+        }
+      ],
+      "consumerMeaning": [
+        "Nonempty recorded product name from a selected CROP_PROTECTION_PRODUCT binding linked by the execution agronomicIdentityBindingRefs. A display label does not establish product identity."
+      ]
+    },
+    {
+      "field": "productAuthorization",
+      "requirement": "ALWAYS",
+      "sourceClauses": [
+        "annex:product",
+        "profile:REGSR"
+      ],
+      "originalRoutes": [
+        {
+          "role": "PRODUCT_BINDING",
+          "carrier": "AgronomicIdentityBinding",
+          "pointerPattern": "/bindingValue"
+        },
+        {
+          "role": "PRODUCT_DECISION_SOURCE",
+          "carrier": "ORIGINAL_JSON",
+          "pointerPattern": "{selected decision object pointer}"
+        }
+      ],
+      "consumerMeaning": [
+        "Select registrationRef or authorisationRef as the decision-number field. Preserve its original effectivePeriod and separately selected original decision issued/validUntil fields; never substitute externalScheme validity for binding validity.",
+        "Require product binding role, localSubject product link, SI:UVHVVR-FFS-REG scheme meaning and exact selected decision identity/validity. Do not evaluate whether the use was currently lawful."
+      ]
+    },
+    {
+      "field": "useDate",
+      "requirement": "ALWAYS",
+      "sourceClauses": [
+        "annex:time"
+      ],
+      "originalRoutes": [
+        {
+          "role": "EXECUTION",
+          "carrier": "ExecutionRecordPayload",
+          "pointerPattern": "/effectiveTimeInterval"
+        },
+        {
+          "role": "EVENT",
+          "carrier": "SemanticEventEnvelope",
+          "pointerPattern": "/timeSemantics/eventTime"
+        }
+      ],
+      "consumerMeaning": [
+        "Default actual-use route is execution start under selected EXECUTION_INTERVAL meaning. An observed interval or eventTime needs explicit linkageBasis identifying it as this execution start. Planned, prescription, record, capture and unknown time are not substitutes.",
+        "Read the date from the original timestamp using its known offset. Validate calendar/time syntax with the existing consumer validator; unknown local offset and date-only/unsupported conversion remain unresolved."
+      ]
+    },
+    {
+      "field": "startHour",
+      "requirement": "CONDITIONAL:startHour",
+      "sourceClauses": [
+        "annex:footnote4",
+        "fields:D.3"
+      ],
+      "originalRoutes": [
+        {
+          "role": "EXECUTION",
+          "carrier": "ExecutionRecordPayload",
+          "pointerPattern": "/effectiveTimeInterval/start"
+        },
+        {
+          "role": "EVENT",
+          "carrier": "SemanticEventEnvelope",
+          "pointerPattern": "/timeSemantics/eventTime"
+        }
+      ],
+      "consumerMeaning": [
+        "Same actual-use instant and linkage as useDate. Preserve the source offset and lexical text. Correctly sourced hour satisfies completeness irrespective of unknown relevance.",
+        "Product time restrictions and particular-use context are independent example bases, not an exhaustive relevance test. Omission requires an explicit selected NOT_REQUIRED interpretation covering this use, not absence of parser fields."
+      ]
+    },
+    {
+      "field": "dose",
+      "requirement": "ALWAYS",
+      "sourceClauses": [
+        "annex:dose and footnote1",
+        "binding_profile:quantityAndUnitPolicy"
+      ],
+      "originalRoutes": [
+        {
+          "role": "EXECUTION",
+          "carrier": "ExecutionRecordPayload",
+          "pointerPattern": "/actualQuantityParameters/{index}"
+        }
+      ],
+      "consumerMeaning": [
+        "Select exactly the actual product quantity: parameterRole DOSE or RATE with selected interpretation, materialRole PRODUCT, materialRef linked to the selected product. Carrier/water/active-substance/label-limit values do not substitute.",
+        "Default meaning is kilograms or litres of product per hectare. COMPOUND_PER_HECTARE requires a selected unit/quantity-kind definition identifying that ratio; SPLIT_PER_HECTARE requires product amount and explicit basisQuantityKindRef/basisUnitRef/basisValue=1 hectare. Preserve reportedValue/reportedUnitLabel separately from value/normalizedValue.",
+        "Finite original quantity, role/basis and qualifications are checked. No advisory min/max becomes a product limit. Unit adjustments outside the fixed supported meanings remain unresolved pending a separately reviewed finite rule; their mere presence is not a contradiction."
+      ]
+    },
+    {
+      "field": "location",
+      "requirement": "ALWAYS",
+      "sourceClauses": [
+        "annex:location",
+        "profile:GERK"
+      ],
+      "originalRoutes": [
+        {
+          "role": "EXECUTION",
+          "carrier": "ExecutionRecordPayload",
+          "pointerPattern": "/executionExtent/targetScope"
+        },
+        {
+          "role": "LOCATION_BINDING",
+          "carrier": "AgronomicIdentityBinding",
+          "pointerPattern": "/bindingValue"
+        },
+        {
+          "role": "LOCATION_IDENTITY",
+          "carrier": "ORIGINAL_JSON",
+          "pointerPattern": "{selected identifier object pointer}"
+        },
+        {
+          "role": "ALTERNATIVE_LOCATION",
+          "carrier": "ORIGINAL_JSON",
+          "pointerPattern": "{selected Article1(2) source pointer}"
+        }
+      ],
+      "consumerMeaning": [
+        "AVAILABLE IACS identification requires the selected GERK/IACS unit linked to this treated target. UNAVAILABLE permits only an independently selected Article1(2) alternative interpretation/source. Unknown availability cannot silently choose an alternative.",
+        "Selected source/schema/role/scope/version and exact original identifier must match. An identification locator or accepted geometry is not inferred from label/ref equality."
+      ]
+    },
+    {
+      "field": "treatedFraction",
+      "requirement": "CONDITIONAL:treatedFraction",
+      "sourceClauses": [
+        "annex:footnote2",
+        "fields:PartialExtent"
+      ],
+      "originalRoutes": [
+        {
+          "role": "EXECUTION",
+          "carrier": "ExecutionRecordPayload",
+          "pointerPattern": "/executionExtent"
+        },
+        {
+          "role": "PARTIAL_EXTENT",
+          "carrier": "PartialExtent",
+          "pointerPattern": ""
+        }
+      ],
+      "consumerMeaning": [
+        "Preserve extentClass and explicit selected extentRef. PARTIAL_TARGET_SCOPE requires its selected PartialExtent, exact parentScope, temporal applicability and original geometryBasis. Do not replace treated fraction with total parcel/holding area.",
+        "Geometric acceptance and physical truth remain separate; unidentified/unsupported fraction meaning is unresolved. A complete source-defined fraction may satisfy the conditional field without deciding that omission would be allowed."
+      ]
+    },
+    {
+      "field": "treatedArea",
+      "requirement": "ALWAYS",
+      "sourceClauses": [
+        "annex:size and footnote3"
+      ],
+      "originalRoutes": [
+        {
+          "role": "EXECUTION",
+          "carrier": "ExecutionRecordPayload",
+          "pointerPattern": "/executionExtent/area"
+        }
+      ],
+      "consumerMeaning": [
+        "Read actual treated value, quantityKindRef, unitRef and qualifier. Default is hectares, with selected unit meaning. Positive/zero/estimated qualifiers are preserved as recorded facts; no geometry acceptance is created.",
+        "Unit adjustments outside the fixed hectare meaning remain unresolved pending a separately reviewed finite rule. No whole-parcel size or geometry-derived area is invented."
+      ]
+    },
+    {
+      "field": "cropSituation",
+      "requirement": "ALWAYS_WITH_CONDITIONAL_EPPO",
+      "sourceClauses": [
+        "annex:crop and footnote5",
+        "routing-addendum:crop route"
+      ],
+      "originalRoutes": [
+        {
+          "role": "OBSERVATION_CONTEXT",
+          "carrier": "AgronomicObservationContext",
+          "pointerPattern": "/cropBindings/{index}"
+        },
+        {
+          "role": "CROP_BINDING",
+          "carrier": "AgronomicIdentityBinding",
+          "pointerPattern": "/bindingValue"
+        }
+      ],
+      "consumerMeaning": [
+        "Record crop or situation from the exact use/subject/time-linked context, or execution-linked CROP_SPECIES binding. REGSR authorizedCrops is not the observed crop.",
+        "When EPPO applies, require exact selected EPPO scheme/code/version and source binding status; unresolved/provisional/missing-code source is not an exact EPPO binding. When EPPO is explicitly not applicable, retain the original crop/situation text. Do not infer accepted promotion from VERIFIED alone; preserve promotionBoundary."
+      ]
+    },
+    {
+      "field": "growthStage",
+      "requirement": "CONDITIONAL:growthStage",
+      "sourceClauses": [
+        "annex:footnote7",
+        "binding_profile:bindingRequirements/4"
+      ],
+      "originalRoutes": [
+        {
+          "role": "OBSERVATION_CONTEXT",
+          "carrier": "AgronomicObservationContext",
+          "pointerPattern": "/phenologyStateBinding"
+        }
+      ],
+      "consumerMeaning": [
+        "Require exact selected BBCH scheme/code/version, binding role/status, same use/subject and original phenomenonTime linkage. Code presence without those links does not satisfy the field.",
+        "Correctly sourced stage satisfies completeness irrespective of unknown relevance. Product restrictions and context are examples; REQUIRED_WHEN_PRESENT is not permission to omit."
+      ]
+    },
+    {
+      "field": "professionalUserName",
+      "requirement": "ALWAYS",
+      "sourceClauses": [
+        "fields:B.44b3",
+        "onboarding:person roles"
+      ],
+      "originalRoutes": [
+        {
+          "role": "ADDRESS_INTERPRETATION",
+          "carrier": "SIAddressInterpretation",
+          "pointerPattern": "/sourcePersonText"
+        },
+        {
+          "role": "SOURCE_PERSON_JSON",
+          "carrier": "ORIGINAL_JSON",
+          "pointerPattern": "{selected source-person name pointer}"
+        }
+      ],
+      "consumerMeaning": [
+        "Use the selected source-person literal name and exact original JSON copy/link checks. Party.displayName is not automatically a personal name. Select the professional user through the explicit personJoin rule and execution actor/operator role. Holder, capturer and contractor are not implicitly that user."
+      ]
+    },
+    {
+      "field": "professionalUserAddress",
+      "requirement": "ALWAYS",
+      "sourceClauses": [
+        "fields:B.44b3",
+        "address-proposal"
+      ],
+      "originalRoutes": [
+        {
+          "role": "ADDRESS_INTERPRETATION",
+          "carrier": "SIAddressInterpretation",
+          "pointerPattern": "/addressText"
+        },
+        {
+          "role": "SOURCE_PERSON_JSON",
+          "carrier": "ORIGINAL_JSON",
+          "pointerPattern": "{selected source-person address pointer}"
+        },
+        {
+          "role": "ADDRESS_EVIDENCE",
+          "carrier": "EvidenceRecord",
+          "pointerPattern": "/interpretation/structuredRef"
+        }
+      ],
+      "consumerMeaning": [
+        "Reuse the sealed address carrier meaning and validate exact independently selected interpretation revision, EvidenceRecord links, original JSON asset hash metadata and exact strings/pointers. Do not reserialize JSON to simulate raw bytes.",
+        "A document locator, unsupported extraction method or absent original is unresolved, not proof that the record omits an address. Exact source-person join and applicability basis are required; source date/capture/extraction time is not address validity."
+      ]
+    },
+    {
+      "field": "holdingOrLegalIdentifier",
+      "requirement": "ALWAYS_ALTERNATIVE",
+      "sourceClauses": [
+        "fields:B.44b3"
+      ],
+      "originalRoutes": [
+        {
+          "role": "HOLDING_OR_LEGAL_IDENTITY",
+          "carrier": "ORIGINAL_JSON",
+          "pointerPattern": "{selected holding/legal-person identifier object pointer}"
+        },
+        {
+          "role": "HOLDING_OR_LEGAL_PARTY",
+          "carrier": "Party",
+          "pointerPattern": "/registeredIdentifiers/{index}"
+        }
+      ],
+      "consumerMeaning": [
+        "Require exactly selected SI:KMG-MID holding identifier or selected legal-person tax identifier meaning, with original value/scheme and use-to-holding/legal-person link. Preserve which alternative is used; neither professional-user Party nor generic tax-like text supplies the holding link."
+      ]
+    },
+    {
+      "field": "trainingCard",
+      "requirement": "ALWAYS",
+      "sourceClauses": [
+        "fields:B.44b3",
+        "profile:SI:FFS-IZKAZNICA"
+      ],
+      "originalRoutes": [
+        {
+          "role": "PROFESSIONAL_USER_PARTY",
+          "carrier": "Party",
+          "pointerPattern": "/registeredIdentifiers/{index}"
+        },
+        {
+          "role": "TRAINING_SOURCE",
+          "carrier": "ORIGINAL_JSON",
+          "pointerPattern": "{selected source-card identifier object pointer}"
+        }
+      ],
+      "consumerMeaning": [
+        "Require nonempty card number under exact selected SI:FFS-IZKAZNICA meaning, belonging to the selected professional user. Captured card evidence is recordkeeping evidence; do not infer authentication, qualification currentness or delegated authority."
+      ]
+    },
+    {
+      "field": "equipment",
+      "requirement": "SUPPLIED_OR_CONDITIONAL:equipment",
+      "sourceClauses": [
+        "R33",
+        "fields:C",
+        "profile:SI:FFS-NAPRAVE"
+      ],
+      "originalRoutes": [
+        {
+          "role": "EXECUTION",
+          "carrier": "ExecutionRecordPayload",
+          "pointerPattern": "/equipment"
+        },
+        {
+          "role": "EQUIPMENT_SOURCE",
+          "carrier": "ORIGINAL_JSON",
+          "pointerPattern": "{selected equipment/inspection source pointer}"
+        }
+      ],
+      "consumerMeaning": [
+        "Preserve and validate supplied/applicable equipment refs and separately selected inspection evidence. Match the physical equipment identity and selected inspection sticker/validity fields according to the original source.",
+        "R33 requires preservation of equipment evidence; it does not make equipment or a current-inspection assertion universally mandatory. No supplied equipment and UNKNOWN applicability remains explicit unresolved. Known NOT_REQUIRED permits omission. Supplied equipment and evidence cannot be silently ignored."
+      ]
+    }
+  ],
+  "conditionalMatrix": [
+    {
+      "fieldState": "PRESENT_VALID_FOR_SELECTED_USE",
+      "requirement": "ANY_NONCONFLICTING",
+      "completeness": "SATISFIED",
+      "note": "Retain unknown relevance as unknown; a supplied valid field satisfies either requirement branch."
+    },
+    {
+      "fieldState": "AVAILABLE_ORIGINAL_FIELD_ABSENT",
+      "requirement": "REQUIRED",
+      "completeness": "MISSING_REQUIRED"
+    },
+    {
+      "fieldState": "AVAILABLE_ORIGINAL_FIELD_ABSENT",
+      "requirement": "NOT_REQUIRED",
+      "completeness": "SATISFIED_EXCLUSION"
+    },
+    {
+      "fieldState": "AVAILABLE_ORIGINAL_FIELD_ABSENT",
+      "requirement": "UNKNOWN_OR_REVIEW_OR_SOURCE_UNAVAILABLE",
+      "completeness": "UNRESOLVED"
+    },
+    {
+      "fieldState": "ORIGINAL_UNAVAILABLE_OR_UNSUPPORTED_INTERPRETATION",
+      "requirement": "ANY",
+      "completeness": "UNRESOLVED"
+    },
+    {
+      "fieldState": "CONTRADICTORY_SOURCE_OR_LINK",
+      "requirement": "ANY",
+      "completeness": "CONTRADICTORY"
+    }
+  ],
+  "relevanceRule": [
+    "Start-hour and stage relevance interpretations require independently selected original product-restriction and contextual-use bases, with exact record/product/crop/use/time links. The examples in Annex footnotes4/7 are not exhaustive.",
+    "A positive applicable restriction/context basis establishes REQUIRED under this generic interpretation. NOT_REQUIRED must be an explicit per-use interpretation supported by selected originals and covering contextual relevance; it cannot be computed merely because the parser omits restriction fields, both examples are absent, or a fixture says false.",
+    "UNKNOWN, REVIEW_REQUIRED, SOURCE_UNAVAILABLE and CONFLICTED are distinct source interpretation states. CONFLICTED cannot be swallowed by a present field or transformed to an exclusion."
+  ],
+  "personJoinRule": {
+    "method": "EXACT_IDENTIFIER_SCHEME_VALUE",
+    "meaning": "Conditional source-record join under an independently selected identifier meaning; no global person identity or live authority",
+    "requirements": [
+      "The raw JSON source-person section containing the selected name/address has a separately selected stable identifier. Compare its exact scheme/value with one exact professional-user Party registeredIdentifiers entry.",
+      "Require independently selected scheme meaning (including issuer/namespace and applicable identifier uniqueness interpretation) and source-person-section/use applicability bases. Party registeredIdentifiers has no issuer field; never invent one.",
+      "The same exact selected Party must be the independently interpreted execution professional-user role. actorPartyRef, operatorPartyRef and holder role are distinct; HOLDER may be used only when this same explicit identifier join establishes the selected record relationship.",
+      "Missing identifier/meaning/section/temporal-use basis remains unresolved. Display-name equality, capturer equality, ref presence or a pass Boolean does not establish the join."
+    ]
+  },
+  "aggregation": [
+    "Keep source-integrity/link contradictions separate from observed record completeness. Any available mandatory field absence establishes INCOMPLETE_FOR_RECORDKEEPING even while other fields remain unresolved; retain all unresolved reasons.",
+    "COMPLETE_FOR_RECORDKEEPING requires every required group satisfied or a supported conditional exclusion, supported surface-area use, exact source/role/unit/time/subject joins and no unresolved required comparison or contradiction.",
+    "Otherwise conditional outcome is INDETERMINATE. Compare computed outcome with allegedOutcome last. Never report source authority, current lawful use, domain admission, aggregate C3 completion or public readiness from this result."
+  ],
+  "liveC4": "GATED",
+  "publication": "GATED",
+  "reviewStatus": "DRAFT_PENDING_INDEPENDENT_REVIEW",
+  "sourceMeaningSchema": "source-meaning.schema.json",
+  "finiteSourceMeaningRules": {
+    "common": "Recognize only the named source-meaning schema kind; decision basis reads must address its root. Check sourceMeaningId against its selected binding.ref and every immutable binding against the original catalog. For per-use kinds, recordBinding and exact scope must match the selected record/interpretation; start/end/timeBasis must equal the actual-use interval selected from original execution (or an independently linked observed route). Missing/ambiguous/malformed/unsupported bases stay unresolved, and contradictory available links are retained. A /notes pointer or matching display label cannot determine any branch.",
+    "USE_CLASSIFICATION": "The per-use useType must equal this original classification. Its basis originals must be selected. Only SURFACE_AREA is implemented; other/unknown use remains explicitly unsupported/unresolved, not defaulted from an action or REGSR useCategory.",
+    "FIELD_APPLICABILITY": "field must match its conditionalRequirements key. For startHour/growthStage, productBinding must equal the selected product; contextBindings and each assessment basis must resolve exactly. Compute REQUIRED if either assessment concludes REQUIRES_FIELD. Compute NOT_REQUIRED only if both conclude DOES_NOT_REQUIRE_FIELD and contextCoverage is COMPLETE_FOR_SELECTED_USE. This complete contextual interpretation covers relevance beyond the product example; missing parser fields are not an assessment. A CONFLICTED assessment dominates; REVIEW_REQUIRED remains review; otherwise UNKNOWN. Compare the per-use disposition to this computed interpretation, never accept its text alone. The selected original is a normative per-use interpretation for construction, not proof that live restrictions have been correctly interpreted.",
+    "IACS_AVAILABILITY": "targetScope must equal original executionExtent.targetScope. Read availability from the matching typed original and compare it to the selected per-use disposition. AVAILABLE accepts only matching LOCATION_IDENTIFICATION method IACS_GERK; UNAVAILABLE permits only ARTICLE_1_2. Unknown does not establish either fallback.",
+    "UNIT_MEANING": "Match actual quantityKindRef/unitRef to the selected original. COMPOUND_PER_HECTARE accepts only KILOGRAM_PER_HECTARE or LITRE_PER_HECTARE consistent with numeratorMeaning. SPLIT_PER_HECTARE requires KILOGRAM or LITRE numerator plus HECTARE denominator meanings, original basisValue exactly 1, and denominatorMeaning ONE_HECTARE. TreatedArea HECTARES accepts only HECTARE with AREA/NONE. Exact unit/quantity-kind references and scheme/version must be present. No arbitrary dimensional match or adjustment is implemented; alternative unit adjustments remain unresolved pending a separately defined finite conversion rule.",
+    "IDENTIFIER_SCHEME_MEANING": "Match original registered identifier scheme exactly. Require explicit issuer namespace/version and identifierKind. Person joins permit PERSON_IDENTIFIER or PROFESSIONAL_USER_TRAINING_CARD only with SINGLE_PERSON_IN_ISSUER_NAMESPACE. Holding/legal alternatives require their own corresponding kind and scope. Exact scheme/value comparison is conditional source-record identity under that separately selected meaning; no source authentication or live personal identity is asserted.",
+    "PERSON_USE_LINK": "Require APPLIES_TO_SELECTED_USE; exact professionalUserBinding, addressInterpretationBinding and sourceAssetBinding; source person pointer must locate a personSection conforming to the fixed source schema, containing the literal selected name/address and identifier. sourceIdentifierPointer must be that section pointer plus /identifier; partyIdentifierPointer must identify the selected professionalUser Party registeredIdentifiers member. identifierSchemeBinding must select the matching IDENTIFIER_SCHEME_MEANING. Compare exact scheme/value; compare executionPartyField original ref to the same Party. Check all per-use time/scope links and original basis bindings. A method label, arbitrary issuer field, or name equality alone is insufficient. Unknown applicability stays unresolved; contradiction remains a finding.",
+    "PRODUCT_DECISION_RECORD": "productBinding must equal the selected product identity binding. Match decisionNumber to the explicitly selected registrationRef/authorisationRef and productName to capturedLabel, preserve issued/validUntil and original binding effectivePeriod separately. Validity date conversion requires explicit selected time meaning; do not assert current legal authorization.",
+    "LOCATION_IDENTIFICATION": "Match targetScope and per-use links. Read identifier/scheme from this selected original and compare to the chosen original GERK/alternative identifier evidence. IACS_GERK requires SI:GERK scheme meaning; ARTICLE_1_2 is conditional interpretation of the selected alternative basis, not geometry acceptance.",
+    "HOLDING_LEGAL_PERSON_LINK": "ownerBinding identifies the selected holding/legal-person original, identifierPointer locates its original identifier; identifierSchemeBinding selects the appropriate exact scheme meaning. recordAnchorScope must be an exact member of original execution.anchorScopes (or exact execution subject if corresponding); never infer holding from the professional-user name.",
+    "EQUIPMENT_USE_EVIDENCE": "equipmentRef must equal original execution.equipment.equipmentRef for this use. Preserve and compare selected sticker/validUntil fields with their original basis. Presence does not assert the inspection is current at use time; missing evidence when required is unresolved if its original is unavailable."
+  }
+}

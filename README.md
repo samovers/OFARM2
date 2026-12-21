@@ -45,6 +45,7 @@ kernel/           production trust/storage foundation plus the quarantined legac
                   see kernel/README.md before changing runtime composition
 deployment/       external PostgreSQL provisioning, immutable tenant/audit migrations, and read-only readiness
 conformance/      package checks, pinned complete-suite runner, fixtures, and evidence
+tools/draft_execution/  offline build and fictional diagnostic for Apple silicon Macs
 reference/        read-only law, RFC, research, and companion sources
 ```
 
