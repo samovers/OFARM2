@@ -1,0 +1,8 @@
+{
+  "manifestRawSha256": "8de8b7dfa7bfd96b7e2127fd7d4c35d2f05d8b6b439047cf45ddd9becfa2bcff",
+  "dependencySelectionRawSha256": "ffc862cdc222cd7be22094b4b359ff78f7043c65056d6f4835ccb02e4428ae6a",
+  "members": 283,
+  "ownerTransportSha256": "9391636811e294e7d7816fe6eef9f18c6f7fc68ce31f1f62791401e450d8bf16",
+  "scope": "Incomplete draft diagnostics only; source-use admission, live C4 and publication remain unresolved.",
+  "locationEnvironmentVariable": "SPRAY_DRAFT_VERIFIER"
+}
