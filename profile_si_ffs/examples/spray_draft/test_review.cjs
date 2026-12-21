@@ -120,9 +120,14 @@ async function changedZone({ page, base, a, waitFor, original, workingEntry }) {
   assert.ok(!changes.some(s => s.startsWith('Finish:')));
 }
 
+function unavailableReport(a) {
+  // The verifier can fail before it has a report or checker identity to return.
+  return { ...a, verification: { state: 'UNAVAILABLE', message: 'Test checker unavailable',
+    error: 'Temporary test failure', completeClaim: false, liveC4: 'NOT_EVALUATED', publication: 'BLOCKED', findings: [] } };
+}
+
 async function lateRetry({ page, base, a, b, waitFor, original, browserEntry }) {
-  const unavailable = { ...a, verification: { ...a.verification, state: 'UNAVAILABLE', message: 'Test checker unavailable',
-    error: 'Temporary test failure', findings: [], counts: null } };
+  const unavailable = unavailableReport(a);
   const url = verifyUrl(base, a);
   await page.route(url, route => route.fulfill({ json: unavailable }));
   await restore(page, base, [unavailable, b]);
@@ -154,13 +159,148 @@ async function lateRetry({ page, base, a, b, waitFor, original, browserEntry }) 
   assert.equal(await page.locator('#verifier-findings tr').count(), 49);
 }
 
+async function heldRequest(page, url) {
+  let arrive;
+  const received = new Promise(resolve => { arrive = resolve; });
+  // Keep interception active until both delayed replies have been delivered.
+  await page.route(url, route => {
+    if (!arrive) return route.continue();
+    arrive(route);
+    arrive = null;
+  });
+  return { received };
+}
+
+async function repeatedHour({ browser, page, base, a, waitFor, original, workingEntry, errors }) {
+  const event = { start: '2026-10-25T00:30:00.000Z', end: '2026-10-25T03:30:00.000Z',
+    startLocal: '2026-10-25T00:30', endLocal: '2026-10-25T03:30', timeZone: 'UTC' };
+  const submission = await fetch(base + '/api/drafts', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...a.capture, draftId: randomUUID(), event }) });
+  assert.equal(submission.status, 200);
+  const parent = await submission.json();
+  await restore(page, base, [parent]);
+  await select(page, parent); await page.click('#edit'); await page.fill('#start', '2026-10-25T01:30');
+  const edited = { ...event, start: '2026-10-25T01:30:00.000Z', startLocal: '2026-10-25T01:30' };
+  await waitFor(async () => (await workingEntry(page))?.event?.start === edited.start, 'UTC correction was not stored');
+  const storageState = await page.context().storageState({ indexedDB: true });
+  for (const changeFinish of [false, true]) {
+    const moved = await browser.newContext({ storageState, timezoneId: 'Europe/Ljubljana', serviceWorkers: 'block' });
+    try {
+      const reopened = await moved.newPage();
+      reopened.on('pageerror', error => errors.push(error.message));
+      await reopened.goto(base);
+      await waitFor(async () => await reopened.inputValue('#start') === '2026-10-25T02:30', 'Repeated local hour was not displayed');
+      if (changeFinish) {
+        let prompted = false;
+        reopened.once('dialog', async dialog => { prompted = true; await dialog.dismiss(); });
+        await reopened.click('#new-record');
+        assert.equal(prompted, true, 'An instant-only correction must count as unfinished work');
+        assert.deepEqual((await workingEntry(reopened)).event, edited);
+        await reopened.fill('#end', '2026-10-25T04:45');
+        await waitFor(async () => (await workingEntry(reopened))?.event?.end === '2026-10-25T03:45:00.000Z', 'New finish was not stored');
+      }
+      await reopened.click('#save');
+      await waitFor(async () => (await original(reopened)).draftId !== parent.capture.draftId, 'Corrected copy was not saved');
+      const saved = await original(reopened);
+      assert.equal(saved.event.start, edited.start, 'The repeated clock time lost the edited UTC instant');
+      if (changeFinish) {
+        assert.equal(saved.event.end, '2026-10-25T03:45:00.000Z');
+        assert.equal(saved.event.timeZone, 'Europe/Ljubljana');
+      } else {
+        assert.deepEqual(saved.event, edited);
+        const changes = await reopened.locator('#review-correction li').allTextContents();
+        assert.equal(changes.length, 1);
+        assert.ok(changes[0].includes(event.start) && changes[0].includes(edited.start));
+      }
+    } finally { await moved.close(); }
+  }
+  const unchanged = await (await fetch(base + '/api/drafts/' + parent.capture.draftId)).json();
+  assert.equal(unchanged.originalText, parent.originalText);
+}
+
+async function lateAcknowledgement({ page, base, a, b, waitFor, original, browserEntry }, success) {
+  await restore(page, base, [a, b]);
+  await select(page, b);
+  await waitFor(() => page.locator('#acknowledge').isEnabled(), 'B did not finish loading');
+  await select(page, a);
+  await waitFor(() => page.locator('#acknowledge').isEnabled(), 'A did not finish loading');
+  const url = base + '/api/drafts/' + a.capture.draftId + '/review';
+  const pending = await heldRequest(page, url);
+  await page.click('#acknowledge');
+  const route = await pending.received;
+  await select(page, b);
+  const notice = await page.locator('#notice').textContent();
+  const finished = page.waitForResponse(url);
+  if (success) await route.fulfill({ response: await route.fetch() });
+  else await route.fulfill({ status: 503, json: { error: 'A review temporarily unavailable' } });
+  await (await finished).finished();
+  if (success) await waitFor(async () => Boolean((await browserEntry(page, a.capture.draftId)).response.reviewedAt), 'A acknowledgement was not stored');
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  assert.equal((await original(page)).draftId, b.capture.draftId, 'A review reply switched the screen away from B');
+  assert.equal(await page.locator('#notice').textContent(), notice);
+  assert.equal(await page.locator('#review-state').textContent(), 'Draft');
+  assert.equal((await browserEntry(page, b.capture.draftId)).response.reviewedAt, null);
+  await select(page, a);
+  assert.equal(await page.locator('#review-state').textContent(), success ? 'Reviewed draft' : 'Draft');
+  assert.equal(await page.locator('#acknowledge').isDisabled(), success);
+  if (!success) assert.ok((await page.locator('#review-help').textContent()).includes('A review temporarily unavailable'));
+}
+
+async function orderedReplies({ page, base, a, b, waitFor, original, browserEntry }, firstRequest, firstReply) {
+  const unavailable = unavailableReport(a);
+  await restore(page, base, [unavailable, b]);
+  await select(page, b);
+  await waitFor(() => page.locator('#acknowledge').isEnabled(), 'B did not become reviewable');
+  const urls = { check: verifyUrl(base, a), review: base + '/api/drafts/' + a.capture.draftId + '/review' };
+  await page.route(urls.check, route => route.fulfill({ json: unavailable }), { times: 1 });
+  await select(page, a);
+  await waitFor(async () => await page.locator('#verifier-message').textContent() === unavailable.verification.message, 'A did not become retryable');
+  await page.locator('#check-details > summary').click();
+  const held = { check: await heldRequest(page, urls.check), review: await heldRequest(page, urls.review) };
+  const other = kind => kind === 'review' ? 'check' : 'review';
+  const buttons = { review: '#acknowledge', check: '#recheck' }, routes = {};
+  for (const kind of [firstRequest, other(firstRequest)]) {
+    await page.click(buttons[kind]);
+    routes[kind] = await held[kind].received;
+  }
+  const confirmed = await (await routes.review.fetch()).json();
+  assert.ok(confirmed.reviewedAt);
+  assert.equal(a.reviewedAt, null);
+  const receipts = { review: { ...confirmed, verification: unavailable.verification }, check: a };
+  for (const kind of [firstReply, other(firstReply)]) {
+    await routes[kind].fulfill({ json: receipts[kind] });
+    await waitFor(async () => {
+      const { response } = await browserEntry(page, a.capture.draftId);
+      return kind === 'check' ? response.verification.state === 'REPORT_AVAILABLE' : response.reviewedAt === confirmed.reviewedAt;
+    }, 'Expected ' + kind + ' response was not stored for A');
+    if (kind === firstReply) await select(page, b);
+  }
+  const stored = await browserEntry(page, a.capture.draftId);
+  assert.equal(stored.response.reviewedAt, confirmed.reviewedAt, 'A verifier reply erased the confirmed acknowledgement');
+  assert.deepEqual(stored.response.verification, a.verification, 'A review reply replaced newer verifier findings');
+  assert.equal(stored.raw, a.originalText);
+  assert.equal(stored.response.gates.accepted, false);
+  assert.equal(stored.response.gates.payload, null);
+  assert.equal((await original(page)).draftId, b.capture.draftId);
+  await select(page, a);
+  assert.equal(await page.locator('#review-state').textContent(), 'Reviewed draft');
+  assert.equal(await page.locator('#acknowledge').isDisabled(), true);
+  assert.equal(await page.locator('#verifier-findings tr').count(), 49);
+}
+
 module.exports = async function runReviewCases(helpers) {
   const cases = [
     ['restored-findings-require-current-checker-and-original', restoredChecker],
     ['switch-correction-cancel-and-failed-write-preserve-work', switchCorrection],
     ['dose-only-correction-preserves-instants-across-device-zones', changedZone],
     ['late-verifier-retry-stays-with-requesting-draft', lateRetry],
+    ['repeated-clock-hour-keeps-the-edited-instant-and-zone', repeatedHour],
+    ['late-review-success-keeps-the-selected-draft', args => lateAcknowledgement(args, true)],
+    ['late-review-failure-keeps-the-selected-draft', args => lateAcknowledgement(args, false)],
   ];
+  for (const request of ['check', 'review']) for (const reply of ['check', 'review']) {
+    cases.push([request + '-requested-first-' + reply + '-replied-first', args => orderedReplies(args, request, reply)]);
+  }
   for (const [name, run] of cases) {
     const context = await helpers.browser.newContext({ timezoneId: 'UTC', serviceWorkers: 'block' });
     try {

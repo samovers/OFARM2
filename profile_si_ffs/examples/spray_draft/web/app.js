@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
-const state = { db: null, catalog: null, catalogSha: null, entries: [], selected: null, correcting: null, syncing: false, syncRequested: false, connected: false,
-  retryableIds: new Set(), retryTimer: null, retryDelay: 2000, restored: new Set(), rechecks: new Map() };
+const state = { db: null, catalog: null, catalogSha: null, entries: [], selected: null, correcting: null, workingEvent: null, syncing: false, syncRequested: false, connected: false,
+  retryableIds: new Set(), retryTimer: null, retryDelay: 2000, restored: new Set(), rechecks: new Map(), reviews: new Map() };
 const fields = ['job', 'example-evidence', 'product', 'dose', 'unit', 'liquid-kind', 'application-volume', 'volume-unit', 'parcel', 'crop', 'performer', 'method', 'treatment-target', 'start', 'end'];
 const fieldNames = ['Example job', 'Example evidence', 'Product', 'Dose', 'Dose unit', 'Liquid measured', 'Water or mixture per hectare', 'Liquid unit', 'Parcel', 'Crop', 'Who sprayed', 'Spraying method', 'Treatment target', 'Start', 'Finish'];
 const issueFields = { jobId: 'job', exampleEvidenceSetId: 'example-evidence', productId: 'product', dose: 'dose', unitId: 'unit',
@@ -59,6 +59,25 @@ function dbRequest(store, method, ...args) {
     transaction.onabort = () => reject(transaction.error || new Error('Browser storage was not saved.'));
   });
 }
+function updateSavedEntry(entry, changes) {
+  // All replies for this original share the same IndexedDB read/write transaction order.
+  return new Promise((resolve, reject) => {
+    const tx = state.db.transaction('outbox', 'readwrite');
+    const store = tx.objectStore('outbox'), read = store.get(entry.id);
+    let updated, failure;
+    read.onsuccess = () => {
+      try {
+        const saved = read.result;
+        if (!saved || saved.raw !== entry.raw || saved.sha256 !== entry.sha256)
+          throw new Error('The saved original changed. Reload this draft before continuing.');
+        updated = { ...saved, ...changes(saved) };
+        store.put(updated);
+      } catch (error) { failure = error; tx.abort(); }
+    };
+    tx.oncomplete = () => { Object.assign(entry, updated); resolve(); };
+    tx.onabort = () => reject(failure || tx.error || new Error('Browser storage was not saved.'));
+  });
+}
 async function request(path, options = {}) {
   let response, value;
   try {
@@ -101,21 +120,20 @@ function editTimes(event) {
   }
   return values;
 }
-function formEvent(values, link) {
-  const parent = originalFor(link);
-  const original = parent && JSON.parse(parent.raw).event;
-  const shown = original && editTimes(original);
-  if (shown && values.start === shown.start && values.end === shown.end) return original;
-  const instant = key => shown && values[key] === shown[key] ? original[key] : toInstant(values[key]);
+function formEvent(values) {
+  const previous = state.workingEvent;
+  const shown = previous && editTimes(previous);
+  if (shown && values.start === shown.start && values.end === shown.end) return previous;
+  const instant = key => shown && values[key] === shown[key] ? previous[key] : toInstant(values[key]);
   return { start: instant('start'), end: instant('end'), startLocal: values.start, endLocal: values.end, timeZone: zone };
 }
-function storeForm(values, corrects) {
-  const working = { ...values, catalogSha256: state.catalogSha, corrects };
-  if (corrects) working.event = formEvent(values, corrects);
-  return dbRequest('settings', 'put', working, 'working-entry');
+function storeForm(values, corrects, event) {
+  return dbRequest('settings', 'put', { ...values, catalogSha256: state.catalogSha, corrects, event }, 'working-entry');
 }
 function saveWorkingForm() {
-  return storeForm(formValues(), state.correcting).catch(() => notice('The unfinished form could not be stored. Keep this tab open and save your draft.', true));
+  const values = formValues();
+  state.workingEvent = formEvent(values);
+  return storeForm(values, state.correcting, state.workingEvent).catch(() => notice('The unfinished form could not be stored. Keep this tab open and save your draft.', true));
 }
 function setForm(value) {
   for (const id of fields) if (typeof value?.[id] === 'string') $(id).value = value[id];
@@ -137,10 +155,12 @@ function sameForm(left, right) { return fields.every(id => left[id] === right[id
 function hasUnfinishedWork() {
   const values = formValues();
   if (!state.correcting && sameForm(values, blankForm())) return false;
+  const event = formEvent(values);
   return !state.entries.some(entry => {
     if (state.correcting && (entry.id !== state.correcting.id || entry.sha256 !== state.correcting.sha256)) return false;
     const capture = JSON.parse(entry.raw);
-    return capture.catalogSha256 === state.catalogSha && sameForm(values, captureForm(capture));
+    return capture.catalogSha256 === state.catalogSha && sameForm(values, captureForm(capture))
+      && ['start', 'end', 'startLocal', 'endLocal', 'timeZone'].every(key => event[key] === capture.event[key]);
   });
 }
 function disableNewRecord(disabled) {
@@ -151,8 +171,10 @@ async function replaceWorkingForm(values, corrects, question, failure) {
   if (hasUnfinishedWork() && !window.confirm(question + '\n\nCancel keeps your work. OK clears only this form. Saved drafts will stay unchanged.')) return false;
   $('entry-fields').disabled = true; disableNewRecord(true);
   try {
-    await storeForm(values, corrects);
-    setForm(values); state.correcting = corrects;
+    const parent = originalFor(corrects);
+    const event = parent ? JSON.parse(parent.raw).event : null;
+    await storeForm(values, corrects, event);
+    setForm(values); state.correcting = corrects; state.workingEvent = event;
     return true;
   } catch {
     notice(failure + ' Your unfinished entry is kept; keep this tab open and retry.', true);
@@ -501,11 +523,12 @@ function showReview(id, focus = false) {
     ['Draft review acknowledged', report?.reviewedAt || 'Not yet reviewed'], ['Entered time zone', capture.event.timeZone]]) fact($('times'), name, value);
   $('digest').textContent = 'Original entry SHA-256: ' + entry.sha256;
   $('original').textContent = entry.raw;
-  $('acknowledge').disabled = restored || !report?.canAcknowledgeDraft || Boolean(report?.reviewedAt);
-  $('acknowledge').textContent = report?.reviewedAt ? 'Draft reviewed' : 'Finish draft review';
+  const review = state.reviews.get(id);
+  $('acknowledge').disabled = restored || Boolean(review?.pending) || !report?.canAcknowledgeDraft || Boolean(report?.reviewedAt);
+  $('acknowledge').textContent = report?.reviewedAt ? 'Draft reviewed' : review?.pending ? 'Finishing draft review…' : 'Finish draft review';
   $('review-help').textContent = report?.reviewedAt
     ? 'You reviewed this draft. Real approval and publication are still unavailable.'
-    : 'This marks only the draft as reviewed. It does not approve or publish it.';
+    : review?.error || 'This marks only the draft as reviewed. It does not approve or publish it.';
   renderList();
   if (focus) {
     const target = $(entryErrors.length ? 'entry-issues-title' : 'review-title');
@@ -515,8 +538,15 @@ function showReview(id, focus = false) {
   if (changedSelection && restored && !retry && state.connected && navigator.onLine) recheckDraft(entry);
 }
 async function verifyReply(entry, report) {
-  if (report.capture?.draftId !== entry.id || report.originalText !== entry.raw || report.originalSha256 !== entry.sha256 || await hash(report.originalText) !== entry.sha256)
+  checkReply(entry, report);
+  if (await hash(report.originalText) !== entry.sha256)
     throw new Error('The saved original does not match this device. The browser copy was kept; review is blocked.');
+}
+function checkReply(entry, report) {
+  if (report.capture?.draftId !== entry.id || report.originalText !== entry.raw || report.originalSha256 !== entry.sha256)
+    throw new Error('The saved original does not match this device. The browser copy was kept; review is blocked.');
+  if (report.reviewedAt != null && (typeof report.reviewedAt !== 'string' || !Number.isFinite(Date.parse(report.reviewedAt))))
+    throw new Error('The server returned an invalid draft review time.');
   if (report.gates?.payload !== null || report.gates?.accepted !== false || report.gates?.publication !== 'BLOCKED'
       || report.gates?.liveC4 !== 'NOT_EVALUATED' || report.gates?.runtimeAdmission !== 'NOT_ESTABLISHED' || report.typedClaim !== null)
     throw new Error('The reply exceeded this draft-only test. Review is blocked.');
@@ -540,6 +570,25 @@ async function verifyReply(entry, report) {
       || check.findings?.length !== 49))
     throw new Error('The verifier returned an incomplete or unexpectedly enabled result. Review is blocked.');
 }
+async function saveReply(entry, response, checkAtReviewStart) {
+  await verifyReply(entry, response);
+  if (checkAtReviewStart && !response.reviewedAt)
+    throw new Error('The server did not confirm a review time for this original.');
+  await updateSavedEntry(entry, saved => {
+    let previous = saved.response;
+    // A damaged or foreign cached receipt contributes neither findings nor acknowledgement.
+    if (previous) {
+      try { checkReply(entry, previous); }
+      catch { previous = null; }
+    }
+    const next = { ...response, reviewedAt: previous?.reviewedAt || response.reviewedAt };
+    if (checkAtReviewStart && previous && JSON.stringify(previous.verification) !== JSON.stringify(checkAtReviewStart)) {
+      // Another check landed while this review was in flight. Only the acknowledgement is new.
+      next.verification = previous.verification;
+    }
+    return { response: next, error: null };
+  });
+}
 async function sync(automatic = false) {
   if (!state.db) return;
   clearTimeout(state.retryTimer); state.retryTimer = null;
@@ -560,10 +609,8 @@ async function sync(automatic = false) {
         attempted.add(entry.id);
         try {
           const response = await request('/api/drafts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: entry.raw });
-          await verifyReply(entry, response);
-          const updated = { ...entry, response, error: null };
-          await dbRequest('outbox', 'put', updated);
-          Object.assign(entry, updated); state.connected = true;
+          await saveReply(entry, response);
+          state.connected = true;
           state.retryableIds.delete(entry.id);
         } catch (error) {
           state.connected = false;
@@ -571,7 +618,10 @@ async function sync(automatic = false) {
           entry.error = error.retryable === true
             ? 'Sync could not finish. Your draft is saved on this device. This app will retry automatically while it is open.' : error.message;
           // Failure to save a status must never erase the already saved original.
-          try { await dbRequest('outbox', 'put', entry); } catch { notice('Browser storage could not save the sync status. Keep this tab open.', true); }
+          try {
+            await updateSavedEntry(entry, saved => ({ error: saved.response ? null : entry.error }));
+            if (entry.response) state.restored.add(entry.id);
+          } catch { notice('Browser storage could not save the sync status. Keep this tab open.', true); }
         }
         if (state.selected === entry.id) showReview(entry.id, document.activeElement === $('review-title'));
         else renderList();
@@ -601,7 +651,7 @@ $('capture').addEventListener('submit', async (event) => {
       performerId: form.performer, methodId: form.method, treatmentTargetId: form['treatment-target'],
       dose: { value: form.dose, unitId: form.unit },
       applicationVolume: { liquidId: form['liquid-kind'], value: form['application-volume'], unitId: form['volume-unit'] },
-      event: formEvent(form, state.correcting) };
+      event: formEvent(form) };
     const raw = JSON.stringify(capture);
     // This browser-only relationship is not part of the captured facts or
     // verifier request. A correction never rewrites or approves its parent.
@@ -652,10 +702,7 @@ async function recheckDraft(entry) {
   if (state.selected === entry.id) showReview(entry.id);
   try {
     const response = await request(`/api/drafts/${entry.id}/verify`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ originalSha256: entry.sha256 }) });
-    await verifyReply(entry, response);
-    const updated = { ...entry, response, error: null };
-    await dbRequest('outbox', 'put', updated);
-    Object.assign(entry, updated);
+    await saveReply(entry, response);
     state.restored.delete(entry.id); state.rechecks.delete(entry.id);
   } catch (error) {
     state.rechecks.set(entry.id, { error: error.message });
@@ -671,20 +718,25 @@ $('sync').addEventListener('click', syncAndRefresh);
 $('recheck').addEventListener('click', () => recheckDraft(state.entries.find(row => row.id === state.selected)));
 $('acknowledge').addEventListener('click', async () => {
   const entry = state.entries.find(row => row.id === state.selected);
-  if (!entry?.response?.canAcknowledgeDraft) return;
-  $('acknowledge').disabled = true;
+  if (!entry?.response?.canAcknowledgeDraft || entry.response.reviewedAt || state.restored.has(entry.id) || state.reviews.get(entry.id)?.pending) return;
+  const checkAtStart = entry.response.verification;
+  state.reviews.set(entry.id, { pending: true });
+  showReview(entry.id);
   try {
     const response = await request(`/api/drafts/${entry.id}/review`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ originalSha256: entry.sha256 }) });
-    await verifyReply(entry, response);
-    const updated = { ...entry, response };
-    await dbRequest('outbox', 'put', updated);
-    Object.assign(entry, updated);
-    showReview(entry.id);
-    notice('Draft review finished. This is still a draft; nothing was approved or published.');
+    await saveReply(entry, response, checkAtStart);
+    state.reviews.delete(entry.id);
+    if (state.selected === entry.id) notice('Draft review finished. This is still a draft; nothing was approved or published.');
   } catch (error) {
-    notice('Draft review was not confirmed. ' + error.message, true);
-    showReview(entry.id);
+    const message = 'Draft review was not confirmed. ' + error.message;
+    if (entry.response.reviewedAt) state.reviews.delete(entry.id);
+    else {
+      state.reviews.set(entry.id, { error: message });
+      if (state.selected === entry.id) notice(message, true);
+    }
   }
+  if (state.selected === entry.id) showReview(entry.id);
+  else renderList();
 });
 $('edit').addEventListener('click', () => correctDraft());
 for (const id of ['new-record', 'new-record-review']) $(id).addEventListener('click', startNewRecord);
@@ -740,16 +792,19 @@ async function start() {
       }
     }
     const parent = originalFor(working?.corrects);
-    if (parent) {
-      const event = JSON.parse(parent.raw).event;
-      if (working.event) Object.assign(working, editTimes(working.event));
-      else {
-        // Older working copies stored only wall times. Project the unchanged parent fields.
-        const shown = editTimes(event);
-        for (const key of ['start', 'end']) {
-          if (working[key] === event[key + 'Local']) working[key] = shown[key];
-        }
+    if (working?.event) {
+      state.workingEvent = working.event;
+      Object.assign(working, editTimes(working.event));
+    } else if (parent) {
+      // Older working copies stored only wall times. Project the unchanged parent fields.
+      state.workingEvent = JSON.parse(parent.raw).event;
+      const shown = editTimes(state.workingEvent);
+      for (const key of ['start', 'end']) {
+        if (working[key] === state.workingEvent[key + 'Local']) working[key] = shown[key];
       }
+      state.workingEvent = formEvent(working);
+    }
+    if (parent) {
       state.correcting = { id: parent.id, sha256: parent.sha256 }; $('correction-context').hidden = false;
       $('save').textContent = 'Save corrected copy →';
     }
