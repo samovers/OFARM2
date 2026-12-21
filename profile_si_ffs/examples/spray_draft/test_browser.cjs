@@ -18,7 +18,7 @@ fs.mkdirSync(artifact, { recursive: true });
 
 async function startServer(port = 0) {
   server = spawn(python,
-    ['-B', path.join(root, 'app.py'), '--port', String(port), '--data', path.join(temporary, 'drafts.sqlite3')],
+    ['-B', '-I', '-S', path.join(root, 'app.py'), '--port', String(port), '--data', path.join(temporary, 'drafts.sqlite3')],
     { cwd: root, env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' }, stdio: ['ignore', 'pipe', 'pipe'] });
   return await new Promise((resolve, reject) => {
     let output = '';
