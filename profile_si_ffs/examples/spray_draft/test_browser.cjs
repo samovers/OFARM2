@@ -1164,7 +1164,7 @@ async function testServerRestart() {
     await testServerRestart();
     assert.deepEqual(errors, []);
     results.push({ case: 'no-page-errors-or-external-requests', passed: true });
-    await require('./test_review.cjs')({ browser, base, results, errors, waitFor, original, workingEntry, browserEntry,
+    await require('./test_review.cjs')({ browser, base, results, errors, waitFor, original, workingEntry, browserEntry, fill, inboxRows,
       receiptDirectory: path.join(temporary, 'drafts.verifier-results') });
     console.log(JSON.stringify({ passed: true, cases: results.length, results }, null, 2));
   } catch (error) {

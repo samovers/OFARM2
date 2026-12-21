@@ -367,6 +367,103 @@ async function orderedReplies({ page, base, a, b, waitFor, original, browserEntr
   assert.equal((await browserEntry(page, a.capture.draftId)).response.reviewedAt, confirmed.reviewedAt);
 }
 
+async function delayedSave({ page, base, waitFor, original, browserEntry, fill, inboxRows, receiptDirectory, errors },
+  lateAvailable, currentAvailable, freshAvailable) {
+  const second = await page.context().newPage(), saves = [];
+  second.on('pageerror', error => errors.push(error.message));
+  const saveUrl = base + '/api/drafts', countBefore = inboxRows().length;
+  for (const tab of [page, second]) tab.on('request', request => {
+    if (!request.url().startsWith(base)) errors.push('Unexpected external request');
+    if (request.url() === saveUrl && request.method() === 'POST') saves.push(request.postData());
+  });
+  const firstSave = await heldRequest(page, saveUrl), secondSave = await heldRequest(second, saveUrl);
+  await page.goto(base); await fill(page); await page.click('#save');
+  const first = await firstSave.received;
+  const raw = first.request().postData(), id = JSON.parse(raw).draftId;
+  assert.equal((await browserEntry(page, id)).response, null);
+  await second.goto(base);
+  const late = await secondSave.received;
+  assert.equal(late.request().postData(), raw);
+  assert.equal(inboxRows().length, countBefore, 'The original should still be unsent');
+
+  const read = async route => {
+    const reply = await route.fetch();
+    assert.equal(reply.status(), 200);
+    return reply.json();
+  };
+  const initial = await read(first);
+  const withoutReceipt = run => withoutReadableReceipt(receiptDirectory, initial.verification.checkId, run);
+  const delayed = lateAvailable ? await read(late) : await withoutReceipt(() => read(late));
+  assert.equal(delayed.reviewedAt, null);
+  assert.equal(delayed.verification.findings.length, lateAvailable ? 49 : 0);
+  await first.fulfill({ json: initial });
+  await waitFor(() => page.locator('#acknowledge').isEnabled(), 'First tab did not finish saving');
+  const postFromPage = async (button, url) => {
+    const finished = page.waitForResponse(url);
+    await page.click(button);
+    const reply = await finished;
+    assert.equal(reply.status(), 200);
+    return reply.json();
+  };
+  const review = await withoutReceipt(() => postFromPage('#acknowledge', saveUrl + '/' + id + '/review'));
+  assert.ok(review.reviewedAt);
+  await waitFor(async () => await page.locator('#review-state').textContent() === 'Reviewed draft', 'First tab lost the review');
+  await page.locator('#check-details > summary').click();
+  const verify = verifyUrl(base, initial);
+  const recheckFirst = () => postFromPage('#recheck', verify);
+  const current = currentAvailable ? await recheckFirst() : await withoutReceipt(recheckFirst);
+  await waitFor(async () => !await page.locator('#recheck').isDisabled()
+    && (await browserEntry(page, id)).response.reviewedAt === review.reviewedAt, 'First tab did not finish checking');
+  assert.equal(await page.locator('#verifier-findings tr').count(), currentAvailable ? 49 : 0);
+  assert.deepEqual((await browserEntry(page, id)).response.verification, current.verification);
+
+  const freshRequests = [];
+  let fresh, findingsWhileChecking;
+  const freshCheck = async route => {
+    freshRequests.push(route.request().postDataJSON());
+    if (freshRequests.length > 1) return route.fulfill({ status: 503, json: { error: 'Unexpected repeated check' } });
+    findingsWhileChecking = await second.locator('#verifier-findings tr').count();
+    fresh = freshAvailable ? await read(route) : await withoutReceipt(() => read(route));
+    await route.fulfill({ json: fresh });
+  };
+  await second.route(verify, freshCheck);
+  await late.fulfill({ json: delayed });
+  await waitFor(async () => await second.locator('#sync').isEnabled()
+    && await second.locator('#review-state').textContent() === 'Reviewed draft', 'Retrying tab did not finish syncing');
+  const stored = await browserEntry(second, id);
+  const expectedRows = freshAvailable ? 49 : 0;
+  assert.equal(stored.raw, raw);
+  assert.equal(stored.sha256, initial.originalSha256);
+  assert.equal(stored.response.reviewedAt, review.reviewedAt);
+  assert.equal((await original(second)).draftId, id);
+  assert.equal(stored.response.verification.findings.length, expectedRows, 'Late save left the wrong findings in shared storage');
+  assert.equal(await second.locator('#verifier-findings tr').count(), expectedRows, 'Retrying tab displayed the wrong findings');
+  assert.deepEqual(stored.response.gates, initial.gates);
+  if (lateAvailable !== currentAvailable) {
+    assert.ok(fresh, 'Conflicting save replies produced no fresh check');
+    assert.equal(findingsWhileChecking, 0, 'Unsettled findings were displayed');
+  }
+  assert.deepEqual(stored.response.verification, (fresh || current).verification);
+  assert.equal(await second.locator('#acknowledge').isDisabled(), true);
+  await second.click('#sync');
+  await waitFor(() => second.locator('#sync').isEnabled(), 'An idle sync did not finish');
+  if (!lateAvailable && currentAvailable && !freshAvailable)
+    await new Promise(resolve => setTimeout(resolve, 2300)); // Include the first automatic retry window.
+  assert.deepEqual(freshRequests, lateAvailable === currentAvailable ? [] : [{ originalSha256: initial.originalSha256 }]);
+  assert.deepEqual(saves, [raw, raw]);
+  const rows = inboxRows();
+  assert.equal(rows.length, countBefore + 1);
+  assert.deepEqual(rows.filter(row => row.id === id), [{ id, original: raw, sha256: initial.originalSha256, receivedAt: initial.receivedAt }]);
+  const server = await (await fetch(saveUrl + '/' + id)).json();
+  assert.equal(server.reviewedAt, review.reviewedAt);
+  assert.equal(server.originalText, raw);
+  await second.unroute(verify, freshCheck);
+  if (!freshAvailable) {
+    await second.locator('#check-details > summary').click(); await second.click('#recheck');
+    await waitFor(async () => await second.locator('#verifier-findings tr').count() === 49, 'Explicit retry did not recover the original');
+  }
+}
+
 module.exports = async function runReviewCases(helpers) {
   const cases = [
     ['restored-findings-require-current-checker-and-original', restoredChecker],
@@ -390,13 +487,23 @@ module.exports = async function runReviewCases(helpers) {
     ['matching-available-replies-need-no-extra-check', args => orderedReplies(args, 'check', 'check', 'both')],
     ['matching-unavailable-replies-need-no-extra-check', args => orderedReplies(args, 'review', 'check', 'neither')],
   );
-  for (const [name, run] of cases) {
-    const context = await helpers.browser.newContext({ timezoneId: 'UTC', serviceWorkers: 'block' });
+  for (const [late, current, fresh] of [
+    [false, true, true], [false, true, false], [true, false, true], [true, false, false],
+    [true, true, true], [false, false, false],
+  ]) {
+    const status = available => available ? 'available' : 'unavailable';
+    const name = `late-save-${status(late)}-current-${status(current)}-`
+      + (late === current ? 'matching' : 'fresh-' + status(fresh));
+    cases.push([name, args => delayedSave(args, late, current, fresh), true]);
+  }
+  for (const [name, run, startEmpty = false] of cases) {
+    const timezoneId = startEmpty ? 'Europe/Ljubljana' : 'UTC';
+    const context = await helpers.browser.newContext({ timezoneId, serviceWorkers: 'block' });
     try {
       const page = await context.newPage();
       page.on('pageerror', err => helpers.errors.push(err.message));
       page.on('request', request => { if (!request.url().startsWith(helpers.base)) helpers.errors.push('Unexpected external request'); });
-      const [a, b] = await records(helpers.base);
+      const [a, b] = startEmpty ? [] : await records(helpers.base);
       await run({ ...helpers, page, a, b });
       helpers.results.push({ case: name, passed: true });
     } catch (error) {
