@@ -89,6 +89,16 @@ async function workingEntry(page) {
   });
 }
 
+async function openSavedCorrection(page, id) {
+  const accept = dialog => dialog.accept();
+  page.on('dialog', accept);
+  try {
+    await page.click('#edit');
+    await waitFor(async () => (await workingEntry(page))?.corrects?.id === id && await page.locator('#entry-fields').isEnabled(),
+      'The selected corrected copy was not stored');
+  } finally { page.off('dialog', accept); }
+}
+
 async function api(draftId) {
   const response = await fetch(`${base}/api/drafts/${draftId}`);
   assert.equal(response.status, 200);
@@ -565,7 +575,7 @@ async function testServerRestart() {
     assert.equal(await page.evaluate(() => document.activeElement.id), 'entry-issues-title');
     assert.equal(await page.evaluate(() => document.querySelector('#entry-issues').getBoundingClientRect().top < document.querySelector('#review-summary').getBoundingClientRect().top), true);
     await page.locator('#issue-list').getByRole('button', { name: 'Fix this field', exact: true }).first().click();
-    assert.equal(await page.evaluate(() => document.activeElement.id), 'dose');
+    await page.waitForFunction(() => document.activeElement.id === 'dose');
     assert.equal(await page.locator('#dose').getAttribute('aria-invalid'), 'true');
     assert.equal(await page.locator('#dose').getAttribute('aria-describedby'), 'dose-error');
     assert.ok((await page.locator('#dose-error').innerText()).includes('Enter a dose'));
@@ -615,7 +625,7 @@ async function testServerRestart() {
     await page.fill('#dose', '0.30');
     await personFix.click();
     assert.equal(await page.inputValue('#dose'), '0.30', 'Moving to the person must keep the corrected dose');
-    assert.equal(await page.evaluate(() => document.activeElement.id), 'performer');
+    await page.waitForFunction(() => document.activeElement.id === 'performer');
     assert.equal(await page.locator('#dose').getAttribute('aria-invalid'), null);
     await page.selectOption('#performer', 'party:demo-operator');
     await doseFix.click();
@@ -655,7 +665,12 @@ async function testServerRestart() {
     await page.click('#edit');
     await page.fill('#dose', '9.99');
     await page.locator(`[data-draft-id="${twoMissing.draftId}"]`).click();
+    page.once('dialog', dialog => dialog.dismiss());
     await doseFix.click();
+    assert.equal(await page.inputValue('#dose'), '9.99');
+    page.once('dialog', dialog => dialog.accept());
+    await doseFix.click();
+    await waitFor(async () => (await workingEntry(page)).corrects.id === twoMissing.draftId, 'Confirmed correction switch did not finish');
     assert.equal(await page.inputValue('#dose'), '');
     assert.equal(await page.inputValue('#performer'), '');
     assert.equal(await page.locator('#dose').getAttribute('aria-invalid'), 'true');
@@ -685,7 +700,7 @@ async function testServerRestart() {
     assert.equal((await api(first.draftId)).originalText, saved.originalText);
     assert.equal((await api(waterCorrection.draftId)).capture.corrects, undefined);
     await page.locator('#issue-list li').filter({ hasText: 'Water amount:' }).getByRole('button').click();
-    assert.equal(await page.evaluate(() => document.activeElement.id), 'application-volume');
+    await page.waitForFunction(() => document.activeElement.id === 'application-volume');
     await page.locator('#review-correction').getByRole('button', { name: 'View the original draft' }).click();
     assert.equal((await original(page)).draftId, first.draftId);
     await page.locator(`[data-draft-id="${waterCorrection.draftId}"]`).click();
@@ -899,7 +914,7 @@ async function testServerRestart() {
     const hadAmountRules = legacyName.includes('spray-draft-amount-rules');
     assert.ok((await page.locator('#review-amount-rules').textContent()).includes(hadAmountRules ? 'Matches example' : 'No separate example amount rules'));
     assert.ok((await page.locator('#review-condition-evidence').textContent()).includes('No fictional notes were selected'));
-    await page.click('#edit');
+    await openSavedCorrection(page, legacyCapture.draftId);
     assert.equal(await page.inputValue('#job'), '');
     assert.equal(await page.inputValue('#example-evidence'), '');
     assert.equal(await page.inputValue('#liquid-kind'), legacyCapture.applicationVolume?.liquidId || '');
@@ -972,7 +987,7 @@ async function testServerRestart() {
     assert.equal(await mobile.inputValue('#example-evidence'), '');
     assert.equal(await mobile.inputValue('#dose'), '1.25');
     assert.ok((await mobile.locator('#review-job').textContent()).includes('Example orchard spray — version 1'));
-    await mobile.click('#edit');
+    await openSavedCorrection(mobile, (await original(mobile)).draftId);
     assert.equal(await mobile.inputValue('#job'), '');
     assert.equal(await mobile.inputValue('#example-evidence'), '');
     assert.ok((await mobile.locator('#notice').textContent()).includes('Choose the job version'));
@@ -1149,6 +1164,7 @@ async function testServerRestart() {
     await testServerRestart();
     assert.deepEqual(errors, []);
     results.push({ case: 'no-page-errors-or-external-requests', passed: true });
+    await require('./test_review.cjs')({ browser, base, results, errors, waitFor, original, workingEntry, browserEntry });
     console.log(JSON.stringify({ passed: true, cases: results.length, results }, null, 2));
   } catch (error) {
     results.push({ case: 'browser-run', passed: false, error: error.stack });

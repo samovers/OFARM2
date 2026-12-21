@@ -1,6 +1,6 @@
 // Only the local app shell is cached. The catalog's browser copy lives in
 // IndexedDB, so a cached HTTP reply cannot masquerade as a live server check.
-const CACHE = 'ofarm-spray-draft-shell-v12';
+const CACHE = 'ofarm-spray-draft-shell-v13';
 const ASSETS = ['/', '/app.js', '/style.css'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));

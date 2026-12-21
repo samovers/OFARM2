@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
 const state = { db: null, catalog: null, catalogSha: null, entries: [], selected: null, correcting: null, syncing: false, syncRequested: false, connected: false,
-  retryableIds: new Set(), retryTimer: null, retryDelay: 2000 };
+  retryableIds: new Set(), retryTimer: null, retryDelay: 2000, restored: new Set(), rechecks: new Map() };
 const fields = ['job', 'example-evidence', 'product', 'dose', 'unit', 'liquid-kind', 'application-volume', 'volume-unit', 'parcel', 'crop', 'performer', 'method', 'treatment-target', 'start', 'end'];
 const fieldNames = ['Example job', 'Example evidence', 'Product', 'Dose', 'Dose unit', 'Liquid measured', 'Water or mixture per hectare', 'Liquid unit', 'Parcel', 'Crop', 'Who sprayed', 'Spraying method', 'Treatment target', 'Start', 'Finish'];
 const issueFields = { jobId: 'job', exampleEvidenceSetId: 'example-evidence', productId: 'product', dose: 'dose', unitId: 'unit',
@@ -88,8 +88,34 @@ function label(group, id, capture) {
   return state.catalog[catalogGroup]?.find(row => row.id === id)?.label || id || 'Not entered';
 }
 function formValues() { return Object.fromEntries(fields.map(id => [id, $(id).value])); }
+function originalFor(link) {
+  return link && state.entries.find(entry => entry.id === link.id && entry.sha256 === link.sha256);
+}
+function editTimes(event) {
+  const values = { start: event.startLocal, end: event.endLocal };
+  if (event.timeZone !== zone) {
+    for (const key of ['start', 'end']) {
+      const date = new Date(event[key]);
+      if (Number.isFinite(date.getTime())) values[key] = localMinute(date);
+    }
+  }
+  return values;
+}
+function formEvent(values, link) {
+  const parent = originalFor(link);
+  const original = parent && JSON.parse(parent.raw).event;
+  const shown = original && editTimes(original);
+  if (shown && values.start === shown.start && values.end === shown.end) return original;
+  const instant = key => shown && values[key] === shown[key] ? original[key] : toInstant(values[key]);
+  return { start: instant('start'), end: instant('end'), startLocal: values.start, endLocal: values.end, timeZone: zone };
+}
+function storeForm(values, corrects) {
+  const working = { ...values, catalogSha256: state.catalogSha, corrects };
+  if (corrects) working.event = formEvent(values, corrects);
+  return dbRequest('settings', 'put', working, 'working-entry');
+}
 function saveWorkingForm() {
-  return dbRequest('settings', 'put', { ...formValues(), catalogSha256: state.catalogSha, corrects: state.correcting }, 'working-entry').catch(() => notice('The unfinished form could not be stored. Keep this tab open and save your draft.', true));
+  return storeForm(formValues(), state.correcting).catch(() => notice('The unfinished form could not be stored. Keep this tab open and save your draft.', true));
 }
 function setForm(value) {
   for (const id of fields) if (typeof value?.[id] === 'string') $(id).value = value[id];
@@ -102,7 +128,7 @@ function captureForm(capture) {
     'liquid-kind': capture.applicationVolume?.liquidId || '', 'application-volume': capture.applicationVolume?.value || '',
     'volume-unit': capture.applicationVolume?.unitId || 'litres-per-hectare', parcel: capture.parcelId, crop: capture.cropId,
     performer: capture.performerId || '', method: capture.methodId || '', 'treatment-target': capture.treatmentTargetId || '',
-    start: capture.event.startLocal, end: capture.event.endLocal };
+    ...editTimes(capture.event) };
 }
 function blankForm() {
   return { ...Object.fromEntries(fields.map(id => [id, ''])), unit: state.catalog.units[0]?.id || '', 'volume-unit': 'litres-per-hectare' };
@@ -120,29 +146,30 @@ function hasUnfinishedWork() {
 function disableNewRecord(disabled) {
   for (const id of ['new-record', 'new-record-review']) $(id).disabled = disabled;
 }
-async function startNewRecord() {
-  if ($('entry-fields').disabled) return;
-  if (hasUnfinishedWork() && !window.confirm('Clear this unfinished form and start a new spray record?\n\nCancel keeps your work. OK clears only this form. Saved drafts will stay unchanged.')) return;
-  const values = blankForm();
+async function replaceWorkingForm(values, corrects, question, failure) {
+  if ($('entry-fields').disabled) return false;
+  if (hasUnfinishedWork() && !window.confirm(question + '\n\nCancel keeps your work. OK clears only this form. Saved drafts will stay unchanged.')) return false;
   $('entry-fields').disabled = true; disableNewRecord(true);
-  let started = false;
   try {
-    // Store the blank working form first. If storage fails, keep visible work.
-    await dbRequest('settings', 'put', { ...values, catalogSha256: state.catalogSha, corrects: null }, 'working-entry');
-    setForm(values); fields.forEach(clearFieldError);
-    state.correcting = null; state.selected = null;
-    $('correction-context').hidden = true; $('review').hidden = true;
-    for (const id of ['entry-background', 'example-evidence-preview']) $(id).open = false;
-    $('save').disabled = false; $('save').textContent = 'Save draft and check →';
-    renderList();
-    notice('New spray record ready. Your saved drafts are still in Your drafts.');
-    started = true;
+    await storeForm(values, corrects);
+    setForm(values); state.correcting = corrects;
+    return true;
   } catch {
-    notice('The new form could not be stored. Your unfinished entry is kept; keep this tab open and retry.', true);
+    notice(failure + ' Your unfinished entry is kept; keep this tab open and retry.', true);
+    return false;
   } finally {
     $('entry-fields').disabled = false; disableNewRecord(false);
   }
-  if (started) { $('job').focus({ preventScroll: true }); $('entry-title').scrollIntoView({ block: 'start' }); }
+}
+async function startNewRecord() {
+  if ($('entry-fields').disabled) return;
+  if (!await replaceWorkingForm(blankForm(), null, 'Clear this unfinished form and start a new spray record?', 'The new form could not be stored.')) return;
+  fields.forEach(clearFieldError); state.selected = null;
+  $('correction-context').hidden = true; $('review').hidden = true;
+  for (const id of ['entry-background', 'example-evidence-preview']) $(id).open = false;
+  $('save').disabled = false; $('save').textContent = 'Save draft and check →';
+  renderList(); notice('New spray record ready. Your saved drafts are still in Your drafts.');
+  $('job').focus({ preventScroll: true }); $('entry-title').scrollIntoView({ block: 'start' });
 }
 function correctionParent(entry) {
   return state.entries.find(row => row.id !== entry.id && row.id === entry.corrects?.id && row.sha256 === entry.corrects.sha256);
@@ -154,8 +181,17 @@ function correctionChanges(entry) {
   const groups = { job: 'jobs', 'example-evidence': 'exampleEvidenceSets', product: 'products', unit: 'units', 'liquid-kind': 'applicationLiquids',
     'volume-unit': 'units', parcel: 'parcels', crop: 'crops', performer: 'performers', method: 'methods', 'treatment-target': 'treatmentTargets' };
   const display = (id, value, capture) => groups[id] ? label(groups[id], value, capture) : value || 'Not entered';
-  const changes = fields.flatMap((id, index) => oldForm[id] === newForm[id] ? []
-    : [`${fieldNames[index]}: ${display(id, oldForm[id], before)} → ${display(id, newForm[id], after)}`]);
+  const changes = fields.flatMap((id, index) => {
+    if (id === 'start' || id === 'end') {
+      const a = before.event, b = after.event;
+      const sameInstant = a[id] === b[id] || Date.parse(a[id]) === Date.parse(b[id]);
+      if (sameInstant && (a[id + 'Local'] === b[id + 'Local'] || (a[id] && a.timeZone !== b.timeZone))) return [];
+      const entered = event => `${event[id + 'Local'] || 'Not entered'} ${event.timeZone} (${event[id] || 'no instant'})`;
+      return [`${fieldNames[index]}: ${entered(a)} → ${entered(b)}`];
+    }
+    return oldForm[id] === newForm[id] ? [] : [`${fieldNames[index]}: ${display(id, oldForm[id], before)} → ${display(id, newForm[id], after)}`];
+  });
+  if (before.event.timeZone !== after.event.timeZone) changes.push(`Time zone: ${before.event.timeZone} → ${after.event.timeZone}`);
   if (before.catalogSha256 !== after.catalogSha256) changes.push('Example list version changed');
   return changes;
 }
@@ -204,7 +240,7 @@ function showFieldErrors(entry) {
     $(id).setAttribute('aria-describedby', [$(id).getAttribute('aria-describedby'), errorId].filter(Boolean).join(' '));
   }
 }
-function correctDraft(controlId) {
+async function correctDraft(controlId) {
   const entry = state.entries.find(row => row.id === state.selected);
   if (!entry || $('entry-fields').disabled) return;
   const capture = JSON.parse(entry.raw);
@@ -213,15 +249,14 @@ function correctDraft(controlId) {
   if (!continuing) {
     const values = captureForm(capture);
     if (capture.catalogSha256 !== state.catalogSha) { values.job = ''; values['example-evidence'] = ''; }
-    state.correcting = { id: entry.id, sha256: entry.sha256 };
-    setForm(values);
+    if (!await replaceWorkingForm(values, { id: entry.id, sha256: entry.sha256 },
+      'Clear this unfinished form and correct the selected draft?', 'The correction could not be stored.')) return;
   }
   showFieldErrors(entry); $('correction-context').hidden = false;
   $('save').disabled = false; $('save').textContent = 'Save corrected copy →';
   notice('Edit the form and save a new draft. The original draft will stay unchanged.');
   if (!continuing && (capture.jobId || capture.exampleEvidenceSetId) && capture.catalogSha256 !== state.catalogSha)
     notice('The example list has changed. Choose the job version and any fictional notes again for this new copy. The original keeps its saved version.');
-  saveWorkingForm();
   const firstError = (entry.response?.issues || []).find(issue => issue.level === 'error' && issueControl(issue));
   const target = $(controlId || (firstError && issueControl(firstError)) || 'product');
   target.focus({ preventScroll: true }); target.scrollIntoView({ block: 'center' });
@@ -331,7 +366,7 @@ function showJob(parent, job, empty = '') {
   parent.append(conditions);
 }
 function setConnection() {
-  const pending = state.entries.filter(entry => !entry.response).length;
+  const pending = state.entries.filter(entry => !entry.response && !state.restored.has(entry.id)).length;
   $('connection').textContent = !navigator.onLine ? `Offline · ${pending ? pending + ' draft(s) waiting to sync' : 'drafts stay on this device'}`
     : state.connected ? `Connected to this computer${pending ? ' · ' + pending + ' waiting to sync' : ' · drafts synced'}`
     : 'Local server unavailable · drafts stay on this device';
@@ -339,6 +374,7 @@ function setConnection() {
   $('sync').disabled = state.syncing;
 }
 function rowState(entry) {
+  if (state.restored.has(entry.id) && !entry.response?.reviewedAt) return 'Saved draft · check again';
   if (!entry.response && state.retryableIds.has(entry.id)) return 'Saved on device · retrying automatically';
   if (!entry.response) return entry.error ? 'Saved on device · sync needs attention' : 'Saved on device · waiting to sync';
   if (!entry.response.canAcknowledgeDraft) return 'Draft · check entry details';
@@ -426,23 +462,28 @@ function showReview(id, focus = false) {
     row.append(element('span', { CHECKED: 'Entry check passed', ERROR: 'Needs attention', REVIEW: 'Review', NOT_CHECKED: 'Not checked' }[check.status], check.status === 'ERROR' ? 'error' : ''));
     $('check-list').append(row);
   }
-  const verification = report?.verification;
+  const restored = state.restored.has(id), retry = state.rechecks.get(id);
+  const verification = restored ? null : report?.verification;
   $('review-outcome').textContent = !report ? 'Saved on this device. Connect to run the entry checks.'
     : entryErrors.length ? 'Fix the entry details below before finishing draft review.'
+    : restored && !report.reviewedAt ? 'Your draft is saved. Check it with the current verifier before finishing draft review.'
     : verification?.state === 'UNAVAILABLE' ? 'Your draft is saved, but the verifier could not run. Open the check details for the reason.'
     : report.reviewedAt ? 'Draft review finished. The spraying itself is still unverified.'
     : 'Ready for draft review. The spraying itself is still unverified.';
-  $('verifier-message').textContent = verification?.message || 'The existing verifier has not checked this draft yet.';
+  $('verifier-message').textContent = retry?.pending ? 'Running the existing verifier…'
+    : retry?.error ? 'The check could not finish. Your draft is kept.'
+    : restored ? 'This saved draft needs a fresh check. Connect to the local server to see current findings.'
+    : verification?.message || 'The existing verifier has not checked this draft yet.';
   $('verifier-counts').textContent = '';
   if (verification?.counts) {
     const c = verification.counts;
     $('verifier-counts').textContent = `${c.PASS} passed · ${c.FAIL} failed · ${c.NOT_EVALUATED} not checked · ${c.NOT_APPLICABLE} not applicable. The complete spray claim is still unverified.`;
   } else if (verification?.error) $('verifier-counts').textContent = 'This draft has not passed the verifier check.';
-  $('verifier-error').hidden = !verification?.error;
-  $('verifier-error-detail').textContent = verification?.error || '';
-  $('recheck').hidden = !report?.draftSource || verification?.state === 'REPORT_AVAILABLE';
-  $('recheck').textContent = verification?.state === 'UNAVAILABLE' ? 'Retry verifier' : 'Run verifier';
-  $('recheck').disabled = false;
+  $('verifier-error').hidden = !retry?.error && !verification?.error;
+  $('verifier-error-detail').textContent = retry?.error || verification?.error || '';
+  $('recheck').hidden = !restored && (!report?.draftSource || verification?.state === 'REPORT_AVAILABLE');
+  $('recheck').textContent = restored || verification?.state === 'UNAVAILABLE' ? 'Retry verifier' : 'Run verifier';
+  $('recheck').disabled = Boolean(retry?.pending);
   $('verifier-details').hidden = verification?.state !== 'REPORT_AVAILABLE';
   $('verifier-identity').textContent = verification?.checkId ? `Checked ${humanTime(verification.checkedAtUtc)} · draft check ${verification.checkId}` : '';
   $('verifier-findings').replaceChildren();
@@ -460,7 +501,7 @@ function showReview(id, focus = false) {
     ['Draft review acknowledged', report?.reviewedAt || 'Not yet reviewed'], ['Entered time zone', capture.event.timeZone]]) fact($('times'), name, value);
   $('digest').textContent = 'Original entry SHA-256: ' + entry.sha256;
   $('original').textContent = entry.raw;
-  $('acknowledge').disabled = !report?.canAcknowledgeDraft || Boolean(report?.reviewedAt);
+  $('acknowledge').disabled = restored || !report?.canAcknowledgeDraft || Boolean(report?.reviewedAt);
   $('acknowledge').textContent = report?.reviewedAt ? 'Draft reviewed' : 'Finish draft review';
   $('review-help').textContent = report?.reviewedAt
     ? 'You reviewed this draft. Real approval and publication are still unavailable.'
@@ -471,9 +512,10 @@ function showReview(id, focus = false) {
     target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
     target.focus({ preventScroll: true });
   }
+  if (changedSelection && restored && !retry && state.connected && navigator.onLine) recheckDraft(entry);
 }
 async function verifyReply(entry, report) {
-  if (report.originalText !== entry.raw || report.originalSha256 !== entry.sha256 || await hash(report.originalText) !== entry.sha256)
+  if (report.capture?.draftId !== entry.id || report.originalText !== entry.raw || report.originalSha256 !== entry.sha256 || await hash(report.originalText) !== entry.sha256)
     throw new Error('The saved original does not match this device. The browser copy was kept; review is blocked.');
   if (report.gates?.payload !== null || report.gates?.accepted !== false || report.gates?.publication !== 'BLOCKED'
       || report.gates?.liveC4 !== 'NOT_EVALUATED' || report.gates?.runtimeAdmission !== 'NOT_ESTABLISHED' || report.typedClaim !== null)
@@ -514,7 +556,7 @@ async function sync(automatic = false) {
       state.syncRequested = false;
       const attempted = new Set();
       let entry;
-      while ((entry = state.entries.find(row => !row.response && !attempted.has(row.id) && (!retryOnly || state.retryableIds.has(row.id))))) {
+      while ((entry = state.entries.find(row => !row.response && !state.restored.has(row.id) && !attempted.has(row.id) && (!retryOnly || state.retryableIds.has(row.id))))) {
         attempted.add(entry.id);
         try {
           const response = await request('/api/drafts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: entry.raw });
@@ -559,7 +601,7 @@ $('capture').addEventListener('submit', async (event) => {
       performerId: form.performer, methodId: form.method, treatmentTargetId: form['treatment-target'],
       dose: { value: form.dose, unitId: form.unit },
       applicationVolume: { liquidId: form['liquid-kind'], value: form['application-volume'], unitId: form['volume-unit'] },
-      event: { start: toInstant(form.start), end: toInstant(form.end), startLocal: form.start, endLocal: form.end, timeZone: zone } };
+      event: formEvent(form, state.correcting) };
     const raw = JSON.stringify(capture);
     // This browser-only relationship is not part of the captured facts or
     // verifier request. A correction never rewrites or approves its parent.
@@ -604,24 +646,29 @@ $('parcel').addEventListener('change', () => {
   if (parcel) { $('crop').value = parcel.cropId; clearFieldError('crop'); }
   saveWorkingForm();
 });
-$('sync').addEventListener('click', sync);
-$('recheck').addEventListener('click', async () => {
-  const entry = state.entries.find(row => row.id === state.selected);
-  if (!entry?.response) return;
-  $('recheck').disabled = true;
-  $('verifier-message').textContent = 'Running the existing verifier…';
+async function recheckDraft(entry) {
+  if (!entry || state.rechecks.get(entry.id)?.pending) return;
+  state.rechecks.set(entry.id, { pending: true });
+  if (state.selected === entry.id) showReview(entry.id);
   try {
     const response = await request(`/api/drafts/${entry.id}/verify`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ originalSha256: entry.sha256 }) });
     await verifyReply(entry, response);
-    const updated = { ...entry, response };
+    const updated = { ...entry, response, error: null };
     await dbRequest('outbox', 'put', updated);
-    Object.assign(entry, updated); showReview(entry.id);
+    Object.assign(entry, updated);
+    state.restored.delete(entry.id); state.rechecks.delete(entry.id);
   } catch (error) {
-    $('verifier-message').textContent = 'The check could not finish. Your draft is kept.';
-    $('verifier-counts').textContent = error.message;
-    $('recheck').disabled = false;
+    state.rechecks.set(entry.id, { error: error.message });
   }
-});
+  if (state.selected === entry.id) showReview(entry.id);
+  else renderList();
+}
+function syncAndRefresh() {
+  sync();
+  if (state.restored.has(state.selected)) recheckDraft(state.entries.find(row => row.id === state.selected));
+}
+$('sync').addEventListener('click', syncAndRefresh);
+$('recheck').addEventListener('click', () => recheckDraft(state.entries.find(row => row.id === state.selected)));
 $('acknowledge').addEventListener('click', async () => {
   const entry = state.entries.find(row => row.id === state.selected);
   if (!entry?.response?.canAcknowledgeDraft) return;
@@ -647,7 +694,7 @@ $('separate-draft').addEventListener('click', () => {
   $('save').textContent = 'Save draft and check →'; saveWorkingForm();
   notice('These details will be saved as a separate draft. Existing drafts stay unchanged.');
 });
-window.addEventListener('online', () => { setConnection(); sync(); });
+window.addEventListener('online', () => { setConnection(); syncAndRefresh(); });
 window.addEventListener('offline', () => { state.connected = false; setConnection(); });
 
 async function start() {
@@ -679,15 +726,35 @@ async function start() {
       working['example-evidence'] = '';
       notice('The example list has changed. Choose the job version and any fictional notes again for this unfinished entry. Your other entered details are kept.');
     }
-    setForm(working);
     $('timezone').textContent = 'Your device time: ' + zone + '. Delayed entry is allowed.';
     state.entries = await dbRequest('outbox', 'getAll');
     state.entries.sort((a, b) => JSON.parse(a.raw).capturedAt.localeCompare(JSON.parse(b.raw).capturedAt));
-    const parent = state.entries.find(row => row.id === working?.corrects?.id && row.sha256 === working.corrects.sha256);
-    if (parent) {
-      state.correcting = { id: parent.id, sha256: parent.sha256 }; $('correction-context').hidden = false;
-      $('save').textContent = 'Save corrected copy →'; showFieldErrors(parent);
+    for (const entry of state.entries) {
+      if (!entry.response) continue;
+      state.restored.add(entry.id);
+      try {
+        await verifyReply(entry, entry.response);
+      } catch {
+        // Keep the original and fetch its bound receipt. Never resubmit a saved draft here.
+        entry.response = null;
+      }
     }
+    const parent = originalFor(working?.corrects);
+    if (parent) {
+      const event = JSON.parse(parent.raw).event;
+      if (working.event) Object.assign(working, editTimes(working.event));
+      else {
+        // Older working copies stored only wall times. Project the unchanged parent fields.
+        const shown = editTimes(event);
+        for (const key of ['start', 'end']) {
+          if (working[key] === event[key + 'Local']) working[key] = shown[key];
+        }
+      }
+      state.correcting = { id: parent.id, sha256: parent.sha256 }; $('correction-context').hidden = false;
+      $('save').textContent = 'Save corrected copy →';
+    }
+    setForm(working);
+    if (parent) showFieldErrors(parent);
     const hasDetails = ['jobs', 'performers', 'methods', 'treatmentTargets', 'applicationLiquids'].every(group => state.catalog[group]?.length);
     $('entry-fields').disabled = !hasDetails;
     disableNewRecord(!hasDetails);
