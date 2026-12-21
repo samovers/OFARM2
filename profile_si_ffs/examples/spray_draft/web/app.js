@@ -59,19 +59,25 @@ function dbRequest(store, method, ...args) {
     transaction.onabort = () => reject(transaction.error || new Error('Browser storage was not saved.'));
   });
 }
-function updateSavedEntry(entry, changes) {
+function updateSavedEntry(entry, changes, revisionKey) {
   // All replies for this original share the same IndexedDB read/write transaction order.
   return new Promise((resolve, reject) => {
-    const tx = state.db.transaction('outbox', 'readwrite');
+    const tx = state.db.transaction(revisionKey ? ['outbox', 'settings'] : 'outbox', 'readwrite');
     const store = tx.objectStore('outbox'), read = store.get(entry.id);
+    const revisions = revisionKey && tx.objectStore('settings');
+    const readRevision = revisions && revisions.get(revisionKey);
     let updated, failure;
-    read.onsuccess = () => {
+    // IndexedDB processes these reads in order. Update the receipt and its separate counter together.
+    const lastRead = readRevision || read;
+    lastRead.onsuccess = () => {
       try {
         const saved = read.result;
         if (!saved || saved.raw !== entry.raw || saved.sha256 !== entry.sha256)
           throw new Error('The saved original changed. Reload this draft before continuing.');
-        updated = { ...saved, ...changes(saved) };
+        const revision = readRevision?.result ?? 0;
+        updated = { ...saved, ...changes(saved, revision) };
         store.put(updated);
+        if (revisions) revisions.put(revision + 1, revisionKey);
       } catch (error) { failure = error; tx.abort(); }
     };
     tx.oncomplete = () => { Object.assign(entry, updated); resolve(); };
@@ -570,11 +576,17 @@ function checkReply(entry, report) {
       || check.findings?.length !== 49))
     throw new Error('The verifier returned an incomplete or unexpectedly enabled result. Review is blocked.');
 }
-async function saveReply(entry, response, checkAtReviewStart) {
+function diagnosticContent({ fromCache, ...report }) {
+  // Reading the same report from the checker cache changes only this delivery flag.
+  return JSON.stringify(report);
+}
+function replyRevisionKey(entry) { return 'reply-revision:' + entry.id; }
+async function saveReply(entry, response, startedAt, action) {
   await verifyReply(entry, response);
-  if (checkAtReviewStart && !response.reviewedAt)
+  if (action === 'review' && !response.reviewedAt)
     throw new Error('The server did not confirm a review time for this original.');
-  await updateSavedEntry(entry, saved => {
+  let conflict = false;
+  await updateSavedEntry(entry, (saved, revision) => {
     let previous = saved.response;
     // A damaged or foreign cached receipt contributes neither findings nor acknowledgement.
     if (previous) {
@@ -582,12 +594,19 @@ async function saveReply(entry, response, checkAtReviewStart) {
       catch { previous = null; }
     }
     const next = { ...response, reviewedAt: previous?.reviewedAt || response.reviewedAt };
-    if (checkAtReviewStart && previous && JSON.stringify(previous.verification) !== JSON.stringify(checkAtReviewStart)) {
-      // Another check landed while this review was in flight. Only the acknowledgement is new.
-      next.verification = previous.verification;
-    }
+    // A concurrent write counts even when it confirmed the same result as before.
+    conflict = startedAt !== undefined && revision !== startedAt && Boolean(previous)
+      && diagnosticContent(previous.verification) !== diagnosticContent(response.verification);
     return { response: next, error: null };
+  }, replyRevisionKey(entry));
+  return conflict;
+}
+async function requestDraftReceipt(entry, action) {
+  const startedAt = await dbRequest('settings', 'get', replyRevisionKey(entry)) ?? 0;
+  const response = await request(`/api/drafts/${entry.id}/${action}`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ originalSha256: entry.sha256 })
   });
+  return saveReply(entry, response, startedAt, action);
 }
 async function sync(automatic = false) {
   if (!state.db) return;
@@ -696,15 +715,34 @@ $('parcel').addEventListener('change', () => {
   if (parcel) { $('crop').value = parcel.cropId; clearFieldError('crop'); }
   saveWorkingForm();
 });
-async function recheckDraft(entry) {
-  if (!entry || state.rechecks.get(entry.id)?.pending) return;
-  state.rechecks.set(entry.id, { pending: true });
+async function recheckDraft(entry, afterConflict = false) {
+  if (!entry) return;
+  if (afterConflict) state.restored.add(entry.id);
+  const active = state.rechecks.get(entry.id);
+  if (active?.pending) {
+    if (afterConflict) active.needsFresh = true;
+    return;
+  }
+  const check = { pending: true, needsFresh: afterConflict };
+  state.rechecks.set(entry.id, check);
   if (state.selected === entry.id) showReview(entry.id);
   try {
-    const response = await request(`/api/drafts/${entry.id}/verify`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ originalSha256: entry.sha256 }) });
-    await saveReply(entry, response);
+    if (!afterConflict) {
+      const conflicted = await requestDraftReceipt(entry, 'verify');
+      if (conflicted) check.needsFresh = true;
+    }
+    if (check.needsFresh) {
+      // Read once after both conflicting requests have finished.
+      state.restored.add(entry.id);
+      if (state.selected === entry.id) showReview(entry.id);
+      check.needsFresh = false;
+      const conflictedAgain = await requestDraftReceipt(entry, 'verify');
+      if (conflictedAgain || check.needsFresh)
+        throw new Error('The findings changed again during the fresh check. Retry the verifier for this draft.');
+    }
     state.restored.delete(entry.id); state.rechecks.delete(entry.id);
   } catch (error) {
+    state.restored.add(entry.id);
     state.rechecks.set(entry.id, { error: error.message });
   }
   if (state.selected === entry.id) showReview(entry.id);
@@ -719,14 +757,13 @@ $('recheck').addEventListener('click', () => recheckDraft(state.entries.find(row
 $('acknowledge').addEventListener('click', async () => {
   const entry = state.entries.find(row => row.id === state.selected);
   if (!entry?.response?.canAcknowledgeDraft || entry.response.reviewedAt || state.restored.has(entry.id) || state.reviews.get(entry.id)?.pending) return;
-  const checkAtStart = entry.response.verification;
   state.reviews.set(entry.id, { pending: true });
   showReview(entry.id);
   try {
-    const response = await request(`/api/drafts/${entry.id}/review`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ originalSha256: entry.sha256 }) });
-    await saveReply(entry, response, checkAtStart);
+    const conflict = await requestDraftReceipt(entry, 'review');
     state.reviews.delete(entry.id);
     if (state.selected === entry.id) notice('Draft review finished. This is still a draft; nothing was approved or published.');
+    if (conflict) await recheckDraft(entry, true);
   } catch (error) {
     const message = 'Draft review was not confirmed. ' + error.message;
     if (entry.response.reviewedAt) state.reviews.delete(entry.id);

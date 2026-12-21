@@ -61,7 +61,7 @@ npm test
 
 The browser checks require Node 20 or later. The Python runner executes all 70
 existing checks and returns failure for a
-skipped verifier check. The browser suite runs the 45 original cases and 11 review regressions
+skipped verifier check. The browser suite runs the 45 original cases and 19 review regressions
 with a disposable inbox and fresh browser storage. It requires real verifier reports where asserted.
 It includes two distinct records, correction retention, offline recovery,
 server restart, lost replies, storage failures and blocked approval routes.

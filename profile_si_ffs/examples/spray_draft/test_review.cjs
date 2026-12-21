@@ -1,6 +1,8 @@
 // Focused regressions for restoring and correcting previously saved fictional drafts.
 const assert = require('node:assert/strict');
 const { randomUUID } = require('node:crypto');
+const fs = require('node:fs/promises');
+const path = require('node:path');
 const template = require('./fixtures/amount-rules/original.json');
 const selection = require('./verifier-selection.json');
 
@@ -246,7 +248,20 @@ async function lateAcknowledgement({ page, base, a, b, waitFor, original, browse
   if (!success) assert.ok((await page.locator('#review-help').textContent()).includes('A review temporarily unavailable'));
 }
 
-async function orderedReplies({ page, base, a, b, waitFor, original, browserEntry }, firstRequest, firstReply) {
+async function withoutReadableReceipt(directory, checkId, read) {
+  // Only the disposable inbox is affected. Restore the exact cached receipt after the read.
+  assert.match(checkId, /^[0-9a-f]{64}$/);
+  const file = path.join(directory, checkId + '.json'), held = file + '.hold';
+  await fs.rename(file, held);
+  try {
+    await fs.mkdir(file);
+    try { return await read(); }
+    finally { await fs.rmdir(file); }
+  } finally { await fs.rename(held, file); }
+}
+
+async function orderedReplies({ page, base, a, b, waitFor, original, browserEntry, receiptDirectory },
+  firstRequest, firstReply, availableAt = 'check', freshResult = 'available') {
   const unavailable = unavailableReport(a);
   await restore(page, base, [unavailable, b]);
   await select(page, b);
@@ -263,29 +278,93 @@ async function orderedReplies({ page, base, a, b, waitFor, original, browserEntr
     await page.click(buttons[kind]);
     routes[kind] = await held[kind].received;
   }
-  const confirmed = await (await routes.review.fetch()).json();
+  const read = async route => {
+    const response = await route.fetch();
+    assert.equal(response.status(), 200);
+    return response.json();
+  };
+  const withoutReceipt = readResult => withoutReadableReceipt(receiptDirectory, a.verification.checkId, readResult);
+  const reply = kind => availableAt === 'both' || availableAt === kind
+    ? read(routes[kind]) : withoutReceipt(() => read(routes[kind]));
+  // Obtain the pre-acknowledgement check and the confirmed review from the real local server.
+  const checked = await reply('check'), confirmed = await reply('review');
   assert.ok(confirmed.reviewedAt);
-  assert.equal(a.reviewedAt, null);
-  const receipts = { review: { ...confirmed, verification: unavailable.verification }, check: a };
-  for (const kind of [firstReply, other(firstReply)]) {
-    await routes[kind].fulfill({ json: receipts[kind] });
-    await waitFor(async () => {
-      const { response } = await browserEntry(page, a.capture.draftId);
-      return kind === 'check' ? response.verification.state === 'REPORT_AVAILABLE' : response.reviewedAt === confirmed.reviewedAt;
-    }, 'Expected ' + kind + ' response was not stored for A');
-    if (kind === firstReply) await select(page, b);
+  assert.equal(checked.reviewedAt, null);
+  for (const [kind, receipt] of [['check', checked], ['review', confirmed]]) {
+    assert.equal(receipt.originalText, a.originalText);
+    const available = availableAt === 'both' || availableAt === kind;
+    assert.equal(receipt.verification.state, available ? 'REPORT_AVAILABLE' : 'UNAVAILABLE');
+    assert.equal(receipt.verification.findings.length, available ? 49 : 0);
   }
+  // The initial save and the cached read in the agreement case differ only in fromCache.
+  const receipts = { review: confirmed, check: availableAt === 'both' ? a : checked };
+  let freshCalls = 0, freshRoute;
+  const holdFresh = route => {
+    if (++freshCalls === 1) { freshRoute = route; return; }
+    return route.fulfill({ status: 503, json: { error: 'Unexpected repeated check' } });
+  };
+  await page.route(urls.check, holdFresh);
+  for (const kind of [firstReply, other(firstReply)]) {
+    const finished = page.waitForResponse(urls[kind]);
+    await routes[kind].fulfill({ json: receipts[kind] });
+    await (await finished).finished();
+    if (kind === firstReply) {
+      await waitFor(async () => {
+        const { response } = await browserEntry(page, a.capture.draftId);
+        return kind === 'review' ? response.reviewedAt === confirmed.reviewedAt
+          : JSON.stringify(response.verification) === JSON.stringify(receipts.check.verification);
+      }, 'First reply was not stored for A');
+      await select(page, b);
+    }
+  }
+  const conflict = ['check', 'review'].includes(availableAt);
+  let current = confirmed;
+  if (conflict) {
+    await waitFor(() => Boolean(freshRoute), 'Conflicting replies did not produce one fresh check');
+    assert.deepEqual(freshRoute.request().postDataJSON(), { originalSha256: a.originalSha256 });
+    assert.equal((await original(page)).draftId, b.capture.draftId);
+    await select(page, a);
+    assert.equal(await page.locator('#verifier-findings tr').count(), 0, 'Unsettled findings were displayed');
+    assert.equal(await page.locator('#recheck').isDisabled(), true);
+    await select(page, b);
+    current = freshResult === 'mismatch' ? b : freshResult === 'unavailable'
+      ? await withoutReceipt(() => read(freshRoute)) : await read(freshRoute);
+    const finished = page.waitForResponse(urls.check);
+    await freshRoute.fulfill({ json: current });
+    await (await finished).finished();
+  }
+  assert.equal((await original(page)).draftId, b.capture.draftId);
+  await select(page, a);
+  await waitFor(async () => await page.locator('#review-state').textContent() === 'Reviewed draft'
+    && !await page.locator('#recheck').isDisabled(), 'The current check and acknowledgement did not settle');
   const stored = await browserEntry(page, a.capture.draftId);
   assert.equal(stored.response.reviewedAt, confirmed.reviewedAt, 'A verifier reply erased the confirmed acknowledgement');
-  assert.deepEqual(stored.response.verification, a.verification, 'A review reply replaced newer verifier findings');
   assert.equal(stored.raw, a.originalText);
   assert.equal(stored.response.gates.accepted, false);
   assert.equal(stored.response.gates.payload, null);
-  assert.equal((await original(page)).draftId, b.capture.draftId);
-  await select(page, a);
-  assert.equal(await page.locator('#review-state').textContent(), 'Reviewed draft');
   assert.equal(await page.locator('#acknowledge').isDisabled(), true);
-  assert.equal(await page.locator('#verifier-findings tr').count(), 49);
+  const rows = freshResult === 'mismatch' ? 0 : current.verification.findings.length;
+  assert.equal(await page.locator('#verifier-findings tr').count(), rows);
+  if (freshResult === 'mismatch') {
+    assert.equal(stored.response.originalSha256, a.originalSha256);
+    assert.match(await page.locator('#verifier-error-detail').textContent(), /saved original does not match/i);
+  } else {
+    assert.deepEqual(stored.response.verification, current.verification);
+    if (rows) assert.deepEqual(stored.response.verification.findings, a.verification.findings);
+  }
+  await select(page, b); await select(page, a);
+  assert.equal(await page.locator('#verifier-findings tr').count(), rows);
+  assert.equal(freshCalls, conflict ? 1 : 0);
+  await page.unroute(urls.check, holdFresh);
+  if (freshResult === 'mismatch' || freshResult === 'unavailable') {
+    await page.locator('#check-details > summary').click(); await page.click('#recheck');
+    await waitFor(async () => await page.locator('#verifier-findings tr').count() === 49, 'Manual retry did not recover A');
+  }
+  if (availableAt === 'review' && firstRequest === 'check' && firstReply === 'review' && freshResult === 'available') {
+    await page.reload(); await select(page, a);
+    await waitFor(async () => await page.locator('#verifier-findings tr').count() === 49, 'Reopened A lost its findings');
+  }
+  assert.equal((await browserEntry(page, a.capture.draftId)).response.reviewedAt, confirmed.reviewedAt);
 }
 
 module.exports = async function runReviewCases(helpers) {
@@ -301,6 +380,16 @@ module.exports = async function runReviewCases(helpers) {
   for (const request of ['check', 'review']) for (const reply of ['check', 'review']) {
     cases.push([request + '-requested-first-' + reply + '-replied-first', args => orderedReplies(args, request, reply)]);
   }
+  for (const request of ['check', 'review']) for (const reply of ['check', 'review']) {
+    cases.push(['review-has-findings-' + request + '-requested-first-' + reply + '-replied-first',
+      args => orderedReplies(args, request, reply, 'review')]);
+  }
+  cases.push(
+    ['conflict-fresh-check-unavailable-hides-findings', args => orderedReplies(args, 'check', 'review', 'review', 'unavailable')],
+    ['conflict-fresh-check-wrong-original-hides-findings', args => orderedReplies(args, 'review', 'check', 'check', 'mismatch')],
+    ['matching-available-replies-need-no-extra-check', args => orderedReplies(args, 'check', 'check', 'both')],
+    ['matching-unavailable-replies-need-no-extra-check', args => orderedReplies(args, 'review', 'check', 'neither')],
+  );
   for (const [name, run] of cases) {
     const context = await helpers.browser.newContext({ timezoneId: 'UTC', serviceWorkers: 'block' });
     try {
